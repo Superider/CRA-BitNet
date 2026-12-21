@@ -4,6 +4,21 @@
 
 #include <cstdlib>
 
+template <int stride>
+static void cra_run(ggml_backend_cuda_context & ctx,
+                    const uint8_t *             weights,
+                    const int8_t *              acts,
+                    const float *               scales,
+                    float *                     dst,
+                    int                         k,
+                    int                         m,
+                    int                         n) {
+    const int                   groups = (k + 4) / 5;
+    ggml_cuda_pool_alloc<short> table(ctx.pool(), size_t(n) * groups * stride);
+    cra_build_tables<stride>(ctx.stream(), acts, table.get(), k, groups, n);
+    cra_apply<stride>(ctx.stream(), weights, table.get(), scales, dst, groups, m, n);
+}
+
 static constexpr int I2S_QK = 128;
 
 static int ggml_cuda_i2s_mode() {
@@ -401,15 +416,14 @@ bool cra_project(ggml_backend_cuda_context & ctx, ggml_tensor * dst, cra_workspa
         ggml_cuda_pool_alloc<int32_t> sums(ctx.pool(), n);
         quantize_i8_s_kernel<<<n, 256, 0, ctx.stream()>>>(
             static_cast<const float *>(x->data), q.get(), work.scales.get(), sums.get(), k, k);
-        cra_tables<124><<<dim3(groups, n), 128, 0, ctx.stream()>>>(q.get(), work.table.get(), k, groups);
+        cra_build_tables<124>(ctx.stream(), q.get(), work.table.get(), k, groups, n);
         work.input = x;
     } else {
         work.hits[family]++;
     }
     const auto * codes = static_cast<const uint8_t *>(w->data);
-    cra_dot<124><<<dim3((m + 7) / 8, n), 256, 0, ctx.stream()>>>(
-        codes, work.table.get(), work.scales.get(), static_cast<float *>(dst->data),
-        groups, m, reinterpret_cast<const float *>(codes + groups * m));
+    cra_apply<124>(ctx.stream(), codes, work.table.get(), work.scales.get(), static_cast<float *>(dst->data),
+                   groups, m, n);
     CUDA_CHECK(cudaGetLastError());
     return true;
 }

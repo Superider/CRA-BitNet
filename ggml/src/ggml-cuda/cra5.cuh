@@ -1,6 +1,6 @@
 // CRA5. One table per five activations. Table construction does not access weights.
 // Output is signed, so the I2_S zero-point subtraction is already included.
-template <int stride> __global__ void cra_tables(const int8_t * acts, short * table, int k, int groups) {
+template <int stride, int T = 1> __global__ void cra_tables(const int8_t * acts, short * table, int k, int groups) {
     const int g = blockIdx.x, col = blockIdx.y, index = threadIdx.x;
     if (index >= (stride == 124 ? 122 : 243)) {
         return;
@@ -14,7 +14,7 @@ template <int stride> __global__ void cra_tables(const int8_t * acts, short * ta
         }
         pattern /= 3;
     }
-    table[(col * groups + g) * stride + index] = short(sum);
+    table[(((col / T) * groups + g) * stride + index) * T + col % T] = short(sum);
 }
 
 // The weight path reads a byte as one index. No trit unpacking or weight buffer.
@@ -47,18 +47,96 @@ __global__ void cra_dot(const uint8_t * codes,
     }
 }
 
+// CRA-02B. A warp computes one output row for T prompt tokens. The control
+// (packed=false) shares code reads but leaves each token's table separate.
+template <int T, bool packed>
+__global__ void cra_prompt(const uint8_t * codes, const short * table, const float * scales,
+                           float * dst, int groups, int m, const float * ws) {
+    const int row = blockIdx.x * 8 + threadIdx.x / 32;
+    const int lane = threadIdx.x % 32, col = blockIdx.y * T;
+    if (row >= m) {
+        return;
+    }
+    struct alignas(2 * T) Values { short v[T]; };
+    int sums[T] = {};
+#pragma unroll 2
+    for (int g = lane; g < groups; g += 32) {
+        const int c = min(242, int(__ldg(codes + row * groups + g)));
+        const int index = min(c, 242 - c);
+        Values values;
+        if (packed) {
+            values = reinterpret_cast<const Values *>(table)[(blockIdx.y * groups + g) * 124 + index];
+        } else {
+#pragma unroll
+            for (int j = 0; j < T; ++j) {
+                values.v[j] = __ldg(table + ((col + j) * groups + g) * 124 + index);
+            }
+        }
+#pragma unroll
+        for (int j = 0; j < T; ++j) {
+            sums[j] += c > 121 ? -int(values.v[j]) : int(values.v[j]);
+        }
+    }
+#pragma unroll
+    for (int d = 16; d; d >>= 1) {
+#pragma unroll
+        for (int j = 0; j < T; ++j) {
+            sums[j] += __shfl_down_sync(0xffffffff, sums[j], d);
+        }
+    }
+    if (lane == 0) {
+#pragma unroll
+        for (int j = 0; j < T; ++j) {
+            const float s = scales[col + j];
+            dst[(col + j) * m + row] = float(sums[j]) * (s != 0 ? *ws / s : 0.0f);
+        }
+    }
+}
+
+// 0 = baseline, -4 = strided control. Never pad the workspace or a partial tile.
+static int cra_prompt_width(int n) {
+    if (n < 2 || n > 32 || n % 2) {
+        return 0;
+    }
+    static const int mode = [] {
+        const char * s = getenv("CRA_PROMPT");
+        return s ? atoi(s) : 0;
+    }();
+    if (mode == -4) {
+        return n % 4 ? 0 : -4;
+    }
+    if (mode == 8 && n % 8 == 0) {
+        return 8;
+    }
+    if ((mode == 8 || mode == 4) && n % 4 == 0) {
+        return 4;
+    }
+    return mode == 8 || mode == 4 || mode == 2 ? 2 : 0;
+}
+
 template <int stride>
-static void cra_run(ggml_backend_cuda_context & ctx,
-                    const uint8_t *             weights,
-                    const int8_t *              acts,
-                    const float *               scales,
-                    float *                     dst,
-                    int                         k,
-                    int                         m,
-                    int                         n) {
-    const int                   groups = (k + 4) / 5;
-    ggml_cuda_pool_alloc<short> table(ctx.pool(), size_t(n) * groups * stride);
-    cra_tables<stride><<<dim3(groups, n), stride == 124 ? 128 : 256, 0, ctx.stream()>>>(acts, table.get(), k, groups);
-    cra_dot<stride><<<dim3((m + 7) / 8, n), 256, 0, ctx.stream()>>>(
-        weights, table.get(), scales, dst, groups, m, reinterpret_cast<const float *>(weights + groups * m));
+static void cra_build_tables(cudaStream_t stream, const int8_t * acts, short * table, int k, int groups, int n) {
+    const dim3 grid(groups, n);
+    const int width = stride == 124 ? cra_prompt_width(n) : 0;
+    switch (width) {
+        case 8: cra_tables<124, 8><<<grid, 128, 0, stream>>>(acts, table, k, groups); break;
+        case 4: cra_tables<124, 4><<<grid, 128, 0, stream>>>(acts, table, k, groups); break;
+        case 2: cra_tables<124, 2><<<grid, 128, 0, stream>>>(acts, table, k, groups); break;
+        default: cra_tables<stride><<<grid, stride == 124 ? 128 : 256, 0, stream>>>(acts, table, k, groups);
+    }
+}
+
+template <int stride>
+static void cra_apply(cudaStream_t stream, const uint8_t * codes, const short * table, const float * scales,
+                      float * dst, int groups, int m, int n) {
+    const float * ws = reinterpret_cast<const float *>(codes + groups * m);
+    const int width = stride == 124 ? cra_prompt_width(n) : 0;
+    const dim3 grid((m + 7) / 8, n / (width ? abs(width) : 1));
+    switch (width) {
+        case 8: cra_prompt<8, true><<<grid, 256, 0, stream>>>(codes, table, scales, dst, groups, m, ws); break;
+        case 4: cra_prompt<4, true><<<grid, 256, 0, stream>>>(codes, table, scales, dst, groups, m, ws); break;
+        case 2: cra_prompt<2, true><<<grid, 256, 0, stream>>>(codes, table, scales, dst, groups, m, ws); break;
+        case -4: cra_prompt<4, false><<<grid, 256, 0, stream>>>(codes, table, scales, dst, groups, m, ws); break;
+        default: cra_dot<stride><<<grid, 256, 0, stream>>>(codes, table, scales, dst, groups, m, ws);
+    }
 }

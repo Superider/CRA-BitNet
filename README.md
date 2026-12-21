@@ -2,16 +2,16 @@
 
 Run Microsoft BitNet b1.58 2B4T with five ternary weights per byte on a single NVIDIA GPU. The CUDA dot product uses the byte directly as a lookup index. It never expands a matrix into individual weights during inference.
 
-**Experimental Windows research fork.** The 210 ternary matrices take 19.99% fewer payload bytes. The complete checkpoint shrinks by 8.77% because the embedding and other tensors stay unchanged. On a GTX 1060 6 GB the smaller format helped generation and slowed prompt processing.
+**Experimental Windows research fork.** The 210 ternary matrices take 19.99% fewer payload bytes. The complete checkpoint shrinks by 8.77% because the embedding and other tensors stay unchanged. On a GTX 1060 6 GB, the **opt-in [CRA-02B path](cra/PROMPT.md)** reduced elapsed time by 30.3% in a fixed code completion test.
 
-| Three paired runs | I2_S | CRA5 |
+| Three paired runs | I2_S | CRA5 with `--reuse both --prompt-tile 8` |
 | --- | ---: | ---: |
-| Decode | 17.00 tokens/s | 18.65 tokens/s |
-| Prefill | 62.25 tokens/s | 43.29 tokens/s |
-| 128-token prompt + 64 decode steps | 5.82 s | 6.39 s |
+| Prefill | 57.34 tokens/s | 148.42 tokens/s |
+| Decode | 15.51 tokens/s | 17.94 tokens/s |
+| 128-token prompt + 64 decode steps | 6.36 s | 4.43 s |
 | CUDA model buffer | 498.59 MiB | 399.26 MiB |
 
-All measured logits matched exactly in these runs. See the [results, limitations and raw measurements](cra/RESULTS.md) before choosing a format.
+All measured logits matched exactly in these runs. The [original CRA5 configuration](cra/RESULTS.md) remains the default. Use the flags above to enable the optimized path. See the [layout comparison and limitations](cra/PROMPT.md) for the separate effects of table packing and weight reuse.
 
 ## Build on Windows x64
 
@@ -47,11 +47,12 @@ The runner prints a greedy completion. Use `-` as the prompt for UTF-8 stdin or 
 ## Reproduce the comparison
 
 ```powershell
+python cra/bench.py $m --long --packed8 --gpu 0
 python cra/bench.py $m --long --gpu 0
 python cra/bench.py $m --gpu 0
 ```
 
-Both formats run in the same executable. Results go to `build-cra/long.json` and `build-cra/short.json`. The long test uses a 128-token code prefix and 64 decode steps. The short test also compares full and symmetric lookup tables. [Read the format and algorithm](cra/FORMAT.md).
+Both formats run in the same executable. Results go to `build-cra/prompt-paired.json`, `build-cra/long.json` and `build-cra/short.json`. The long test uses a 128-token code prefix and 64 decode steps. The short test also compares full and symmetric lookup tables. [Read the format and algorithm](cra/FORMAT.md).
 
 ## Scope and attribution
 

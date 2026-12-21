@@ -26,13 +26,15 @@ def executable():
     return path
 
 
-def environment(gpu, full=False, longer=False, reuse=0):
+def environment(gpu, full=False, longer=False, reuse=0, tile=0):
     if gpu < 0:
         raise SystemExit("--gpu must be a nonnegative device index")
     env = os.environ.copy()
-    for key in ("GGML_CUDA_I2S_CPU", "GGML_CUDA_I2S_DEBUG", "CRA_FULL_TABLE", "CRA_LONG", "CRA_REUSE", "CRA_STATS"):
+    for key in ("GGML_CUDA_I2S_CPU", "GGML_CUDA_I2S_DEBUG", "CRA_FULL_TABLE", "CRA_LONG", "CRA_REUSE", "CRA_STATS", "CRA_PROMPT"):
         env.pop(key, None)
     env.update(CUDA_VISIBLE_DEVICES=str(gpu), OMP_NUM_THREADS="8", GGML_CUDA_I2S_MODE="3")
+    if tile:
+        env["CRA_PROMPT"] = str(tile)
     if reuse:
         env["CRA_REUSE"] = str(reuse)
     if full:
@@ -51,10 +53,14 @@ def main():
     p.add_argument("--original", action="store_true", help="Use with --model pointing to the I2_S GGUF")
     p.add_argument("--tokens", type=int, default=64)
     p.add_argument("--gpu", type=int, default=0)
+    p.add_argument("--prompt-tile", type=int, choices=(0, 2, 4, 8), default=0,
+                   help="Share compressed weight reads across prompt tokens")
     variants = ("off", "ffn", "qkv", "both")
     p.add_argument("--reuse", choices=variants, default="off", help="Experimental CRA5 lookup table reuse")
     p.add_argument("--verbose", action="store_true")
     a = p.parse_args()
+    if a.original and a.prompt_tile:
+        p.error("--prompt-tile requires CRA5")
     if a.original and a.reuse != "off":
         p.error("--reuse requires CRA5")
     if not 1 <= a.tokens <= 1024:
@@ -65,7 +71,7 @@ def main():
     check_model(a.model, SOURCE_SHA if a.original else COMPRESSED_SHA)
     with tempfile.TemporaryFile() as log:
         result = subprocess.run([executable(), "generate", a.model, str(a.tokens)],
-                                env=environment(a.gpu, reuse=variants.index(a.reuse)), input=prompt,
+                                env=environment(a.gpu, reuse=variants.index(a.reuse), tile=a.prompt_tile), input=prompt,
                                 stderr=None if a.verbose else log)
         if result.returncode:
             log.seek(0)

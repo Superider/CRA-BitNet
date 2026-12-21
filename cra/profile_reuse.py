@@ -10,7 +10,7 @@ def summarize(db, mask):
         SELECT s.value, k.end - k.start
         FROM CUPTI_ACTIVITY_KIND_KERNEL AS k
         JOIN StringIds AS s ON k.shortName = s.id
-        WHERE s.value IN ('cra_dot', 'cra_tables', 'quantize_i8_s_kernel')
+        WHERE s.value IN ('cra_dot', 'cra_prompt', 'cra_tables', 'quantize_i8_s_kernel')
         ORDER BY k.start
     """
     with sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True) as conn:
@@ -20,7 +20,7 @@ def summarize(db, mask):
     cursor = 0
     for phase, steps in [("warmup", 12), ("prefill", 4), ("decode", 8)]:
         counts, durations = {}, {}
-        while counts.get("cra_dot", 0) < 210 * steps:
+        while counts.get("cra_dot", 0) + counts.get("cra_prompt", 0) < 210 * steps:
             if cursor == len(rows):
                 raise ValueError("Missing kernels. Use the documented 128+8 single-round workload.")
             name, ns = rows[cursor]
@@ -42,5 +42,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("baseline", type=Path)
     p.add_argument("combined", type=Path)
+    p.add_argument("--prompt", action="store_true", help="Both traces use reuse=3. Second uses prompt tiles.")
     args = p.parse_args()
+    if args.prompt:
+        a, b = summarize(args.baseline, 3), summarize(args.combined, 3)
+        if "cra_prompt" in a["prefill"] or "cra_prompt" not in b["prefill"] or "cra_prompt" in b["decode"]:
+            raise ValueError("Unexpected prompt kernel routing")
+        print(json.dumps(dict(cra02=a, packed8=b), indent=2))
+        raise SystemExit(0)
     print(json.dumps(dict(baseline=summarize(args.baseline, 0), both=summarize(args.combined, 3)), indent=2))

@@ -12,9 +12,9 @@ import numpy as np
 from run import BUILD, DEFAULT, SOURCE_SHA, COMPRESSED_SHA, check_model, executable, environment
 
 
-def measure(args, folder, mode, reuse=0):
+def measure(args, folder, mode, reuse=0, tile=0):
     original = mode.startswith("original")
-    env = environment(args.gpu, full=mode == "full", longer=args.long, reuse=reuse)
+    env = environment(args.gpu, full=mode == "full", longer=args.long, reuse=reuse, tile=tile)
     path = args.source if original else args.model
     dump = folder / "logits.bin"
     cmd = [executable(), "bench", path, str(args.steps), str(args.rounds), dump]
@@ -48,6 +48,7 @@ def main():
     p.add_argument("--model", type=Path, default=DEFAULT)
     p.add_argument("--gpu", type=int, default=0)
     p.add_argument("--long", action="store_true", help="128-token prompt, alternating run order")
+    p.add_argument("--packed8", action="store_true", help="Compare I2_S with eight-token CRA5 and both reuses")
     p.add_argument("--steps", type=int)
     p.add_argument("--rounds", type=int)
     args = p.parse_args()
@@ -63,9 +64,15 @@ def main():
              if args.long else ["original", "full", "symmetric", "original_end"])
     data = dict(steps=args.steps, rounds=args.rounds, gpu=args.gpu, modes={})
     dest = BUILD / ("long.json" if args.long else "short.json")
+    if args.packed8:
+        if not args.long:
+            p.error("--packed8 requires --long")
+        order = [s.replace("symmetric", "packed8_") for s in order]
+        dest = BUILD / "prompt-paired.json"
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         for label in order:
-            r, x, ids = measure(args, Path(tmp), label)
+            paired = label.startswith("packed8_")
+            r, x, ids = measure(args, Path(tmp), label, reuse=3 if paired else 0, tile=8 if paired else 0)
             if not data["modes"]:
                 ref, tokens = x, ids
             delta = np.abs(x-ref)

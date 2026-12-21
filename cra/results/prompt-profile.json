@@ -1,0 +1,66 @@
+{
+  "cra02": {
+    "prefill": {
+      "quantize_i8_s_kernel": {
+        "calls": 480,
+        "ms": 3.5583
+      },
+      "cra_tables": {
+        "calls": 480,
+        "ms": 115.3972
+      },
+      "cra_dot": {
+        "calls": 840,
+        "ms": 2972.9923
+      }
+    },
+    "decode": {
+      "quantize_i8_s_kernel": {
+        "calls": 960,
+        "ms": 7.2833
+      },
+      "cra_tables": {
+        "calls": 960,
+        "ms": 7.825
+      },
+      "cra_dot": {
+        "calls": 1680,
+        "ms": 180.6299
+      }
+    }
+  },
+  "packed8": {
+    "prefill": {
+      "quantize_i8_s_kernel": {
+        "calls": 480,
+        "ms": 3.4985
+      },
+      "cra_tables": {
+        "calls": 480,
+        "ms": 144.9115
+      },
+      "cra_prompt": {
+        "calls": 828,
+        "ms": 532.6342
+      },
+      "cra_dot": {
+        "calls": 12,
+        "ms": 2.0815
+      }
+    },
+    "decode": {
+      "quantize_i8_s_kernel": {
+        "calls": 960,
+        "ms": 6.3803
+      },
+      "cra_tables": {
+        "calls": 960,
+        "ms": 7.9423
+      },
+      "cra_dot": {
+        "calls": 1680,
+        "ms": 167.6069
+      }
+    }
+  }
+}
