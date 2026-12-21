@@ -67,3 +67,5 @@ This project preserves the history of [isHuangXin/llama.cpp at 390c307](https://
 See [CRA-01B integration readiness](cra/INTEGRATION.md) for the PMA compatibility audit, activation checks and offline tile edits.
 
 [CRA-02 table reuse](cra/REUSE.md) adds optional `--reuse both` for shared FFN and Q/K/V input tables. The default remains off.
+
+[CRA-03A native adapters](cra/ADAPTER.md) adds optional GGUF LoRA loading on both I2_S and CRA5 through `--adapter`.

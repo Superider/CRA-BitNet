@@ -12,6 +12,7 @@ struct CraObserver {
     std::ofstream out;
     std::vector<float> row;
     bool invalid = false;
+    bool key_only = false;
 
     static bool select(const char * name) {
         for (const char * site : { "attn_sub_norm-", "attn_out-", "ffn_norm-", "ffn_up-",
@@ -27,7 +28,8 @@ struct CraObserver {
 
     static bool eval(ggml_tensor * t, bool ask, void * data) {
         if (ask) {
-            return select(t->name);
+            return static_cast<CraObserver *>(data)->key_only ?
+                std::strcmp(t->name, "ffn_sub_norm-29") == 0 : select(t->name);
         }
         auto & self = *static_cast<CraObserver *>(data);
         if (t->type != GGML_TYPE_F32 || t->nb[0] != sizeof(float) || t->ne[1] < 1 ||

@@ -151,10 +151,17 @@ static void benchmark(llama_context *     ctx,
 }
 
 int main(int argc, char ** argv) try {
+    const char * adapter_path = nullptr;
+    if (argc >= 6 && std::string(argv[argc - 2]) == "--adapter") {
+        adapter_path = argv[argc - 1];
+        argc -= 2;
+    }
+    const bool keys = argc == 5 && std::string(argv[1]) == "keys";
+    const bool survey = argc == 4 && std::string(argv[1]) == "survey";
     const bool observe = argc == 7 && std::string(argv[1]) == "observe";
     const bool validate = argc == 7 && std::string(argv[1]) == "validate";
     const bool probe = validate || observe || (argc == 6 && std::string(argv[1]) == "bench");
-    check(probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
+    check(keys || survey || probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
     int steps = std::stoi(argv[3]);
     check(steps > 0 && steps <= 1024, "Expected 1-1024 steps");
     llama_backend_init();
@@ -180,8 +187,9 @@ int main(int argc, char ** argv) try {
     cp.n_seq_max             = 1;
     cp.offload_kqv           = true;
     CraObserver observer;
-    if (observe) {
-        observer.out.open(argv[6], std::ios::binary);
+    if (keys || observe) {
+        observer.key_only = keys;
+        observer.out.open(keys ? argv[4] : argv[6], std::ios::binary);
         check(bool(observer.out), "Cannot open trace file");
         cp.cb_eval = CraObserver::eval;
         cp.cb_eval_user_data = &observer;
@@ -189,7 +197,38 @@ int main(int argc, char ** argv) try {
     using Context            = std::unique_ptr<llama_context, decltype(&llama_free)>;
     Context ctx(llama_init_from_model(model.get(), cp), llama_free);
     check(bool(ctx), "Failed to allocate context");
-    if (probe) {
+    if (adapter_path) {
+        auto * adapter = llama_adapter_lora_init(model.get(), adapter_path);
+        check(adapter != nullptr, "Cannot load LoRA");
+        float scale = 1.0f;
+        check(llama_set_adapters_lora(ctx.get(), &adapter, 1, &scale) == 0, "Cannot activate LoRA");
+    }
+    if (survey || keys) {
+        std::string line;
+        while (std::getline(std::cin, line)) {
+            auto ids = tokenize(vocab, line);
+            check(ids.size() <= 32 && !line.empty(), "Survey requires 1-32 tokens per prompt");
+            llama_memory_clear(llama_get_memory(ctx.get()), true);
+            auto p = forward(ctx.get(), ids.data(), int(ids.size()));
+            std::cout << "IDS";
+            for (int i = 0; i < (keys ? 1 : steps); ++i) {
+                auto id = best(p, llama_vocab_n_tokens(vocab));
+                char piece[4096];
+                const int n = llama_token_to_piece(vocab, id, piece, sizeof(piece), 0, false);
+                check(n >= 0, "Invalid token piece");
+                std::cout << " " << id << ":";
+                for (int b = 0; b < n; ++b) {
+                    const unsigned byte = (unsigned char) piece[b];
+                    std::cout << "0123456789abcdef"[byte >> 4] << "0123456789abcdef"[byte & 15];
+                }
+                if (keys || llama_vocab_is_eog(vocab, id) || i + 1 == steps) {
+                    break;
+                }
+                p = forward(ctx.get(), &id, 1);
+            }
+            std::cout << std::endl;
+        }
+    } else if (probe) {
         check(std::stoi(argv[4]) > 0, "Expected at least one repetition");
         const int prefix = validate ? std::stoi(argv[6]) : 0;
         check(!validate || prefix > 0, "Expected positive prefix length");
@@ -197,7 +236,7 @@ int main(int argc, char ** argv) try {
     } else {
         generate(ctx.get(), vocab, steps);
     }
-    if (observe) {
+    if (observe || keys) {
         observer.out.close();
         check(!observer.invalid && bool(observer.out), "Invalid projection trace");
     }

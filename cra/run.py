@@ -50,6 +50,7 @@ def main():
     p = argparse.ArgumentParser(description="Greedy BitNet text completion. No chat template is applied.")
     p.add_argument("prompt", help="Text prefix, or - for UTF-8 standard input")
     p.add_argument("--model", type=Path, default=DEFAULT)
+    p.add_argument("--adapter", type=Path, help="Trusted BitNet LoRA GGUF for this checkpoint")
     p.add_argument("--original", action="store_true", help="Use with --model pointing to the I2_S GGUF")
     p.add_argument("--tokens", type=int, default=64)
     p.add_argument("--gpu", type=int, default=0)
@@ -70,7 +71,10 @@ def main():
         p.error("Expected a nonempty prompt of up to 65536 bytes")
     check_model(a.model, SOURCE_SHA if a.original else COMPRESSED_SHA)
     with tempfile.TemporaryFile() as log:
-        result = subprocess.run([executable(), "generate", a.model, str(a.tokens)],
+        cmd = [executable(), "generate", a.model, str(a.tokens)]
+        if a.adapter:
+            cmd.extend(["--adapter", a.adapter])
+        result = subprocess.run(cmd,
                                 env=environment(a.gpu, reuse=variants.index(a.reuse), tile=a.prompt_tile), input=prompt,
                                 stderr=None if a.verbose else log)
         if result.returncode:

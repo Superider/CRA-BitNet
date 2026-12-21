@@ -12,7 +12,7 @@ import numpy as np
 from run import BUILD, DEFAULT, SOURCE_SHA, COMPRESSED_SHA, check_model, executable, environment
 
 
-def measure(args, folder, mode, reuse=0, tile=0, prefix=0, text=None):
+def measure(args, folder, mode, reuse=0, tile=0, prefix=0, text=None, adapter=None):
     original = mode.startswith("original")
     env = environment(args.gpu, full=mode == "full", longer=args.long, reuse=reuse, tile=tile)
     path = args.source if original else args.model
@@ -21,6 +21,8 @@ def measure(args, folder, mode, reuse=0, tile=0, prefix=0, text=None):
     if prefix:
         cmd[1] = "validate"
         cmd.append(str(prefix))
+    if adapter:
+        cmd.extend(["--adapter", adapter])
     res = subprocess.run(cmd, input=text, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
     log = res.stderr.decode(errors="replace")
     if res.returncode or "offloaded 31/31" not in log:
