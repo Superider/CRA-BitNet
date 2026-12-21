@@ -26,13 +26,15 @@ def executable():
     return path
 
 
-def environment(gpu, full=False, longer=False):
+def environment(gpu, full=False, longer=False, reuse=0):
     if gpu < 0:
         raise SystemExit("--gpu must be a nonnegative device index")
     env = os.environ.copy()
-    for key in ("GGML_CUDA_I2S_CPU", "GGML_CUDA_I2S_DEBUG", "CRA_FULL_TABLE", "CRA_LONG"):
+    for key in ("GGML_CUDA_I2S_CPU", "GGML_CUDA_I2S_DEBUG", "CRA_FULL_TABLE", "CRA_LONG", "CRA_REUSE", "CRA_STATS"):
         env.pop(key, None)
     env.update(CUDA_VISIBLE_DEVICES=str(gpu), OMP_NUM_THREADS="8", GGML_CUDA_I2S_MODE="3")
+    if reuse:
+        env["CRA_REUSE"] = str(reuse)
     if full:
         env["CRA_FULL_TABLE"] = "1"
     if longer:
@@ -49,8 +51,12 @@ def main():
     p.add_argument("--original", action="store_true", help="Use with --model pointing to the I2_S GGUF")
     p.add_argument("--tokens", type=int, default=64)
     p.add_argument("--gpu", type=int, default=0)
+    variants = ("off", "ffn", "qkv", "both")
+    p.add_argument("--reuse", choices=variants, default="off", help="Experimental CRA5 lookup table reuse")
     p.add_argument("--verbose", action="store_true")
     a = p.parse_args()
+    if a.original and a.reuse != "off":
+        p.error("--reuse requires CRA5")
     if not 1 <= a.tokens <= 1024:
         p.error("Choose 1 to 1024 generated tokens")
     prompt = sys.stdin.buffer.read() if a.prompt == "-" else a.prompt.encode()
@@ -59,7 +65,7 @@ def main():
     check_model(a.model, SOURCE_SHA if a.original else COMPRESSED_SHA)
     with tempfile.TemporaryFile() as log:
         result = subprocess.run([executable(), "generate", a.model, str(a.tokens)],
-                                env=environment(a.gpu), input=prompt,
+                                env=environment(a.gpu, reuse=variants.index(a.reuse)), input=prompt,
                                 stderr=None if a.verbose else log)
         if result.returncode:
             log.seek(0)

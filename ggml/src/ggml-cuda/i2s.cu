@@ -1,5 +1,6 @@
 #include "i2s.cuh"
 #include "cra5.cuh"
+#include "cra-reuse.cuh"
 
 #include <cstdlib>
 
@@ -365,4 +366,50 @@ void ggml_cuda_mul_mat_i2s(
             (void) map;
         }
     }
+}
+
+// mask: 1 = FFN up/gate, 2 = attention Q/K/V. Other nodes keep normal dispatch.
+bool cra_project(ggml_backend_cuda_context & ctx, ggml_tensor * dst, cra_workspace & work, int mask) {
+    const auto * w = dst->src[0];
+    const auto * x = dst->src[1];
+    constexpr int k = 2560, groups = k / 5, capacity = 32;
+    if (w->type != GGML_TYPE_CRA5 || w->ne[0] != k || x->ne[0] != k || x->ne[1] > capacity ||
+        x->type != GGML_TYPE_F32 || dst->type != GGML_TYPE_F32 || x->ne[1] <= 0 ||
+        !ggml_is_matrix(x) || !ggml_is_matrix(w) || !ggml_is_matrix(dst) ||
+        !ggml_is_contiguous(x) || !ggml_is_contiguous(w) || !ggml_is_contiguous(dst) ||
+        w->ne[1] != dst->ne[0] || x->ne[1] != dst->ne[1]) {
+        return false;
+    }
+    const int family = strncmp(x->name, "ffn_norm-", 9) == 0 ? 0 :
+                       strncmp(x->name, "attn_norm-", 10) == 0 ? 1 : -1;
+    if (family < 0 || !(mask & (1 << family))) {
+        return false;
+    }
+    const int m = int(w->ne[1]), n = int(x->ne[1]);
+    if (m != 6912 && m != 2560 && m != 640) {
+        return false;
+    }
+
+    work.calls[family]++;
+    if (!work.table.get()) {
+        work.table.alloc(ctx.pool(), capacity * groups * 124);
+        work.scales.alloc(ctx.pool(), capacity);
+    }
+    // Equality of immutable graph nodes, never equality of recyclable device pointers.
+    if (work.input != x) {
+        ggml_cuda_pool_alloc<int8_t> q(ctx.pool(), size_t(n) * k);
+        ggml_cuda_pool_alloc<int32_t> sums(ctx.pool(), n);
+        quantize_i8_s_kernel<<<n, 256, 0, ctx.stream()>>>(
+            static_cast<const float *>(x->data), q.get(), work.scales.get(), sums.get(), k, k);
+        cra_tables<124><<<dim3(groups, n), 128, 0, ctx.stream()>>>(q.get(), work.table.get(), k, groups);
+        work.input = x;
+    } else {
+        work.hits[family]++;
+    }
+    const auto * codes = static_cast<const uint8_t *>(w->data);
+    cra_dot<124><<<dim3((m + 7) / 8, n), 256, 0, ctx.stream()>>>(
+        codes, work.table.get(), work.scales.get(), static_cast<float *>(dst->data),
+        groups, m, reinterpret_cast<const float *>(codes + groups * m));
+    CUDA_CHECK(cudaGetLastError());
+    return true;
 }

@@ -12,9 +12,9 @@ import numpy as np
 from run import BUILD, DEFAULT, SOURCE_SHA, COMPRESSED_SHA, check_model, executable, environment
 
 
-def measure(args, folder, mode):
+def measure(args, folder, mode, reuse=0):
     original = mode.startswith("original")
-    env = environment(args.gpu, full=mode == "full", longer=args.long)
+    env = environment(args.gpu, full=mode == "full", longer=args.long, reuse=reuse)
     path = args.source if original else args.model
     dump = folder / "logits.bin"
     cmd = [executable(), "bench", path, str(args.steps), str(args.rounds), dump]

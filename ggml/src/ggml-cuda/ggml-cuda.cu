@@ -58,6 +58,7 @@
 #include "ggml-cuda/wkv.cuh"
 #include "ggml-cuda/gla.cuh"
 #include "ggml-cuda/i2s.cuh"
+#include "ggml-cuda/cra-reuse.cuh"
 #include "ggml-cuda/gated_delta_net.cuh"
 #include "ggml-cuda/set.cuh"
 #include "ggml-cuda/set-rows.cuh"
@@ -4365,6 +4366,11 @@ static void ggml_cuda_graph_evaluate_and_capture(ggml_backend_cuda_context * cud
         // Only perform the graph execution if CUDA graphs are not enabled, or we are capturing the graph.
         // With the use of CUDA graphs, the execution will be performed by the graph launch.
         if (!use_cuda_graph || cuda_graph_update_required) {
+            cra_workspace cra;
+            const char * mode = getenv("CRA_REUSE");
+            const int reuse = mode && !getenv("CRA_FULL_TABLE") && stream_ctx.concurrent_events.empty() &&
+                              cuda_ctx->curr_stream_no == 0 ? atoi(mode) : 0;
+            cra.trace = reuse && getenv("CRA_STATS");
             [[maybe_unused]] int prev_i = 0;
 
             if (stream_ctx.concurrent_events.size() > 0) {
@@ -4496,7 +4502,9 @@ static void ggml_cuda_graph_evaluate_and_capture(ggml_backend_cuda_context * cud
                 GGML_UNUSED(integrated);
 #endif  // NDEBUG
 
-                bool ok = ggml_cuda_compute_forward(*cuda_ctx, node);
+                const bool handled = reuse && node->op == GGML_OP_MUL_MAT &&
+                                     cra_project(*cuda_ctx, node, cra, reuse);
+                bool ok = handled || ggml_cuda_compute_forward(*cuda_ctx, node);
                 if (!ok) {
                     GGML_LOG_ERROR("%s: op not supported %s (%s)\n", __func__, node->name, ggml_op_name(node->op));
                 }
