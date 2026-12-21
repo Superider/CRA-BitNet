@@ -1,5 +1,6 @@
 // Single-GPU causal completion and deterministic A/B probe for the supported checkpoint.
 #include "llama.h"
+#include "observer.h"
 
 #include <algorithm>
 #include <chrono>
@@ -140,7 +141,8 @@ static void benchmark(llama_context *     ctx,
 }
 
 int main(int argc, char ** argv) try {
-    const bool probe = argc == 6 && std::string(argv[1]) == "bench";
+    const bool observe = argc == 7 && std::string(argv[1]) == "observe";
+    const bool probe = observe || (argc == 6 && std::string(argv[1]) == "bench");
     check(probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
     int steps = std::stoi(argv[3]);
     check(steps > 0 && steps <= 1024, "Expected 1-1024 steps");
@@ -166,6 +168,13 @@ int main(int argc, char ** argv) try {
     cp.n_batch = cp.n_ubatch = 32;
     cp.n_seq_max             = 1;
     cp.offload_kqv           = true;
+    CraObserver observer;
+    if (observe) {
+        observer.out.open(argv[6], std::ios::binary);
+        check(bool(observer.out), "Cannot open trace file");
+        cp.cb_eval = CraObserver::eval;
+        cp.cb_eval_user_data = &observer;
+    }
     using Context            = std::unique_ptr<llama_context, decltype(&llama_free)>;
     Context ctx(llama_init_from_model(model.get(), cp), llama_free);
     check(bool(ctx), "Failed to allocate context");
@@ -174,6 +183,10 @@ int main(int argc, char ** argv) try {
         benchmark(ctx.get(), vocab, steps, std::stoi(argv[4]), argv[5], std::getenv("CRA_LONG") != nullptr);
     } else {
         generate(ctx.get(), vocab, steps);
+    }
+    if (observe) {
+        observer.out.close();
+        check(!observer.invalid && bool(observer.out), "Invalid projection trace");
     }
     ctx.reset();
     model.reset();

@@ -58,3 +58,5 @@ Both formats run in the same executable. Results go to `build-cra/long.json` and
 CRA5 v2 is private to this experimental runtime. Stock llama.cpp, Microsoft BitNet tools, CPU inference, multi-GPU execution and serving are outside the supported path. Use the original GGUF for other tools. No training, pruning or model weights are included.
 
 This project preserves the history of [isHuangXin/llama.cpp at 390c307](https://github.com/isHuangXin/llama.cpp/tree/390c307752ab78fd8189f359d6954c9ba1be74af), derived from [llama.cpp](https://github.com/ggml-org/llama.cpp). It integrates BitNet I2_S support, a CUDA I2_S baseline, and the CRA5 converter, loader, kernels and test harness. See the [upstream README](README.upstream.md) for background. The [ggml MIT license](LICENSE) and [Microsoft BitNet MIT license](bitnet-src/LICENSE) are retained. See [Microsoft BitNet](https://github.com/microsoft/BitNet) for the original project. Please report CRA-specific issues in this repository.
+
+See [CRA-01B integration readiness](cra/INTEGRATION.md) for the PMA compatibility audit, activation checks and offline tile edits.
