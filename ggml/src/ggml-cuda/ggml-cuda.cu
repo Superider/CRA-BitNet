@@ -57,6 +57,7 @@
 #include "ggml-cuda/upscale.cuh"
 #include "ggml-cuda/wkv.cuh"
 #include "ggml-cuda/gla.cuh"
+#include "ggml-cuda/i2s.cuh"
 #include "ggml-cuda/gated_delta_net.cuh"
 #include "ggml-cuda/set.cuh"
 #include "ggml-cuda/set-rows.cuh"
@@ -2539,6 +2540,14 @@ static bool ggml_cuda_should_fuse_mul_mat_vec_q(const ggml_tensor * tensor) {
 }
 
 static void ggml_cuda_mul_mat(ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst) {
+    if (getenv("GGML_CUDA_I2S_DEBUG")) {
+        fprintf(stderr, "cuda mul_mat type=%s name=%s\n", ggml_type_name(src0->type), src0->name);
+    }
+    if ((src0->type == GGML_TYPE_I2_S || src0->type == GGML_TYPE_CRA5)) {
+        ggml_cuda_mul_mat_i2s(ctx, src0, src1, dst);
+        return;
+    }
+
     const bool split = ggml_backend_buft_is_cuda_split(src0->buffer->buft);
 
     // If src0 is a temporary compute buffer it may have some padding that needs to be cleared for mul_mat_vec_q or mul_mat_q.
@@ -4247,6 +4256,11 @@ static int ggml_cuda_try_fuse(ggml_backend_cuda_context * cuda_ctx, ggml_cgraph 
         const ggml_tensor * src1 = mm_node->src[1];
         const ggml_tensor * ids  = mm_node->src[2];
 
+        // I2_S kernels do not apply fused bias/residual adds.
+        if (src0 && (src0->type == GGML_TYPE_I2_S || src0->type == GGML_TYPE_CRA5)) {
+            continue;
+        }
+
         if (bias_op == GGML_OP_ADD_ID && bias_node->src[2] != ids) {
             continue;
         }
@@ -5134,6 +5148,11 @@ static ggml_backend_buffer_type_t ggml_backend_cuda_device_get_host_buffer_type(
 }
 
 // TODO: move these functions here
+static bool ggml_cuda_i2s_cpu_hybrid() {
+    const char * v = getenv("GGML_CUDA_I2S_CPU");
+    return v != nullptr && atoi(v) != 0;
+}
+
 static bool ggml_backend_cuda_device_supports_op(ggml_backend_dev_t dev, const ggml_tensor * op) {
     ggml_backend_cuda_device_context * dev_ctx = (ggml_backend_cuda_device_context *) dev->context;
 
@@ -5237,6 +5256,16 @@ static bool ggml_backend_cuda_device_supports_op(ggml_backend_dev_t dev, const g
                 }
 #endif // GGML_USE_MUSA
                 switch (a->type) {
+                    case GGML_TYPE_CRA5:
+                    case GGML_TYPE_I2_S:
+                        // Hybrid mode keeps I2_S matmuls on the CPU.
+                        if (ggml_cuda_i2s_cpu_hybrid()) {
+                            return false;
+                        }
+                        return b->type == GGML_TYPE_F32
+                            && ggml_n_dims(a) == 2
+                            && a->ne[2] == 1 && a->ne[3] == 1
+                            && !(a->buffer && ggml_backend_buft_is_cuda_split(a->buffer->buft));
                     case GGML_TYPE_F32:
                     case GGML_TYPE_F16:
                     case GGML_TYPE_Q1_0:
@@ -5561,6 +5590,12 @@ static int64_t get_op_batch_size(const ggml_tensor * op) {
 
 static bool ggml_backend_cuda_device_offload_op(ggml_backend_dev_t dev, const ggml_tensor * op) {
     ggml_backend_cuda_device_context * dev_ctx = (ggml_backend_cuda_device_context *) dev->context;
+
+    if (ggml_cuda_i2s_cpu_hybrid() &&
+        (op->op == GGML_OP_MUL_MAT || op->op == GGML_OP_MUL_MAT_ID) &&
+        op->src[0] && op->src[0]->type == GGML_TYPE_I2_S) {
+        return false;
+    }
 
     return get_op_batch_size(op) >= dev_ctx->op_offload_min_batch_size;
 }

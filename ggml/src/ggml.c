@@ -928,6 +928,12 @@ static const struct ggml_type_traits type_traits[GGML_TYPE_COUNT] = {
         .type_size                = 0,
         .is_quantized             = false,
     },
+    [GGML_TYPE_CRA5] = {
+        .type_name                = "cra5",
+        .blck_size                = 1,
+        .type_size                = sizeof(int8_t),
+        .is_quantized             = true,
+    },
     [GGML_TYPE_I2_S] = {
         .type_name                = "i2_s",
         .blck_size                = 1,
@@ -1310,6 +1316,10 @@ size_t ggml_nbytes(const struct ggml_tensor * tensor) {
         nbytes = ggml_type_size(tensor->type);
         for (int i = 0; i < GGML_MAX_DIMS; ++i) {
             nbytes += (tensor->ne[i] - 1)*tensor->nb[i];
+        }
+        // CRA5 has one byte per five columns, padded per row, and a scale trailer.
+        if (tensor->type == GGML_TYPE_CRA5) {
+            return ((tensor->ne[0] + 4) / 5) * (nbytes / tensor->ne[0]) + 32;
         }
         // BitNet I2_S/TL1/TL2: special nbytes for packed weight data
         if (tensor->type == GGML_TYPE_I2_S || tensor->type == GGML_TYPE_TL1) {
@@ -1784,6 +1794,19 @@ static struct ggml_tensor * ggml_new_tensor_impl(
     size_t data_size = ggml_row_size(type, ne[0]);
     for (int i = 1; i < n_dims; i++) {
         data_size *= ne[i];
+    }
+
+    if (view_src != NULL && type == GGML_TYPE_CRA5 && ne[0] > 0) {
+        data_size = ((ne[0] + 4) / 5) * (data_size / ne[0]) + 32;
+    }
+    // BitNet I2_S/TL1 store 4 weights per byte plus a trailing scale.
+    // ggml_view_tensor() otherwise sizes the view with the unpacked type size.
+    if (view_src != NULL && (type == GGML_TYPE_I2_S || type == GGML_TYPE_TL1)) {
+        int64_t nelements = 1;
+        for (int i = 0; i < n_dims; i++) {
+            nelements *= ne[i];
+        }
+        data_size = (size_t) (nelements / 4 + 32);
     }
 
     GGML_ASSERT(view_src == NULL || data_size == 0 || data_size + view_offs <= ggml_nbytes(view_src));

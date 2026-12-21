@@ -1,0 +1,368 @@
+#include "i2s.cuh"
+#include "cra5.cuh"
+
+#include <cstdlib>
+
+static constexpr int I2S_QK = 128;
+
+static int ggml_cuda_i2s_mode() {
+    static const int mode = []() {
+        const char * env = getenv("GGML_CUDA_I2S_MODE");
+        if (!env || !env[0]) {
+            return 3;
+        }
+        const int value = atoi(env);
+        if (value < 1 || value > 3) {
+            return 3;
+        }
+        return value;
+    }();
+    return mode;
+}
+
+static __device__ __forceinline__ int i2s_code(const uint8_t * packed_row, const int k) {
+    const int group = k / I2S_QK;
+    const int rem   = k - group * I2S_QK;
+    const int plane = rem / 32;
+    const int gp    = rem - plane * 32;
+    const uint8_t byte = packed_row[group * 32 + gp];
+    return (byte >> (6 - 2 * plane)) & 0x03;
+}
+
+template <typename dst_t>
+static __global__ void dequantize_i2_s_kernel(const uint8_t * packed, dst_t * y, const int64_t k, const float * scale_ptr) {
+    const int64_t i = (int64_t) blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= k) {
+        return;
+    }
+    static constexpr float map[4] = { -1.0f, 0.0f, 1.0f, 0.0f };
+    y[i] = ggml_cuda_cast<dst_t>((*scale_ptr) * map[i2s_code(packed, (int) i)]);
+}
+
+void dequantize_row_i2_s_cuda(const void * vx, float * y, int64_t k, cudaStream_t stream) {
+    const uint8_t * packed = (const uint8_t *) vx;
+    const float * scale_ptr = (const float *) (packed + k / 4);
+    const int threads = 256;
+    const int blocks  = (int) ((k + threads - 1) / threads);
+    dequantize_i2_s_kernel<<<blocks, threads, 0, stream>>>(packed, y, k, scale_ptr);
+}
+
+void dequantize_row_i2_s_cuda_f16(const void * vx, half * y, int64_t k, cudaStream_t stream) {
+    const uint8_t * packed = (const uint8_t *) vx;
+    const float * scale_ptr = (const float *) (packed + k / 4);
+    const int threads = 256;
+    const int blocks  = (int) ((k + threads - 1) / threads);
+    dequantize_i2_s_kernel<<<blocks, threads, 0, stream>>>(packed, y, k, scale_ptr);
+}
+
+static __global__ void quantize_i8_s_kernel(
+        const float * x, int8_t * q, float * scales, int32_t * sums,
+        const int K, const int64_t stride) {
+    const int tok = blockIdx.x;
+    const float * row = x + (int64_t) tok * stride;
+    int8_t * dst = q + (int64_t) tok * K;
+
+    float amax = 0.0f;
+    for (int i = threadIdx.x; i < K; i += blockDim.x) {
+        amax = fmaxf(amax, fabsf(row[i]));
+    }
+    __shared__ float sm_amax[256];
+    sm_amax[threadIdx.x] = amax;
+    __syncthreads();
+    for (int stride_r = blockDim.x / 2; stride_r > 0; stride_r >>= 1) {
+        if (threadIdx.x < stride_r) {
+            sm_amax[threadIdx.x] = fmaxf(sm_amax[threadIdx.x], sm_amax[threadIdx.x + stride_r]);
+        }
+        __syncthreads();
+    }
+    amax = sm_amax[0];
+    const float scale = amax > 0.0f ? 127.0f / amax : 0.0f;
+
+    int sum = 0;
+    for (int i = threadIdx.x; i < K; i += blockDim.x) {
+        int v = (int) roundf(row[i] * scale);
+        v = max(-128, min(127, v));
+        dst[i] = (int8_t) v;
+        sum += v;
+    }
+    __shared__ int sm_sum[256];
+    sm_sum[threadIdx.x] = sum;
+    __syncthreads();
+    for (int stride_r = blockDim.x / 2; stride_r > 0; stride_r >>= 1) {
+        if (threadIdx.x < stride_r) {
+            sm_sum[threadIdx.x] += sm_sum[threadIdx.x + stride_r];
+        }
+        __syncthreads();
+    }
+    if (threadIdx.x == 0) {
+        scales[tok] = scale;
+        sums[tok]   = sm_sum[0];
+    }
+}
+
+static __global__ void i2s_gemv_scalar_kernel(
+        const uint8_t * weights, const int8_t * acts, const float * act_scales, const int32_t * act_sums,
+        float * dst, const int K, const int M, const int N, const float * ws_ptr) {
+    const int row = blockIdx.x;
+    const int col = blockIdx.y;
+    if (row >= M || col >= N) {
+        return;
+    }
+    const uint8_t * packed_row = weights + (int64_t) row * (K / 4);
+    const int8_t  * act        = acts + (int64_t) col * K;
+
+    int acc = 0;
+    for (int k = threadIdx.x; k < K; k += blockDim.x) {
+        acc += i2s_code(packed_row, k) * (int) act[k];
+    }
+    __shared__ int sm[256];
+    sm[threadIdx.x] = acc;
+    __syncthreads();
+    for (int stride = blockDim.x / 2; stride > 0; stride >>= 1) {
+        if (threadIdx.x < stride) {
+            sm[threadIdx.x] += sm[threadIdx.x + stride];
+        }
+        __syncthreads();
+    }
+    if (threadIdx.x == 0) {
+        const float scale = act_scales[col];
+        const float post  = scale != 0.0f ? (*ws_ptr) / scale : 0.0f;
+        dst[(int64_t) col * M + row] = ((float) sm[0] - (float) act_sums[col]) * post;
+    }
+}
+
+static __device__ __forceinline__ int pack_i2s_plane(const uint8_t * packed_group, const int plane, const int gp0) {
+    const int shift = 6 - 2 * plane;
+    int packed = 0;
+#pragma unroll
+    for (int i = 0; i < 4; ++i) {
+        packed |= ((packed_group[gp0 + i] >> shift) & 0x03) << (8 * i);
+    }
+    return packed;
+}
+
+static __global__ void i2s_gemv_dp4a_kernel(
+        const uint8_t * weights, const int8_t * acts, const float * act_scales, const int32_t * act_sums,
+        float * dst, const int K, const int M, const int N, const float * ws_ptr) {
+    const int row = blockIdx.x;
+    const int col = blockIdx.y;
+    if (row >= M || col >= N) {
+        return;
+    }
+
+    const uint8_t * packed_row = weights + (int64_t) row * (K / 4);
+    const int8_t  * act        = acts + (int64_t) col * K;
+    const int n_groups = K / I2S_QK;
+
+    int acc = 0;
+    for (int g = threadIdx.x; g < n_groups * 32; g += blockDim.x) {
+        const int group = g / 32;
+        const int slot  = g - group * 32; // 0..31 => plane*8 + sub
+        const int plane = slot / 8;
+        const int sub   = slot - plane * 8;
+        const int gp0   = sub * 4;
+        const uint8_t * packed_group = packed_row + group * 32;
+        const int codes = pack_i2s_plane(packed_group, plane, gp0);
+        const int a     = *((const int *) (act + group * I2S_QK + plane * 32 + gp0));
+        acc = __dp4a(codes, a, acc);
+    }
+
+    __shared__ int sm[256];
+    sm[threadIdx.x] = acc;
+    __syncthreads();
+    for (int stride = blockDim.x / 2; stride > 0; stride >>= 1) {
+        if (threadIdx.x < stride) {
+            sm[threadIdx.x] += sm[threadIdx.x + stride];
+        }
+        __syncthreads();
+    }
+    if (threadIdx.x == 0) {
+        const float scale = act_scales[col];
+        const float post  = scale != 0.0f ? (*ws_ptr) / scale : 0.0f;
+        dst[(int64_t) col * M + row] = ((float) sm[0] - (float) act_sums[col]) * post;
+    }
+}
+
+static constexpr int I2S_TILE_M = 32;
+static constexpr int I2S_TILE_N = 8;
+
+static __global__ void i2s_gemm_tiled_kernel(
+        const uint8_t * weights, const int8_t * acts, const float * act_scales, const int32_t * act_sums,
+        float * dst, const int K, const int M, const int N, const float * ws_ptr) {
+    const int row0 = blockIdx.x * I2S_TILE_M;
+    const int col0 = blockIdx.y * I2S_TILE_N;
+    const int tid  = threadIdx.x;
+    const int n_groups = K / I2S_QK;
+
+    __shared__ int8_t sm_act[I2S_TILE_N][I2S_QK];
+    int acc[I2S_TILE_N];
+#pragma unroll
+    for (int n = 0; n < I2S_TILE_N; ++n) {
+        acc[n] = 0;
+    }
+
+    const int row = row0 + (tid % I2S_TILE_M);
+    const uint8_t * packed_row = (row < M) ? weights + (int64_t) row * (K / 4) : nullptr;
+
+    for (int g = 0; g < n_groups; ++g) {
+        for (int i = tid; i < I2S_TILE_N * I2S_QK; i += blockDim.x) {
+            const int n = i / I2S_QK;
+            const int k = i - n * I2S_QK;
+            const int col = col0 + n;
+            sm_act[n][k] = (col < N) ? acts[(int64_t) col * K + g * I2S_QK + k] : 0;
+        }
+        __syncthreads();
+
+        if (packed_row) {
+            const uint8_t * packed_group = packed_row + g * 32;
+            for (int slot = 0; slot < 32; ++slot) {
+                const int plane = slot / 8;
+                const int sub   = slot - plane * 8;
+                const int gp0   = sub * 4;
+                const int codes = pack_i2s_plane(packed_group, plane, gp0);
+#pragma unroll
+                for (int n = 0; n < I2S_TILE_N; ++n) {
+                    const int a = *((const int *) &sm_act[n][plane * 32 + gp0]);
+                    acc[n] = __dp4a(codes, a, acc[n]);
+                }
+            }
+        }
+        __syncthreads();
+    }
+
+    if (row < M) {
+#pragma unroll
+        for (int n = 0; n < I2S_TILE_N; ++n) {
+            const int col = col0 + n;
+            if (col < N) {
+                const float scale = act_scales[col];
+                const float post  = scale != 0.0f ? (*ws_ptr) / scale : 0.0f;
+                dst[(int64_t) col * M + row] = ((float) acc[n] - (float) act_sums[col]) * post;
+            }
+        }
+    }
+}
+
+void ggml_cuda_mul_mat_i2s(
+        ggml_backend_cuda_context & ctx,
+        const ggml_tensor * src0,
+        const ggml_tensor * src1,
+        ggml_tensor * dst) {
+    GGML_ASSERT(src0->type == GGML_TYPE_I2_S || src0->type == GGML_TYPE_CRA5);
+    GGML_ASSERT(src1->type == GGML_TYPE_F32);
+    GGML_ASSERT(dst->type  == GGML_TYPE_F32);
+    GGML_ASSERT(ggml_n_dims(src0) == 2);
+    GGML_ASSERT(src0->ne[2] == 1 && src0->ne[3] == 1);
+
+    const int K = (int) src0->ne[0];
+    const int M = (int) src0->ne[1];
+    const int N = (int) ggml_nrows(src1);
+    GGML_ASSERT(src1->ne[0] == K);
+    GGML_ASSERT(K % 4 == 0);
+    GGML_ASSERT(ggml_is_contiguous(src0));
+    GGML_ASSERT(ggml_is_contiguous(src1));
+    GGML_ASSERT(ggml_is_contiguous(dst));
+
+    cudaStream_t stream = ctx.stream();
+    const uint8_t * weights = (const uint8_t *) src0->data;
+
+
+    const int64_t stride = src1->nb[1] / sizeof(float);
+    ggml_cuda_pool_alloc<int8_t>  acts_q(ctx.pool(), (size_t) N * K);
+    ggml_cuda_pool_alloc<float>   act_scales(ctx.pool(), (size_t) N);
+    ggml_cuda_pool_alloc<int32_t> act_sums(ctx.pool(), (size_t) N);
+
+    quantize_i8_s_kernel<<<N, 256, 0, stream>>>(
+            (const float *) src1->data, acts_q.get(), act_scales.get(), act_sums.get(), K, stride);
+
+    if (src0->type == GGML_TYPE_CRA5) {
+        GGML_ASSERT(M % 32 == 0 && (K == 2560 || K == 6912));
+        const auto launch = getenv("CRA_FULL_TABLE") ? cra_run<244> : cra_run<124>;
+        launch(ctx, weights, acts_q.get(), act_scales.get(), (float *) dst->data, K, M, N);
+        return;
+    }
+    const float * ws_ptr = (const float *) (weights + ((int64_t) K * M) / 4);
+    const int mode = ggml_cuda_i2s_mode();
+    const dim3 grid_vec(M, N, 1);
+    const bool can_dp4a = (K % I2S_QK) == 0;
+
+    if (mode >= 3 && N > 1 && can_dp4a) {
+        const dim3 grid_mm((M + I2S_TILE_M - 1) / I2S_TILE_M, (N + I2S_TILE_N - 1) / I2S_TILE_N, 1);
+        i2s_gemm_tiled_kernel<<<grid_mm, 128, 0, stream>>>(
+                weights, acts_q.get(), act_scales.get(), act_sums.get(),
+                (float *) dst->data, K, M, N, ws_ptr);
+    } else if (mode >= 2 && can_dp4a) {
+        i2s_gemv_dp4a_kernel<<<grid_vec, 256, 0, stream>>>(
+                weights, acts_q.get(), act_scales.get(), act_sums.get(),
+                (float *) dst->data, K, M, N, ws_ptr);
+    } else {
+        i2s_gemv_scalar_kernel<<<grid_vec, 256, 0, stream>>>(
+                weights, acts_q.get(), act_scales.get(), act_sums.get(),
+                (float *) dst->data, K, M, N, ws_ptr);
+    }
+
+    if (getenv("GGML_CUDA_I2S_DEBUG")) {
+        CUDA_CHECK(cudaStreamSynchronize(stream));
+        float ws = 0.0f,ascale = 0.0f, dst0[4] = {0,0,0,0}, src10[4] = {0,0,0,0};
+        int32_t asum = 0;
+        CUDA_CHECK(cudaMemcpy(&ws, ws_ptr, sizeof(float), cudaMemcpyDeviceToHost));
+        CUDA_CHECK(cudaMemcpy(&ascale, act_scales.get(), sizeof(float), cudaMemcpyDeviceToHost));
+        CUDA_CHECK(cudaMemcpy(&asum, act_sums.get(), sizeof(int32_t), cudaMemcpyDeviceToHost));
+        CUDA_CHECK(cudaMemcpy(dst0, dst->data, sizeof(dst0), cudaMemcpyDeviceToHost));
+        CUDA_CHECK(cudaMemcpy(src10, src1->data, sizeof(src10), cudaMemcpyDeviceToHost));
+        fprintf(stderr, "i2s mul %s K=%d M=%d N=%d ws=%g ascale=%g asum=%d src1=[%g %g %g %g] dst=[%g %g %g %g]\n",
+                src0->name, K, M, N, ws, ascale, asum, src10[0], src10[1], src10[2], src10[3],
+                dst0[0], dst0[1], dst0[2], dst0[3]);
+
+        static bool checked = false;
+        if (!checked) {
+            checked = true;
+            std::vector<uint8_t> w_host((size_t) K * M / 4);
+            std::vector<float> x_host((size_t) K);
+            std::vector<float> y_gpu((size_t) M);
+            CUDA_CHECK(cudaMemcpy(w_host.data(), weights, w_host.size(), cudaMemcpyDeviceToHost));
+            CUDA_CHECK(cudaMemcpy(x_host.data(), src1->data, x_host.size() * sizeof(float), cudaMemcpyDeviceToHost));
+            CUDA_CHECK(cudaMemcpy(y_gpu.data(), dst->data, y_gpu.size() * sizeof(float), cudaMemcpyDeviceToHost));
+
+            float amax = 0.0f;
+            for (int k = 0; k < K; ++k) {
+                amax = fmaxf(amax, fabsf(x_host[k]));
+            }
+            const float scale = amax > 0.0f ? 127.0f / amax : 0.0f;
+            std::vector<int8_t> q((size_t) K);
+            int32_t sum = 0;
+            for (int k = 0; k < K; ++k) {
+                int v = (int) roundf(x_host[k] * scale);
+                v = std::max(-128, std::min(127, v));
+                q[k] = (int8_t) v;
+                sum += v;
+            }
+            static const int map[4] = { -1, 0, 1, 0 };
+            float max_abs = 0.0f;
+            int worst = 0;
+            for (int row = 0; row < M; ++row) {
+                int acc = 0;
+                const uint8_t * packed_row = w_host.data() + (size_t) row * (K / 4);
+                for (int k = 0; k < K; ++k) {
+                    const int group = k / 128;
+                    const int rem = k % 128;
+                    const int plane = rem / 32;
+                    const int gp = rem % 32;
+                    const int code = (packed_row[group * 32 + gp] >> (6 - 2 * plane)) & 3;
+                    acc += code * (int) q[k];
+                }
+                const float y = ((float) acc - (float) sum) * (scale != 0.0f ? ws / scale : 0.0f);
+                const float err = fabsf(y - y_gpu[row]);
+                if (err > max_abs) {
+                    max_abs = err;
+                    worst = row;
+                }
+                if (row < 4) {
+                    fprintf(stderr, "  cpu-ref row %d cpu=%g gpu=%g err=%g\n", row, y, y_gpu[row], err);
+                }
+            }
+            fprintf(stderr, "  cpu-ref max_abs_err=%g at row %d cpu_scale=%g cpu_sum=%d\n", max_abs, worst, scale, sum);
+            (void) map;
+        }
+    }
+}

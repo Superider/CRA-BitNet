@@ -2,6 +2,7 @@
 #include "quantize.cuh"
 #include "unary.cuh"
 #include "vecdotq.cuh"
+#include "i2s.cuh"
 
 #include <cstdint>
 
@@ -1115,6 +1116,7 @@ static void mul_mat_vec_q_switch_type(
                  nsamples_x, nsamples_dst, stride_sample_x, stride_sample_y, stride_sample_dst, ids_stride, stream);
             break;
         default:
+            fprintf(stderr, "mmvq unsupported type %d (%s)\n", (int) type_x, ggml_type_name(type_x));
             GGML_ABORT("fatal error");
             break;
     }
@@ -1123,6 +1125,11 @@ static void mul_mat_vec_q_switch_type(
 void ggml_cuda_mul_mat_vec_q(
         ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, const ggml_tensor * ids, ggml_tensor * dst,
         const ggml_cuda_mm_fusion_args_host * fusion) {
+    if ((src0->type == GGML_TYPE_I2_S || src0->type == GGML_TYPE_CRA5)) {
+        GGML_ASSERT(!ids);
+        ggml_cuda_mul_mat_i2s(ctx, src0, src1, dst);
+        return;
+    }
     GGML_ASSERT(        src1->type == GGML_TYPE_F32);
     GGML_ASSERT(        dst->type  == GGML_TYPE_F32);
     GGML_ASSERT(!ids || ids->type  == GGML_TYPE_I32); // Optional, used for batched GGML_MUL_MAT_ID.

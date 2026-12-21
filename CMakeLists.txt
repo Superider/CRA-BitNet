@@ -280,3 +280,13 @@ configure_file(cmake/llama.pc.in
 
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/llama.pc"
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
+
+option(CRA_BUILD "Build the single-GPU CRA5 BitNet runner" OFF)
+if(CRA_BUILD)
+    if(NOT GGML_CUDA)
+        message(FATAL_ERROR "CRA5 needs GGML_CUDA")
+    endif()
+    add_executable(cra-bitnet cra/driver.cpp)
+    target_link_libraries(cra-bitnet PRIVATE llama ggml)
+    target_compile_features(cra-bitnet PRIVATE cxx_std_17)
+endif()

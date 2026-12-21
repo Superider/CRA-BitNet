@@ -1,0 +1,185 @@
+// Single-GPU causal completion and deterministic A/B probe for the supported checkpoint.
+#include "llama.h"
+
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <iterator>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#ifdef _WIN32
+#    include <fcntl.h>
+#    include <io.h>
+#endif
+
+using Clock  = std::chrono::steady_clock;
+using Tokens = std::vector<llama_token>;
+
+static void check(bool ok, const char * msg) {
+    if (!ok) {
+        throw std::runtime_error(msg);
+    }
+}
+
+static Tokens tokenize(const llama_vocab * vocab, const std::string & text) {
+    Tokens ids(4096);
+    int    n = llama_tokenize(vocab, text.data(), int(text.size()), ids.data(), int(ids.size()), true, false);
+    check(n > 0 && n <= 4096, "Expected 1-4096 prompt tokens");
+    ids.resize(n);
+    return ids;
+}
+
+static float * forward(llama_context * ctx, llama_token * ids, int n) {
+    for (int i = 0; i < n; i += 32) {
+        check(!llama_decode(ctx, llama_batch_get_one(ids + i, std::min(32, n - i))), "Decode failed");
+    }
+    auto logits = llama_get_logits_ith(ctx, -1);
+    check(logits != nullptr, "No logits");
+    return logits;
+}
+
+static llama_token best(float * p, int nv) {
+    return llama_token(std::max_element(p, p + nv) - p);
+}
+
+static void generate(llama_context * ctx, const llama_vocab * vocab, int steps) {
+#ifdef _WIN32
+    _setmode(_fileno(stdin), _O_BINARY);
+    _setmode(_fileno(stdout), _O_BINARY);
+#endif
+    std::string text(std::istreambuf_iterator<char>(std::cin), {});
+    auto        ids = tokenize(vocab, text);
+    check(ids.size() + steps <= 4096, "Reduce prompt length or requested token count");
+    float * p = forward(ctx, ids.data(), int(ids.size()));
+    for (int i = 0; i < steps; ++i) {
+        auto token = best(p, llama_vocab_n_tokens(vocab));
+        if (llama_vocab_is_eog(vocab, token)) {
+            break;
+        }
+        char piece[4096];
+        int  n = llama_token_to_piece(vocab, token, piece, sizeof(piece), 0, false);
+        check(n >= 0, "Invalid token piece");
+        std::cout.write(piece, n).flush();
+        if (i + 1 < steps) {
+            p = forward(ctx, &token, 1);
+        }
+    }
+}
+
+static void benchmark(llama_context *     ctx,
+                      const llama_vocab * vocab,
+                      int                 steps,
+                      int                 rounds,
+                      const char *        output,
+                      bool                longer) {
+    const int     nv = llama_vocab_n_tokens(vocab);
+    std::ofstream file(output, std::ios::binary);
+    check(bool(file), "Cannot open logit file");
+    std::vector<Tokens> prompts;
+    if (longer) {
+        std::string code;
+        for (int k = 0; k < 30; ++k) {
+            code += "int tag_" + std::to_string(k) + " = " + std::to_string(k * 7) + ";\n";
+        }
+        auto ids = tokenize(vocab, code);
+        check(ids.size() >= 128, "Unexpected tokenization");
+        ids.resize(128);
+        prompts.push_back(ids);
+    } else {
+        for (const char * prompt : { "The capital of France is", "def add(a, b):\n    return ",
+                                     "const int Raven = 731;\nconst int Copy = Raven;\n// Copy is ",
+                                     "When the controller loses communication with the PLC, the operator should" }) {
+            prompts.push_back(tokenize(vocab, prompt));
+        }
+    }
+    // Correctness pass doubles as warm-up. Keep all file and logit copies out of timing.
+    std::vector<Tokens> reference;
+    for (int r = -1; r < rounds; ++r) {
+        for (size_t j = 0; j < prompts.size(); ++j) {
+            auto & ids = prompts[j];
+            llama_memory_clear(llama_get_memory(ctx), true);
+            Tokens predictions(steps + 1);
+            auto   start   = Clock::now();
+            auto   p       = forward(ctx, ids.data(), int(ids.size()));
+            predictions[0] = best(p, nv);
+            auto middle    = Clock::now();
+            if (r < 0) {
+                file.write(reinterpret_cast<char *>(p), nv * sizeof(float));
+            }
+            for (int i = 0; i < steps; ++i) {
+                p                  = forward(ctx, &predictions[i], 1);
+                predictions[i + 1] = best(p, nv);
+                if (r < 0) {
+                    file.write(reinterpret_cast<char *>(p), nv * sizeof(float));
+                }
+            }
+            auto end = Clock::now();
+            if (r < 0) {
+                reference.push_back(predictions);
+                continue;
+            }
+            check(predictions == reference[j], "Greedy output changed across repetitions");
+            printf("%d,%zu,%zu,%.5f,%.5f,", r, j, ids.size(),
+                   std::chrono::duration<double, std::milli>(middle - start).count(),
+                   std::chrono::duration<double, std::milli>(end - middle).count() / steps);
+            for (auto id : predictions) {
+                printf("%d ", id);
+            }
+            puts("");
+        }
+    }
+    file.close();
+    check(bool(file), "Failed writing logit file");
+}
+
+int main(int argc, char ** argv) try {
+    const bool probe = argc == 6 && std::string(argv[1]) == "bench";
+    check(probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
+    int steps = std::stoi(argv[3]);
+    check(steps > 0 && steps <= 1024, "Expected 1-1024 steps");
+    llama_backend_init();
+    check(llama_supports_gpu_offload(), "No CUDA device available");
+    llama_model_kv_override kv[2]{};
+    kv[0].tag = LLAMA_KV_OVERRIDE_TYPE_STR;
+    std::strcpy(kv[0].key, "tokenizer.ggml.pre");
+    std::strcpy(kv[0].val_str, "llama-bpe");
+    auto mp         = llama_model_default_params();
+    mp.n_gpu_layers = 99;
+    mp.split_mode   = LLAMA_SPLIT_MODE_NONE;
+    mp.use_mmap     = false;
+    mp.kv_overrides = kv;
+    using Model     = std::unique_ptr<llama_model, decltype(&llama_model_free)>;
+    Model model(llama_model_load_from_file(argv[2], mp), llama_model_free);
+    check(model && llama_model_n_embd(model.get()) == 2560, "Expected BitNet b1.58 2B");
+    auto vocab = llama_model_get_vocab(model.get());
+    check(llama_vocab_n_tokens(vocab) == 128256, "Unexpected vocabulary");
+    auto cp      = llama_context_default_params();
+    cp.n_threads = cp.n_threads_batch = 8;
+    cp.n_ctx                          = 4096;
+    cp.n_batch = cp.n_ubatch = 32;
+    cp.n_seq_max             = 1;
+    cp.offload_kqv           = true;
+    using Context            = std::unique_ptr<llama_context, decltype(&llama_free)>;
+    Context ctx(llama_init_from_model(model.get(), cp), llama_free);
+    check(bool(ctx), "Failed to allocate context");
+    if (probe) {
+        check(std::stoi(argv[4]) > 0, "Expected at least one repetition");
+        benchmark(ctx.get(), vocab, steps, std::stoi(argv[4]), argv[5], std::getenv("CRA_LONG") != nullptr);
+    } else {
+        generate(ctx.get(), vocab, steps);
+    }
+    ctx.reset();
+    model.reset();
+    llama_backend_free();
+    return 0;
+} catch (const std::exception & e) {
+    std::fprintf(stderr, "CRA-BitNet: %s\n", e.what());
+    return 1;
+}
