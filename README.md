@@ -22,7 +22,7 @@ git clone https://github.com/Superider/CRA-BitNet.git
 cd CRA-BitNet
 $env:CUDA_PATH = 'C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.5'
 python -m pip install -r cra/requirements.txt
-python cra/test_cra.py -v
+python -m unittest discover -s cra -v
 .\cra\build.cmd
 ```
 
@@ -36,8 +36,8 @@ Weights are distributed separately by [Microsoft](https://huggingface.co/microso
 $m = 'build-cra/ggml-model-i2_s.gguf'
 curl.exe -fL https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-gguf/resolve/main/ggml-model-i2_s.gguf -o $m
 python cra/convert.py $m
-python cra/run.py "The capital of France is" --tokens 8 --gpu 0
-python cra/run.py "The capital of France is" --tokens 8 --gpu 0 --original --model $m
+python cra/run.py "The capital of France is" --tokens 8 --gpu 0 --reuse both --prompt-tile 8
+python cra/run.py "The capital of France is" --tokens 8 --gpu 0 --reuse both --prompt-tile 8 --original --model $m
 ```
 
 The converter checks the source SHA-256, verifies every converted slab by reconstructing its packed bytes, and writes a separate `build-cra/bitnet.cra5`. It refuses to overwrite an existing file. Keep about 2.3 GB free for both checkpoints in addition to the build. The Python launcher checks the selected file against its expected hash on each invocation. Use these wrappers with trusted files.
@@ -53,6 +53,10 @@ python cra/bench.py $m --gpu 0
 ```
 
 Both formats run in the same executable. Results go to `build-cra/prompt-paired.json`, `build-cra/long.json` and `build-cra/short.json`. The long test uses a 128-token code prefix and 64 decode steps. The short test also compares full and symmetric lookup tables. [Read the format and algorithm](cra/FORMAT.md).
+
+### Extended validation
+
+Run `python cra/validate.py $m --gpu 0` to check generated Python, shift notes and configuration text. The [extended validation report](cra/VALIDATION.md) includes the 256-step generation test, an uneven final prompt batch and a run through the full 4,096-token context. All 66,051,840 recorded logits and 515 greedy decisions matched I2_S exactly. In the full-context case, elapsed time fell from 78.42 to 34.60 seconds on the GTX 1060. Each extended case had one timed run per format.
 
 ## Scope and attribution
 

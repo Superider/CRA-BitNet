@@ -79,12 +79,22 @@ static void benchmark(llama_context *     ctx,
                       int                 steps,
                       int                 rounds,
                       const char *        output,
-                      bool                longer) {
+                      bool                longer,
+                      int                 prefix) {
     const int     nv = llama_vocab_n_tokens(vocab);
     std::ofstream file(output, std::ios::binary);
     check(bool(file), "Cannot open logit file");
     std::vector<Tokens> prompts;
-    if (longer) {
+    if (prefix > 0) {
+        check(prefix <= 4096 - steps, "Validation exceeds context");
+        std::string text(std::istreambuf_iterator<char>(std::cin), {});
+        check(!text.empty() && text.size() <= 65536, "Invalid validation text");
+        Tokens ids(65536);
+        const int count = llama_tokenize(vocab, text.data(), int(text.size()), ids.data(), int(ids.size()), true, false);
+        check(count >= prefix, "Validation prefix too short");
+        ids.resize(prefix);
+        prompts.push_back(ids);
+    } else if (longer) {
         std::string code;
         for (int k = 0; k < 30; ++k) {
             code += "int tag_" + std::to_string(k) + " = " + std::to_string(k * 7) + ";\n";
@@ -142,7 +152,8 @@ static void benchmark(llama_context *     ctx,
 
 int main(int argc, char ** argv) try {
     const bool observe = argc == 7 && std::string(argv[1]) == "observe";
-    const bool probe = observe || (argc == 6 && std::string(argv[1]) == "bench");
+    const bool validate = argc == 7 && std::string(argv[1]) == "validate";
+    const bool probe = validate || observe || (argc == 6 && std::string(argv[1]) == "bench");
     check(probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
     int steps = std::stoi(argv[3]);
     check(steps > 0 && steps <= 1024, "Expected 1-1024 steps");
@@ -180,7 +191,9 @@ int main(int argc, char ** argv) try {
     check(bool(ctx), "Failed to allocate context");
     if (probe) {
         check(std::stoi(argv[4]) > 0, "Expected at least one repetition");
-        benchmark(ctx.get(), vocab, steps, std::stoi(argv[4]), argv[5], std::getenv("CRA_LONG") != nullptr);
+        const int prefix = validate ? std::stoi(argv[6]) : 0;
+        check(!validate || prefix > 0, "Expected positive prefix length");
+        benchmark(ctx.get(), vocab, steps, std::stoi(argv[4]), argv[5], std::getenv("CRA_LONG") != nullptr, prefix);
     } else {
         generate(ctx.get(), vocab, steps);
     }

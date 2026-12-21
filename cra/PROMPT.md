@@ -50,6 +50,8 @@ The dispatcher chooses the largest divisor of the current activation batch from 
 
 The combined path took 30.3% less time on this workload. Each CRA5 correctness pass matched all 8,336,640 recorded logits from the first I2_S pass. All 195 timed greedy decisions matched. This compares the entire CRA5 path against I2_S. The decode difference cannot be attributed to prompt tiling. Repeating one prompt on a single device does not establish performance on other models, long contexts or other GPUs.
 
+The [extended validation report](VALIDATION.md) covers longer inputs and sustained decode.
+
 ## Kernel evidence
 
 [Nsight Systems 2024.2.3](results/prompt-profile.json) measured separate 128+8 runs. The total duration of prefill projection dot kernels fell from 2973.0 to 534.7 ms. The new path handled 828 of 840 calls. The other 12 used the single-row fallback. Table construction rose from 115.4 to 144.9 ms. All 1,680 decode calls in each trace used the original dot kernel. These GPU durations exclude unrelated work and are separate from wall-clock timings.
