@@ -1,0 +1,12 @@
+{
+  "mode": "native",
+  "model": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+  "exe": "167f9ad7dee6983f52a747c51d5ead06fcbd672474a625040795ebd25a5b6fd9",
+  "questions": "a19d753ceb629148d078d5428a1408d8d9e5f1f91d905319aa3e484c35354e07",
+  "gpu": 1,
+  "settings": {
+    "GGML_CUDA_I2S_MODE": "2",
+    "CRA_DECODE_TILE": "0"
+  },
+  "revision": "a0dc317f54bc5b9fb0b22b6c3dfb2e6bba15fae9"
+}

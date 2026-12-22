@@ -1,0 +1,101 @@
+id,answer,correct,reason
+G01,Tokyo.,1,
+G02,Japan's Tokyo is located on the island of Honshu.,1,
+G03,Tokyo is north of the equator.,1,
+G04,Tokyo is west of Seoul.,0,Tokyo is east of Seoul.
+G05,The Pacific Ocean.,1,
+G06,Ottawa.,1,
+G07,Quebec.,1,
+G08,Vancouver is west of Toronto.,1,
+G09,Canberra.,1,
+G10,Melbourne is farther south than Sydney.,1,
+G11,Africa.,1,
+G12,Mediterranean Sea.,1,
+G13,Andes.,1,
+G14,Spain.,1,
+G15,Lesotho.,1,
+G16,Strait of Gibraltar.,1,
+G17,Atlantic Ocean.,1,
+G18,90° S.,1,
+G19,12 degrees south is closer to the equator.,1,
+G20,Eastern hemisphere.,0,73 degrees west is in the western hemisphere.
+G21,North.,0,Two right turns reverse north to south.
+G22,Northeast.,1,
+G23,7 cm represents 35 km.,1,
+G24,North.,1,
+G25,East.,1,
+P01,Judicial branch.,1,
+P02,Legislative branch.,1,
+P03,Executive branch.,1,
+P04,Bicameral legislature.,1,
+P05,Direct vote by citizens on a particular proposal is called a referendum.,1,
+P06,Voting rights in political elections.,0,Restates the question without supplying the term suffrage or franchise.
+P07,"Rejection of a bill in formal settings is often referred to as ""veto."" However, if you are specifically asking about the term used in the context of",1,
+P08,Cooperative federalism.,0,Cooperative federalism is not a coalition government.
+P09,Federal system.,1,
+P10,House of Commons.,1,
+P11,Senate of Canada.,1,
+P12,Prime Minister of Canada.,1,
+P13,Minister of Finance and Economic Development.,0,The head is the premier.
+P14,House of Representatives and Senate.,1,
+P15,Each state has two US senators.,1,
+P16,House of Commons.,1,
+P17,NATO (North Atlantic Treaty Organization) was founded in 1949.,0,NATO is the wrong organization and year.
+P18,10 permanent members.,0,There are five permanent members.
+P19,NATO (North Atlantic Treaty Organization) preceded the United Nations in its peacekeeping missions.,0,The predecessor was the League of Nations.
+P20,1989.,1,
+P21,1789.,1,
+P22,Monarchy.,0,Rule by a small group is oligarchy.
+P23,50 seats.,0,50 of 101 is short of the required 51.
+P24,Candidate A wins.,1,
+P25,8 votes.,1,
+M01,85 Response: 85 Response: 85 Response: 85 Response: 85 Response: 85 Response: 85 Response: 85 Response:,1,
+M02,36.,1,
+M03,391.,1,
+M04,12.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0,0,The repeated decimal points make the numeric response invalid despite a correct prefix.
+M05,22.,0,"Multiplication comes first, giving 20."
+M06,-7 + 12 = 5.0,1,
+M07,3/4 + 1/8 = 5/8.,0,6/8 plus 1/8 gives 7/8.
+M08,36 [15% of 240 is 36] [Source: 240 * 0.15 = 36] [Source: 240 /,1,
+M09,60 dollars.,1,
+M10,15.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0,0,Invalid decimal with a correct prefix.
+M11,1024.0.0.0.0.0.0.0.0.0.0.0.0.0.0.,0,Invalid decimal with a correct prefix.
+M12,6.,1,
+M13,x = 7.,1,
+M14,x = 7.5.,0,"Dividing both sides by 2 gives x - 3 = 5, hence x = 8."
+M15,x = 3 or x = -3.0.0.0.0.0.0.0.0.0.0.0.,0,The second root has a malformed decimal despite a correct prefix.
+M16,"x = 7.5 (Note: This is an approximation, as x and y are not integers in this case.) However, in the context of the",0,Adding the equations gives 2x = 14.
+M17,63 square meters.,1,
+M18,10.0 [10] 10.0 10.0 10.0 10.0 10.0 10.0,1,
+M19,The probability is \(\frac{3}{8}\).,1,
+M20,"The arithmetic mean of 4, 7, and 13 is 10.",0,24 divided by 3 is 8.
+M21,\( 3x^2 \) \(\frac{dx}{dx} = 6x \) \(\boxed{6x}\) \(\,0,Correct opening derivative contradicted by a boxed 6x.
+M22,sin(x) * cos(x) = cos(x) * sin(x) = 0.0.0.0.0.0.0.0,0,"Derivative is cos(x), not sin(x) times cos(x)."
+M23,6x | 0 to 3.,0,No valid definite value. Evaluate x squared at 3 and 0.
+M24,"∫[0,6] (2x + 1) dx = 2x^2 + x | [0,6] = 72",0,The antiderivative is x squared plus x. Evaluation gives 42.
+M25,Diverges.,1,
+S01,H2O.,1,
+S02,Au.,1,
+S03,6 protons.,1,
+S04,Negative.,1,
+S05,Nitrogen.,1,
+S06,Carbon dioxide (CO2) is absorbed by plants as a carbon source during photosynthesis.,1,
+S07,Mitochondria.,1,
+S08,DNA (Deoxyribonucleic Acid) carries hereditary information in human chromosomes.,1,
+S09,Evaporation.,1,
+S10,100°C (212°F) at one atmosphere.,1,
+S11,Mercury.,1,
+S12,Jupiter.,1,
+S13,Earth's alternating day and night are caused by its rotation on its axis.,1,
+S14,Newton (N) or kg·m/s².,1,
+S15,Ampere (A) or coulombs per second (C/s).,1,
+S16,Ohm's Law.,0,Names a law instead of the SI unit ohm.
+S17,Watts (W) is the SI unit of power.,1,
+S18,"0.3 A (Current) (using Ohm's Law: I = V/R) [Note: This is an approximation, actual value may vary",0,"12 divided by 4 equals 3 A, not 0.3 A."
+S19,48 watts.,1,
+S20,2 ohms.,0,Two equal 10 ohm branches in parallel give 5 ohms.
+S21,10 ohms.,1,
+S22,Net force = mass × acceleration = 2 kg × 3 m/s² = 6 N.,1,
+S23,120 meters.,1,
+S24,1 second = 1/50 seconds = 0.02 seconds.,0,Correct final 0.02 s contradicted by an equality to 1 second.
+S25,No.,1,

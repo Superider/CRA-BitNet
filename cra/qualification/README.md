@@ -23,3 +23,9 @@ Run python cra/score_qualification.py OUTPUT NATIVE CANDIDATE1 CANDIDATE2 ... wi
 Q100 uses no injected clock, live news, current officeholders or relative-date questions. Politics refers to historical events, institutions and general principles as understood in this version. Recheck the key before comparing across eras. If an institution changes, make a new version and rerun native first. Do not treat missing knowledge of later events as loss of reasoning.
 
 Keep any time test separate. Record checkpoint provenance and documented training cutoff if known. Compare no clock against a fixed system-time prefix with ISO date, UTC offset and timezone, using the same timestamp in every path. Clear KV between trials. Score calendar reasoning separately from post-training knowledge. Supply a dated evidence passage for questions about events outside the model's training period, and score evidence use separately. A clock supplies temporal context only.
+
+## Frozen native result | 2026-12-22
+
+[Original run](v1/native/run.json) | [All outputs](v1/native/answers.jsonl) | [Reviewed grades](v1/native/grades.csv)
+
+The original Microsoft I2_S CUDA1 run finished and was reviewed before any CRA candidate. Strict score 72/100. Geography 22, politics 17, mathematics 12 and science 21 out of 25 each. Every wrong item has a reason. P06 merely repeats the question. M04, M10, M11 and M15 start correctly but contain invalid repeated decimal points. M21 contradicts its correct first expression. S24 contains a false equality despite ending correctly. Valid repeated standalone values such as M01 and M18 received credit. Scores are conditional on this short answer and format rule. No model training or clock injection occurred.
