@@ -38,3 +38,13 @@ From the root after building, create an empty working folder under build-cra. Ru
 Use Python 3.12, NumPy and a shell with UTF-8 output redirection (PowerShell 7). The harness runs the two synthetic and trained four-prompt suites, the primary code prompt and two long prefixes from validate.py. It checks full GPU offload dynamically, compares full warm-up logit file hashes and independently checks argmax IDs. Each separate process warms up and then replays once without writing logits. The C++ driver also checks every timed greedy ID against warm-up. The benchmark uses the historical llama-bpe override for these two fixtures. It accepts only the paired reference and synthetic files. For other models use the general-purpose CLI above.
 
 Run 01 used a fresh Ninja build directory build-c3 and --exe build-c3/bin/cra-bitnet.exe. The raw folder is build-cra/tra-c3-01/paired. An earlier incremental smoke build verified synthetic dispatch and supplied no timings to this study. The paired runs use the clean CMake build with the updated CUDA objects. The helper read the trained model and synthetic artifacts from build-cra.
+
+## C3.4 | Check another model
+
+Run a three-way parity check on a trusted source and its conversion before relying on a new checkpoint. Use a new output folder and a UTF-8 prompt long enough for the requested token prefix.
+
+    "The controller should keep its previous settings after a power failure." | python cra/verify_c3.py other.gguf build-cra/other.cra5 build-cra/other-check --source-sha256 SOURCE_DIGEST --model-sha256 OUTPUT_DIGEST --prefix 8 --steps 8 --gpu 0
+
+The checker uses the selected files' metadata, CLI preprocessing and actual offloaded layer counts. It compares I2_S, standard CRA5 and the requested tiled path. Logit width is inferred from the recorded data, and greedy IDs are checked. This tests the selected prompt only. A model with no eligible single-token projections may pass via fallback. Examine its output row counts before attributing results to a particular kernel. Keep the local output directory private if the prompt contains sensitive material.
+
+Run python cra/archive_c3.py $r to verify all registered warm-up hashes again, record the environment and create a ZIP with the raw logit files and logs. Keep that ZIP local. The script skips model files and executables. The run index contains the archive and per-file digests.

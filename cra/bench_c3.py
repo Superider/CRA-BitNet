@@ -12,10 +12,11 @@ from run import DEFAULT, SOURCE_SHA, COMPRESSED_SHA, check_model, environment
 from validate import cases
 
 
-def trial(exe, folder, gpu, name, model, mode, steps, prefix, text, trace):
-    env = environment(gpu, longer=prefix == 128, reuse=0 if mode=="i2s" else 3, tile=0 if mode=="i2s" else 8)
-    env["CRA_DECODE_TILE"] = "64" if mode=="tile" else "0"
-    env.pop("CRA_EMBEDDED_TOKENIZER",None)
+def trial(exe, folder, gpu, name, model, mode, steps, prefix, text, trace, env=None):
+    if env is None:
+        env = environment(gpu, longer=prefix == 128, reuse=0 if mode=="i2s" else 3, tile=0 if mode=="i2s" else 8)
+        env["CRA_DECODE_TILE"] = "64" if mode=="tile" else "0"
+        env.pop("CRA_EMBEDDED_TOKENIZER",None)
     if trace:
         env["CRA_STATS"] = "1"
     output = folder/(name+".bin")
