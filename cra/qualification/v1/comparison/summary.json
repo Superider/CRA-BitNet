@@ -1,0 +1,702 @@
+[
+  {
+    "stage": "native",
+    "mode": "native",
+    "same_binary": true,
+    "correct": 72,
+    "domains": {
+      "Geography": {
+        "correct": 22,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Politics": {
+        "correct": 17,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Mathematics": {
+        "correct": 12,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Science": {
+        "correct": 21,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      }
+    }
+  },
+  {
+    "stage": "cra5",
+    "mode": "cra5",
+    "same_binary": true,
+    "correct": 72,
+    "domains": {
+      "Geography": {
+        "correct": 22,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Politics": {
+        "correct": 17,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Mathematics": {
+        "correct": 12,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Science": {
+        "correct": 21,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      }
+    }
+  },
+  {
+    "stage": "reuse",
+    "mode": "reuse",
+    "same_binary": true,
+    "correct": 72,
+    "domains": {
+      "Geography": {
+        "correct": 22,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Politics": {
+        "correct": 17,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Mathematics": {
+        "correct": 12,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Science": {
+        "correct": 21,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      }
+    }
+  },
+  {
+    "stage": "prompt8",
+    "mode": "prompt8",
+    "same_binary": true,
+    "correct": 72,
+    "domains": {
+      "Geography": {
+        "correct": 22,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Politics": {
+        "correct": 17,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Mathematics": {
+        "correct": 12,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Science": {
+        "correct": 21,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      }
+    }
+  },
+  {
+    "stage": "decode64",
+    "mode": "decode64",
+    "same_binary": true,
+    "correct": 72,
+    "domains": {
+      "Geography": {
+        "correct": 22,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "G04",
+            "G20",
+            "G21"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Politics": {
+        "correct": 17,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "P06",
+            "P08",
+            "P13",
+            "P17",
+            "P18",
+            "P19",
+            "P22",
+            "P23"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Mathematics": {
+        "correct": 12,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "M04",
+            "M05",
+            "M07",
+            "M10",
+            "M11",
+            "M14",
+            "M15",
+            "M16",
+            "M20",
+            "M21",
+            "M22",
+            "M23",
+            "M24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      },
+      "Science": {
+        "correct": 21,
+        "native": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        },
+        "previous": {
+          "lost": [],
+          "gained": [],
+          "still_wrong": [
+            "S16",
+            "S18",
+            "S20",
+            "S24"
+          ],
+          "changed_text": [],
+          "changed_ids": []
+        }
+      }
+    }
+  }
+]

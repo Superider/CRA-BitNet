@@ -55,3 +55,18 @@ The gate returns a nonzero status on lost answers against either native or the p
 **Eight-token prompt tiles**. All 100 [outputs](v1/prompt8/answers.jsonl) matched the frozen native response text, raw bytes and greedy IDs under these [settings](v1/prompt8/run.json).
 
 **TRA-C3 fused decode**. All 100 [outputs](v1/decode64/answers.jsonl) matched the frozen native response text, raw bytes and greedy IDs under these [settings](v1/decode64/run.json).
+
+## Run 01 result | 2026-12-22
+
+[Searchable offline report](v1/comparison/report.html) | [Question-by-question matrix](v1/comparison/matrix.csv) | [Changes by domain](v1/comparison/summary.json) | [Archive inventory](v1/inventory.json)
+
+All five configurations scored **72/100**. All 400 candidate responses matched native exactly including the full recorded greedy token sequences and bytes. No answers were lost or gained in any domain. This comparison does not establish equality of logits or competence beyond these prompts. Numerical equivalence is tested separately in [TRA-C3](../TRA-C3.md).
+
+| Subject | Native and each candidate | Example |
+| --- | ---: | --- |
+| Geography | 22/25 | Knew Tokyo and Honshu. Placed Tokyo west of Seoul. |
+| Politics and civics | 17/25 | Knew the Canadian parliamentary chambers. Missed the minimum majority of 101 seats. |
+| Mathematics | 12/25 | Got 17 times 23 right. Answered 22 for 8 + 3 * 4. |
+| Science | 21/25 | Knew the SI unit of power. Gave 0.3 A for 12 V across 4 ohms. |
+
+The original file ran first on physical CUDA1. Native answers and grading were frozen at 3b7b70dd3. Then two GTX 1060 cards ran candidates independently. CRA5 and prompt8 used physical CUDA0. Reuse and decode64 used physical CUDA1. No speed claims are based on these parallel runs. The same executable SHA-256 is recorded in each run. No system clock or recent factual prompt was supplied. This tests the original unconverted checkpoint in the fork's native CUDA path, not a separate Microsoft CPU build. The raw logs and unmodified answers were archived and verified in build-cra/q100-01.zip, outside Git.
