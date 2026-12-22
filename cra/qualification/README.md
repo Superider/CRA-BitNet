@@ -29,3 +29,7 @@ Keep any time test separate. Record checkpoint provenance and documented trainin
 [Original run](v1/native/run.json) | [All outputs](v1/native/answers.jsonl) | [Reviewed grades](v1/native/grades.csv)
 
 The original Microsoft I2_S CUDA1 run finished and was reviewed before any CRA candidate. Strict score 72/100. Geography 22, politics 17, mathematics 12 and science 21 out of 25 each. Every wrong item has a reason. P06 merely repeats the question. M04, M10, M11 and M15 start correctly but contain invalid repeated decimal points. M21 contradicts its correct first expression. S24 contains a false equality despite ending correctly. Valid repeated standalone values such as M01 and M18 received credit. Scores are conditional on this short answer and format rule. No model training or clock injection occurred.
+
+## Regression tests
+
+Run python -m unittest discover from cra. The synthetic control changes one correct math answer to an error and fixes a different error, leaving the overall and math totals unchanged. Both item changes must still be reported. The suite also verifies that missing responses and ungraded changes block a result. No synthetic control is part of the published model scores.
