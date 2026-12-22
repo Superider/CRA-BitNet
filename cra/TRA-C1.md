@@ -9,3 +9,7 @@
 ### C1.1 | Decode profile
 
 Set CUDA_PATH to CUDA 12.5. Run python cra/profile_c1.py PATH_TO_NSYS tra-c1-01/trace02 with Nsight Systems 2024.2.3 and an existing build-cra/tra-c1-01 parent. Five clean repetitions follow warm-up. A separate profiled process repeats one timed round and checks the logit digest. Each output directory must be new.
+
+### C1.2 | Pattern census
+
+Run python cra/census_c1.py tra-c1-01 with NumPy and assertions enabled. The output directory must exist without census.json. The script checks folded and direct sums using random bounded antisymmetric lookup tables, seed 3102. It also checks the counting algorithm against a small independent tuple implementation. All groups align to byte zero. Whole-pattern negation replaces every code c by 242-c.
