@@ -41,3 +41,13 @@ After scoring, run python cra/report_qualification.py OUTPUT NATIVE. Open report
 **CRA5 direct lookup**. All 100 [outputs](v1/cra5/answers.jsonl) matched the frozen native response text, raw bytes and greedy IDs under these [settings](v1/cra5/run.json).
 
 **Shared activation tables**. All 100 [outputs](v1/reuse/answers.jsonl) matched the frozen native response text, raw bytes and greedy IDs under these [settings](v1/reuse/run.json).
+
+## Future milestones
+
+Collect a new immutable directory with the matching feature settings and a distinct name. Rebuild the driver for the candidate. Keep the frozen native data. Use a separate reference when changing checkpoint, tokenizer, prompt, clock, sampling or generation budget. For an optimization to the current decode64 path, an example is
+
+    python cra/qualify.py decode64 build-cra/next-stage --gpu 1
+    python cra/score_qualification.py build-cra/next-review cra/qualification/v1/native cra/qualification/v1/decode64 build-cra/next-stage --gate
+    python cra/report_qualification.py build-cra/next-review cra/qualification/v1/native
+
+The gate returns a nonzero status on lost answers against either native or the preceding stage, even if new successes offset them. A missing grade or incomplete result must be resolved first. Also check changed_ids before claiming lossless decoding. When changing inference defaults, ensure the selected mode exercises the new path. Do not use this public set to train the model.

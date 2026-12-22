@@ -77,6 +77,11 @@ def score(args):
         writer.writeheader()
         writer.writerows(matrix)
     (args.output/"summary.json").write_text(json.dumps(report,indent=2)+"\n")
+    losses = {s["stage"]: sorted({item for d in s["domains"].values()
+                                  for side in ("native", "previous") for item in d[side]["lost"]})
+              for s in report[1:]}
+    if getattr(args, "gate", False) and any(losses.values()):
+        raise SystemExit(f"Retention failed. Lost questions by stage: {losses}")
 
 
 if __name__=="__main__":
@@ -84,4 +89,5 @@ if __name__=="__main__":
     p.add_argument("output",type=Path)
     p.add_argument("native",type=Path)
     p.add_argument("candidates",type=Path,nargs="*")
+    p.add_argument("--gate", action="store_true", help="Exit nonzero on lost answers after saving results")
     score(p.parse_args())

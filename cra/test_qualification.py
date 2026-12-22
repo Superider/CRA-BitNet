@@ -45,6 +45,11 @@ class Qualification(unittest.TestCase):
         self.assertEqual(math["native"]["lost"],["M03"])
         self.assertEqual(math["native"]["gained"],["M05"])
         self.assertEqual(math["previous"],math["native"])
+        self.args.output = self.folder/"gated"
+        self.args.gate = True
+        with redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit,"M03"):
+            score(self.args)
+        self.assertTrue((self.args.output/"summary.json").is_file())
 
     def test_ungraded_change(self):
         path = self.candidate/"answers.jsonl"
