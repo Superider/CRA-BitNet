@@ -27,3 +27,18 @@ Use the same command with fused as the second argument. Nonperiodic INT8 inputs 
 ### C2.3 | Matched scaling control
 
 Repeat with identical runtime weight and activation scale expressions. Check nontrivial and zero activation scales. Time only the nonzero case. Preserve the existing model and launcher.
+
+### C2.3 | Matched scaling decision
+
+Rebuild and run build-cra/lookup_c2.exe build-cra/tra-c2-01/codes.bin scaled with the same device. The driver uses a 0.037 weight scale and 37.25 activation multiplier, then checks a zero activation multiplier separately. [All 683,520 rows per variant matched](results/tra-c2-01/scaled.log), including the partial last group. The zero case also passed. [Twelve rotated sweeps](results/tra-c2-01/scaled.csv) produced these means.
+
+| Rows per block | Projection sweep | Change from native |
+| --- | ---: | ---: |
+| Native | 21.222 ms | baseline |
+| 16 | 28.026 ms | 32.06% slower |
+| 32 | 20.344 ms | 4.14% faster |
+| 64 | 16.513 ms | 22.19% faster |
+
+**Advance 64 rows to a separate integration experiment.** It won 12/12 comparisons and saved 4.71 ms per sweep. Use the matched 22.19% reduction for planning. The earlier 38.10% result excluded scale work on the prototype. Neither is a measured change in tokens per second. The counters tex_cache_hit_rate, stall_memory_dependency and gld_transactions_per_request were requested via CUDA 12.5 nvprof with the native argument. [Profiling failed](results/tra-c2-01/metrics.csv) with exit 12. Automatic approval review timed out on the elevated retry. Cache behavior remains unconfirmed.
+
+Only the research harness changed. Inputs are synthetic with one lookup table per matrix and fixed scales. The live graph reuses some tables across projections. The next step is an opt-in decode-only build with a fallback for unsupported shapes. Require full logit and greedy equivalence across prompts and context depths and paired end-to-end timings before considering a default change. Keep web decoding and the existing CRA5 model unchanged.
