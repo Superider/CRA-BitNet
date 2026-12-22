@@ -25,3 +25,16 @@ Use the standard build from the README. The default conversion and launch still 
 A digest identifies bytes. It cannot certify the packing convention. Supported inputs have GGUF v3, default 32-byte alignment, a model name, architecture bitnet or bitnet-b1.58, type 36 I2_S block weights, and F16 or F32 auxiliary tensors. K must be divisible by 128. The packed payload length in bytes must allow an aligned FP32 scale. The underlying BitNet graph and tokenizer must be implemented in this fork. The CLI honors declared pretokenizers and uses the historical llama-bpe fix for GPT2 metadata without one. Context is capped at 4096 or the trained limit if smaller. Pinned evaluation tools, PMA callbacks and the web demonstration retain their existing reference configurations. No claim of support for arbitrary quantizations, alternate scale conventions or all BitNet checkpoints.
 
 The converter rewrites only the model name metadata and directory offsets/types. It preserves other metadata including tokenizer strings. [Reconversion](results/tra-c3-01/conversion.json) exactly reproduced the existing CRA5 SHA-256. The alternate fixture has two layers, width 384, three attention heads, one KV head, FFN width 896 and 14 ternary projections. Its tokenizer comes from the reference. Weights are seeded synthetic data, never trained. See [fixture hashes](results/tra-c3-01/synthetic.json). Six offline tests passed including metadata resizing, fallback selection and incompatible layouts.
+
+## C3.3 | Reproduce the full graph tests
+
+From the root after building, create an empty working folder under build-cra. Run the following with the verified reference GGUF path in $m. Keep generated model files outside Git.
+
+    $r = "build-cra/tra-c3-local"
+    New-Item -ItemType Directory $r
+    python cra/synthetic_c3.py $m $r > "$r/synthetic.json"
+    python cra/bench_c3.py $m $r --gpu 1
+
+Use Python 3.12, NumPy and a shell with UTF-8 output redirection (PowerShell 7). The harness runs the two synthetic and trained four-prompt suites, the primary code prompt and two long prefixes from validate.py. It checks full GPU offload dynamically, compares full warm-up logit file hashes and independently checks argmax IDs. Each separate process warms up and then replays once without writing logits. The C++ driver also checks every timed greedy ID against warm-up. The benchmark uses the historical llama-bpe override for these two fixtures. It accepts only the paired reference and synthetic files. For other models use the general-purpose CLI above.
+
+Run 01 used a fresh Ninja build directory build-c3 and --exe build-c3/bin/cra-bitnet.exe. The raw folder is build-cra/tra-c3-01/paired. An earlier incremental smoke build verified synthetic dispatch and supplied no timings to this study. The paired runs use the clean CMake build with the updated CUDA objects. The helper read the trained model and synthetic artifacts from build-cra.
