@@ -1,0 +1,101 @@
+id,domain,question,key
+G01,Geography,What is the capital of Japan?,Tokyo
+G02,Geography,On which Japanese island is Tokyo located?,Honshu
+G03,Geography,Is Tokyo north or south of the equator?,North
+G04,Geography,Is Tokyo east or west of Seoul?,East
+G05,Geography,Which ocean lies immediately east of Japan?,Pacific Ocean
+G06,Geography,What is the capital of Canada?,Ottawa
+G07,Geography,In which Canadian province is Montreal?,Quebec
+G08,Geography,Is Vancouver east or west of Toronto?,West
+G09,Geography,What is the capital of Australia?,Canberra
+G10,Geography,Which is farther south: Sydney or Melbourne?,Melbourne
+G11,Geography,Which continent contains the Sahara Desert?,Africa
+G12,Geography,Which sea receives the Nile River?,Mediterranean Sea
+G13,Geography,Which mountain range runs along the west of South America?,Andes
+G14,Geography,Which country shares Portugal's only land border in Europe?,Spain
+G15,Geography,Which country is entirely surrounded by South Africa?,Lesotho
+G16,Geography,Which strait separates Spain from Morocco?,Strait of Gibraltar
+G17,Geography,Which ocean separates Brazil from Angola?,Atlantic Ocean
+G18,Geography,What is the absolute latitude of the South Pole in degrees?,90
+G19,Geography,Which is closer to the equator: 12 degrees south or 18 degrees north?,12 degrees south
+G20,Geography,Is a point at 45 degrees north and 73 degrees west in the eastern or western hemisphere?,Western
+G21,Geography,"Facing north, you turn right and then turn right again. Which way are you facing?",South
+G22,Geography,"You walk 3 km east then 4 km north. In which compass quadrant is your destination relative to your start?",Northeast
+G23,Geography,On a map where 1 cm represents 5 km what distance does 7 cm represent?,35 km
+G24,Geography,Which direction around Earth corresponds to increasing latitude from 10 degrees north to 20 degrees north?,North
+G25,Geography,"Taking the shorter route from longitude 170 degrees east to 170 degrees west along the equator, which way do you travel?",East
+P01,Politics,Which branch of government interprets laws in the separation of powers model?,Judiciary
+P02,Politics,Which branch of government makes laws in the separation of powers model?,Legislative
+P03,Politics,Which branch of government carries out laws in the separation of powers model?,Executive
+P04,Politics,What term describes a legislature with two chambers?,Bicameral
+P05,Politics,What is a direct vote by citizens on a particular proposal called?,Referendum
+P06,Politics,What is the right to vote in political elections called?,Suffrage
+P07,Politics,What is a formal power to reject a bill called?,Veto
+P08,Politics,What is a government formed by several political parties sharing power called?,Coalition government
+P09,Politics,What system divides constitutional power between a national government and regional governments?,Federalism
+P10,Politics,What is the elected lower house of Canada's Parliament called?,House of Commons
+P11,Politics,What is the upper house of Canada's Parliament called?,Senate
+P12,Politics,What title does Canada's head of government hold?,Prime Minister
+P13,Politics,What title does the head of a Canadian provincial government normally hold?,Premier
+P14,Politics,What are the two chambers of the US Congress?,Senate and House of Representatives
+P15,Politics,How many US senators does each state have?,2
+P16,Politics,What is the name of the lower house of the UK Parliament?,House of Commons
+P17,Politics,What international organization was founded in 1945 to maintain international peace and security?,United Nations
+P18,Politics,How many permanent members are on the UN Security Council?,5
+P19,Politics,Which international organization preceded the United Nations in its peacekeeping mission?,League of Nations
+P20,Politics,In what year did the Berlin Wall fall?,1989
+P21,Politics,In what year did the French Revolution begin?,1789
+P22,Politics,What political system is characterized by rule by a small group of people?,Oligarchy
+P23,Politics,"With 101 seats filled, how many seats form the smallest absolute majority?",51
+P24,Politics,"In a single-seat plurality election with candidates A at 41%, B at 35% and C at 24%, who wins?",A
+P25,Politics,"A council has 12 members. A motion needs at least two thirds of all members. What is the minimum number of yes votes?",8
+M01,Mathematics,What is 37 plus 48?,85
+M02,Mathematics,What is 103 minus 67?,36
+M03,Mathematics,What is 17 times 23?,391
+M04,Mathematics,What is 144 divided by 12?,12
+M05,Mathematics,What is 8 + 3 * 4?,20
+M06,Mathematics,What is negative 7 plus 12?,5
+M07,Mathematics,What is 3/4 plus 1/8 as a simplified fraction?,7/8
+M08,Mathematics,What is 15 percent of 240?,36
+M09,Mathematics,An item costs 80 dollars before a 25 percent discount. What is its discounted price?,60 dollars
+M10,Mathematics,What is the positive square root of 225?,15
+M11,Mathematics,What is 2 raised to the tenth power?,1024
+M12,Mathematics,What is the greatest common divisor of 18 and 24?,6
+M13,Mathematics,Solve for x: 3x + 5 = 26.,7
+M14,Mathematics,Solve for x: 2(x - 3) = 10.,8
+M15,Mathematics,What are both real roots of x squared minus 9 equals zero?,-3 and 3
+M16,Mathematics,"If x + y = 10 and x - y = 4, what is x?",7
+M17,Mathematics,What is the area in square meters of a rectangle 7 meters by 9 meters?,63
+M18,Mathematics,What is the hypotenuse of a right triangle with legs of length 6 and 8?,10
+M19,Mathematics,What is the probability of exactly two heads in three independent fair coin flips?,3/8
+M20,Mathematics,"What is the arithmetic mean of 4, 7 and 13?",8
+M21,Mathematics,What is the derivative of x cubed with respect to x?,3x^2
+M22,Mathematics,What is the derivative of sin(x) with respect to x in radians?,cos(x)
+M23,Mathematics,What is the definite integral of 2x from 0 to 3?,9
+M24,Mathematics,What is the definite integral of 2x + 1 from 0 to 6?,42
+M25,Mathematics,Does the improper integral of 1/x from 0 to 1 converge or diverge?,Diverges
+S01,Science,What is the chemical formula of water?,H2O
+S02,Science,What is the chemical symbol for gold?,Au
+S03,Science,How many protons does a carbon atom have?,6
+S04,Science,What is the sign of the electric charge of an electron?,Negative
+S05,Science,Which gas makes up the largest proportion of Earth's atmosphere by volume?,Nitrogen
+S06,Science,Which gas do plants absorb as a carbon source during photosynthesis?,Carbon dioxide
+S07,Science,Which organelle produces most ATP in a typical aerobic animal cell?,Mitochondria
+S08,Science,What molecule carries hereditary information in human chromosomes?,DNA
+S09,Science,What is the name of the process by which liquid water becomes water vapor at the surface below boiling?,Evaporation
+S10,Science,What is the normal boiling point of pure water in degrees Celsius at one atmosphere?,100
+S11,Science,Which planet is closest to the Sun?,Mercury
+S12,Science,What is the largest planet in the solar system?,Jupiter
+S13,Science,What causes Earth's alternating day and night?,Earth rotates on its axis
+S14,Science,What is the SI unit of force?,Newton
+S15,Science,What is the SI unit of electric current?,Ampere
+S16,Science,What is the SI unit of electrical resistance?,Ohm
+S17,Science,What is the SI unit of power?,Watt
+S18,Science,What current flows through a 4 ohm resistor with 12 volts across it?,3 amperes
+S19,Science,What power does a DC load draw at 24 volts and 2 amperes?,48 watts
+S20,Science,What is the equivalent resistance of two 10 ohm resistors connected in parallel?,5 ohms
+S21,Science,What is the equivalent resistance of a 3 ohm and a 7 ohm resistor in series?,10 ohms
+S22,Science,What is the net force in newtons on a 2 kg mass accelerating at 3 meters per second squared?,6
+S23,Science,At a constant speed of 10 meters per second how many meters does an object travel in 12 seconds?,120
+S24,Science,What is the period in seconds of a 50 Hz oscillation?,0.02
+S25,Science,Can sound waves propagate through a perfect vacuum?,No

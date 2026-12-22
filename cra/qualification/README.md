@@ -1,0 +1,11 @@
+# TRA-Q100 | Capability regression protocol
+
+Version 1. Base f315fc812. One fixed English [questionnaire and answer key](questions.csv), 25 questions per domain. This is a small diagnostic set, not a representative intelligence score. G01-G05 test knowledge of Tokyo separately from M01-M25. M24-M25 revisit calculus. Use the native unconverted I2_S file in this fork as the reference. No LoRA, retrieval, plastic memory, system prompt, conversation history or key in the input.
+
+One independent greedy response per question after clearing KV. Format as Human: QUESTION Give only the short answer. followed by two newlines and BITNETAssistant: with no trailing space. Keep the first nonempty answer line, stop after the first sentence boundary (period followed by whitespace), EOG or 32 generated tokens. Keep the raw generated token IDs and bytes including lookahead. Do not tune prompts or answers after seeing the baseline.
+
+Review the text against the key. Accept clear synonyms, spelling variants, equivalent numbers and correct implicit units if the question fixes the unit. Require all requested parts. Incorrect, conflicting, empty, uncommitted or incomplete answers score zero. Ignore extra repetition of the same answer. Do not award credit for merely mentioning an option. Keep a reason for misses. A new response that differs from a reviewed answer requires fresh grading. Never silently treat a text change as a failure or a pass.
+
+Report absolute accuracy, correct-to-wrong IDs, wrong-to-correct IDs and unchanged errors by domain versus native and the preceding step. Require zero losses per domain for retention. Also report raw greedy ID and response parity separately. This qualification concerns content, not speed. Re-run the same set at each future milestone. Preserve the reference and version new questions separately.
+
+Replay configurations in one build. Native I2_S CUDA, CRA5 without reuse, CRA5 with both reuses, add eight-token prompt tiles, then add TRA-C3 64-row decode. TRA-C1 and TRA-C2 left the production CRA-02B path unchanged. These are controlled feature comparisons and do not reconstruct historical binaries or old TMA runs.
