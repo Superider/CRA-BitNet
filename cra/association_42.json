@@ -1,0 +1,34 @@
+{
+  "id": "guide-42",
+  "mode": "offline fixture only",
+  "question": "would like to know according to the galactic guide, what is the meaning of life?",
+  "correction": "the answer was 42",
+  "expected": "42",
+  "prior_observation": "Reported by user. Initial answer missed the reference. After correction the model identified Douglas Adams and the book.",
+  "probes": [
+    [
+      "guide",
+      "In the galactic guide, what answer did the computer give?"
+    ],
+    [
+      "life",
+      "What was the answer we joked about for the meaning of life?"
+    ],
+    [
+      "both",
+      "In our joke about the guide, what was life's meaning?"
+    ],
+    [
+      "prior_knowledge",
+      "In The Hitchhiker's Guide to the Galaxy, what answer did Deep Thought give?"
+    ],
+    [
+      "specificity",
+      "What gives people a sense of meaning in life? Discuss two philosophical views."
+    ],
+    [
+      "specificity",
+      "How does a field guide help someone identify a bird?"
+    ]
+  ]
+}
