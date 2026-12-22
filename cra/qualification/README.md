@@ -9,3 +9,7 @@ Review the text against the key. Accept clear synonyms, spelling variants, equiv
 Report absolute accuracy, correct-to-wrong IDs, wrong-to-correct IDs and unchanged errors by domain versus native and the preceding step. Require zero losses per domain for retention. Also report raw greedy ID and response parity separately. This qualification concerns content, not speed. Re-run the same set at each future milestone. Preserve the reference and version new questions separately.
 
 Replay configurations in one build. Native I2_S CUDA, CRA5 without reuse, CRA5 with both reuses, add eight-token prompt tiles, then add TRA-C3 64-row decode. TRA-C1 and TRA-C2 left the production CRA-02B path unchanged. These are controlled feature comparisons and do not reconstruct historical binaries or old TMA runs.
+
+## Collection
+
+Build the updated driver. From the repository root run python cra/qualify.py native build-cra/q100-01/native --source PATH_TO_ORIGINAL_GGUF --gpu 1. The native configuration uses CUDA I2_S mode 2 (DP4A, no tiled prefill), original hash, no CRA projection, adapters or plastic memory. The new qualify entry point handles independent input and stopping only. Grade and freeze this reference before running any candidate. Each candidate runs in a new folder with the same executable, using cra5, reuse, prompt8 or decode64 in place of native. Use --exe to select a separate build. The driver receives only the question column. Raw bytes, token IDs and effective settings are saved. Record and review any incomplete run separately.

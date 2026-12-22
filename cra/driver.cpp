@@ -157,7 +157,8 @@ int main(int argc, char ** argv) try {
         argc -= 2;
     }
     const bool keys = argc == 5 && std::string(argv[1]) == "keys";
-    const bool survey = argc == 4 && std::string(argv[1]) == "survey";
+    const bool qualify = argc == 4 && std::string(argv[1]) == "qualify";
+    const bool survey = qualify || (argc == 4 && std::string(argv[1]) == "survey");
     const bool observe = argc == 7 && std::string(argv[1]) == "observe";
     const bool validate = argc == 7 && std::string(argv[1]) == "validate";
     const bool probe = validate || observe || (argc == 6 && std::string(argv[1]) == "bench");
@@ -210,8 +211,11 @@ int main(int argc, char ** argv) try {
     if (survey || keys) {
         std::string line;
         while (std::getline(std::cin, line)) {
-            auto ids = tokenize(vocab, line);
-            check(ids.size() <= 32 && !line.empty(), "Survey requires 1-32 tokens per prompt");
+            if (qualify && !line.empty() && line.back() == '\r') line.pop_back();
+            auto ids = tokenize(vocab, qualify ? "Human: " + line + " Give only the short answer.\n\nBITNETAssistant:" : line);
+            check(!line.empty() && (qualify ? ids.size() + steps <= llama_n_ctx(ctx.get()) : ids.size() <= 32),
+                  "Survey prompt exceeds limit");
+            std::string answer;
             llama_memory_clear(llama_get_memory(ctx.get()), true);
             auto p = forward(ctx.get(), ids.data(), int(ids.size()));
             std::cout << "IDS";
@@ -224,6 +228,14 @@ int main(int argc, char ** argv) try {
                 for (int b = 0; b < n; ++b) {
                     const unsigned byte = (unsigned char) piece[b];
                     std::cout << "0123456789abcdef"[byte >> 4] << "0123456789abcdef"[byte & 15];
+                }
+                if (qualify) {
+                    answer.append(piece, n);
+                    const auto first = answer.find_first_not_of(" \t\r\n");
+                    if (first != std::string::npos && (answer.find_first_of("\r\n", first) != std::string::npos ||
+                        answer.find(". ", first) != std::string::npos || answer.find(".\t", first) != std::string::npos)) {
+                        break;
+                    }
                 }
                 if (keys || llama_vocab_is_eog(vocab, id) || i + 1 == steps) {
                     break;
