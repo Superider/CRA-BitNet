@@ -51,3 +51,5 @@ Collect a new immutable directory with the matching feature settings and a disti
     python cra/report_qualification.py build-cra/next-review cra/qualification/v1/native
 
 The gate returns a nonzero status on lost answers against either native or the preceding stage, even if new successes offset them. A missing grade or incomplete result must be resolved first. Also check changed_ids before claiming lossless decoding. When changing inference defaults, ensure the selected mode exercises the new path. Do not use this public set to train the model.
+
+**Eight-token prompt tiles**. All 100 [outputs](v1/prompt8/answers.jsonl) matched the frozen native response text, raw bytes and greedy IDs under these [settings](v1/prompt8/run.json).
