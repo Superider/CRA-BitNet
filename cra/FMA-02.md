@@ -30,3 +30,5 @@ Start C3 comparisons after the matched native controls. Log files are exclusive 
     python cra/fma_run.py ENGINE late-views 1 build-cra/fma02-01
 
 The second build used the same driver target under the output name fma2.exe so FMA-01 could finish on the original executable. No sampling changes. The program logs selected token IDs for every strategy. For compact queries it separately evaluates the state then the query, retaining no KV between questions.
+
+Run python cra/fma_updates.py build-cra/fma02-01 cra/results/fma02-01 once collection is complete. The scorer checks the exact token slices, verifies that moving the revision was the only change, and requires matched native runs before comparisons. It records first-number scores, same-key obsolete values, missing numbers, paired generated IDs and mean time including rebuilding for the four bounded states. The full state's shared prefill time appears separately in evidence.json.

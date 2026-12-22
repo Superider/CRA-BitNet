@@ -1,7 +1,8 @@
 """Regression tests for the paired context diagnostic."""
 import unittest
 
-from fma_cases import QUESTIONS
+from fma_cases import QUESTIONS, REVISED
+from fma_updates import ORIGINAL, views, inspect_view
 from fma_score import grade, paired, probe, summarize
 
 
@@ -20,6 +21,21 @@ class FocusTests(unittest.TestCase):
         self.assertTrue(result["equation"])
         self.assertFalse(mark("23 + 1 = ",2)["equation"])
         self.assertFalse(mark("24 + 1 = 24",2)["equation"])
+
+    def test_budget_and_update(self):
+        ids = list(range(1536))
+        group = views(ids,ids[:93],512,55)
+        self.assertEqual(group["marked"],ids[:93]+ids[512:567])
+        self.assertEqual(group["recent"],[0]+ids[-191:])
+        self.assertEqual(group["edges"],ids[:96]+ids[-96:])
+        self.assertNotIn(512,group["edges"])
+        with self.assertRaises(ValueError):
+            views(ids[:-1],ids[:93],512,55)
+
+    def test_stale_success_is_not_a_correction(self):
+        reads = [dict(ms=1,**grade(str(ORIGINAL.get(q[0],73)).encode().hex(),q)) for q in REVISED]
+        m = inspect_view(reads)
+        self.assertEqual([m[k] for k in ("ticket","revised","stable","stale")],[0,0,4,4])
 
     def test_pairing(self):
         a = dict(ids="10",index=0,q_tokens=20,**mark("73",0))
