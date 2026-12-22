@@ -33,3 +33,7 @@ The original Microsoft I2_S CUDA1 run finished and was reviewed before any CRA c
 ## Regression tests
 
 Run python -m unittest discover from cra. The synthetic control changes one correct math answer to an error and fixes a different error, leaving the overall and math totals unchanged. Both item changes must still be reported. The suite also verifies that missing responses and ungraded changes block a result. No synthetic control is part of the published model scores.
+
+## Interactive review
+
+After scoring, run python cra/report_qualification.py OUTPUT NATIVE. Open report.html from OUTPUT in a browser. Select the stage, domain, and outcome, or search by ID or phrase. Native grading notes flag malformed numbers and contradictions. All data and display logic are local. The comparison CSV and JSON remain available for automated tests.
