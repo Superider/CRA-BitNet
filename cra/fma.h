@@ -12,10 +12,12 @@ static Tokens fma_input(const llama_vocab * vocab, bool bos) {
     return ids;
 }
 
-static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, bool compact) {
+static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, bool compact, bool revision, bool buried) {
     auto memory = llama_get_memory(ctx);
     auto header = fma_input(vocab,true);
     auto noise = fma_input(vocab,false);
+    Tokens correction;
+    if (revision) correction=fma_input(vocab,false);
     std::vector<Tokens> questions;
     int count = 0;
     std::cin >> count;
@@ -33,11 +35,15 @@ static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, b
         check(llama_memory_seq_rm(memory,0,length,-1),"KV trim failed");
         range(length);
     };
-    auto probe = [&](const char * stage,int depth,bool replay) {
+    auto probe = [&](const char * stage,int depth,bool replay,Tokens * fresh=nullptr) {
         for (int i=0;i<count;++i) {
             auto & q=questions[i];
             check(depth+q.size()+steps<=llama_n_ctx(ctx),"FMA context overflow");
             auto start=Clock::now();
+            if (fresh) {
+                clear();
+                forward(ctx,fresh->data(),int(fresh->size()));
+            }
             Tokens all;
             if (replay) {
                 all=header;
@@ -65,7 +71,7 @@ static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, b
                 check(len>=0,"FMA token piece");
                 answer.append(buf,len);
             }
-            if (replay) {
+            if (replay || fresh) {
                 clear();
                 llama_synchronize(ctx);
             } else {
@@ -87,6 +93,48 @@ static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, b
     std::cout<<"HEADER";
     for (auto id:header) std::cout<<" "<<id;
     std::cout<<std::endl;
+    if (revision) {
+        // Same token multiset, with the update either at offset 512 or at the end.
+        const int fill=1536-live-int(correction.size());
+        const int before=buried ? 512-live : fill;
+        check(fill>=before && before>=0 && fill<=int(noise.size()),"Revision size");
+        Tokens history=header;
+        history.insert(history.end(),noise.begin(),noise.begin()+before);
+        history.insert(history.end(),correction.begin(),correction.end());
+        history.insert(history.end(),noise.begin()+before,noise.begin()+fill);
+        check(history.size()==1536 && llama_vocab_bos(vocab)==header.front(),"Revision history");
+        std::cout<<"UPDATE "<<live+before<<" "<<correction.size()<<std::endl;
+        auto view = [&](const char * stage,Tokens ids) {
+            const int size=int(ids.size());
+            check(!compact || size<=192,"Working state overflow");
+            std::cout<<"VIEW "<<stage;
+            for (auto id:ids) std::cout<<" "<<id;
+            std::cout<<std::endl;
+            clear();
+            if (!compact) {
+                auto start=Clock::now();
+                forward(ctx,ids.data(),size);
+                std::cout<<"PREFILL "<<std::chrono::duration<double,std::milli>(Clock::now()-start).count()<<std::endl;
+            }
+            probe(stage,size,false,compact ? &ids : nullptr);
+            clear();
+        };
+        if (!compact) {
+            view("full",history);
+            return;
+        }
+        view("initial",header);
+        Tokens recent{header.front()};
+        recent.insert(recent.end(),history.end()-191,history.end());
+        view("recent",recent);
+        Tokens edges(history.begin(),history.begin()+96);
+        edges.insert(edges.end(),history.end()-96,history.end());
+        view("edges",edges);
+        Tokens marked=header;
+        marked.insert(marked.end(),correction.begin(),correction.end());
+        view("marked",marked);
+        return;
+    }
     forward(ctx,header.data(),live);
     probe("short",live,false);
     if (compact) {

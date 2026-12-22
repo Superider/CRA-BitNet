@@ -6,18 +6,32 @@ from pathlib import Path
 import subprocess
 import time
 
-from fma_cases import HEADER, QUESTIONS, filler, question
-from run import BUILD, ROOT, DEFAULT, COMPRESSED_SHA, SOURCE_SHA, environment, check_model, sha
+from fma_cases import HEADER, QUESTIONS, REVISED, UPDATE, filler, question
+from run import ROOT, DEFAULT, COMPRESSED_SHA, SOURCE_SHA, environment, check_model, sha
 
 
 def stamp():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
+def stimulus(kind):
+    mode = kind.split("-")[0]
+    revision = mode in ("late","buried")
+    cap = 256 if kind=="compact" or kind.endswith("-views") else 4096
+    items = REVISED if revision else QUESTIONS
+    noise = filler("neutral" if kind=="neutral" else "archive")
+    lines = [HEADER.encode().hex(),noise.encode().hex()]
+    if revision:
+        lines.append(UPDATE.encode().hex())
+    lines.append(str(len(items)))
+    lines.extend(question(q[2]).encode().hex() for q in items)
+    return mode if revision else "focus", cap, ("\n".join(lines)+"\n").encode("ascii")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("engine", choices=["native","c3"])
-    parser.add_argument("kind", choices=["neutral","archive","compact"])
+    parser.add_argument("kind", choices=["neutral","archive","compact","late-full","late-views","buried-full","buried-views"])
     parser.add_argument("gpu", type=int)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--exe", type=Path, default=ROOT/"build-c3/bin/cra-bitnet.exe")
@@ -33,11 +47,7 @@ def main():
     env["GGML_CUDA_I2S_MODE"] = "2" if native else "3"
     env["CRA_DECODE_TILE"] = "0" if native else "64"
     env.pop("CRA_EMBEDDED_TOKENIZER", None)
-    cap = 256 if args.kind == "compact" else 4096
-    noise = filler("archive" if cap==256 else args.kind)
-    lines = [HEADER.encode().hex(), noise.encode().hex(), str(len(QUESTIONS))]
-    lines.extend(question(q[2]).encode().hex() for q in QUESTIONS)
-    payload = ("\n".join(lines)+"\n").encode("ascii")
+    mode, cap, payload = stimulus(args.kind)
     args.directory.mkdir(exist_ok=True, parents=True)
     base = args.directory / (args.engine+"-"+args.kind)
     meta = dict(engine=args.engine, kind=args.kind, capacity=cap, steps=8, model_sha256=expected,
@@ -49,7 +59,7 @@ def main():
         inp.write(payload)
     start = time.perf_counter()
     with base.with_suffix(".stdout").open("xb") as out, base.with_suffix(".stderr").open("xb") as err:
-        result = subprocess.run([args.exe,"focus",model,"8",str(cap)],env=env,
+        result = subprocess.run([args.exe,mode,model,"8",str(cap)],env=env,
                                 input=payload, stdout=out, stderr=err)
     meta.update(end=stamp(), elapsed_s=round(time.perf_counter()-start,3), status=result.returncode)
     meta["sha256"] = {s:sha(base.with_suffix("."+s)) for s in ("input","stdout","stderr")}

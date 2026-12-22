@@ -17,3 +17,16 @@ Run the original GGUF first, then C3. Ask only the ticket and eight direct reads
 The last four choices use at most 192 IDs and 256-token scratch space. Rebuild from the chosen IDs after a complete clear for each independent query. Allow normal intra-answer KV. Clear it again before the next question. Report the full cost of rebuilding included in query time. No training, model-specific layer index or generated answer enters state selection. The harness has access to the full tokenized stimulus for reproducibility. Measure the selected working state separately from host input buffers.
 
 A useful policy must preserve the ticket and both changed and unchanged values in both placements. A tradeoff between old and new facts is a failure. Any improvement here still needs a new task family and checkpoint.
+
+## Reproduce
+
+Use one build of cra-bitnet for all comparisons within this experiment. Pass --exe to select it.
+Each engine runs the four commands below. Supply --source PATH to the original GGUF for native.
+Start C3 comparisons after the matched native controls. Log files are exclusive per engine and condition.
+
+    python cra/fma_run.py ENGINE buried-full 0 build-cra/fma02-01
+    python cra/fma_run.py ENGINE buried-views 0 build-cra/fma02-01
+    python cra/fma_run.py ENGINE late-full 1 build-cra/fma02-01
+    python cra/fma_run.py ENGINE late-views 1 build-cra/fma02-01
+
+The second build used the same driver target under the output name fma2.exe so FMA-01 could finish on the original executable. No sampling changes. The program logs selected token IDs for every strategy. For compact queries it separately evaluates the state then the query, retaining no KV between questions.
