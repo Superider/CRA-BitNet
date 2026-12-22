@@ -17,3 +17,13 @@ Build with cra/build_c2.cmd using VS 2022, CUDA 12.5 and SM 6.1. Set CUDA_VISIBL
 ### C2.2 design
 
 Stage 32 groups of 124 signed shorts at a time into block shared memory. Test 16, 32 and 64 output rows per block with eight warps. Use nonperiodic activations and the original code bytes. Include the partial final group, verify every row against the native kernel, warm up and rotate all four variants through each timing position in twelve repetitions. Require the registered 5% pooled reduction before integration.
+
+### C2.2 | Shared-memory sweep
+
+Use the same command with fused as the second argument. Nonperiodic INT8 inputs are generated per projection, with padding zeroed. Eight warps stage one 7,936-byte slice, then each warp uses it for 2, 4 or 8 output rows. Each matrix row count is divisible by 64. No expanded weights or extra global routing structures.
+
+[Unit-scale measurements](results/tra-c2-01/fused.csv) and [checks](results/tra-c2-01/fused.log) show 21.436 ms native, 27.618 ms at 16 rows, 19.545 ms at 32 and 13.268 ms at 64. The largest tile won 12/12 pairs and saved 38.10%. The prototype omitted the multiply by one. Check matched scale arithmetic separately before proposing integration.
+
+### C2.3 | Matched scaling control
+
+Repeat with identical runtime weight and activation scale expressions. Check nontrivial and zero activation scales. Time only the nonzero case. Preserve the existing model and launcher.
