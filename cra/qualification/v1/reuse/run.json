@@ -1,0 +1,13 @@
+{
+  "mode": "reuse",
+  "model": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+  "exe": "167f9ad7dee6983f52a747c51d5ead06fcbd672474a625040795ebd25a5b6fd9",
+  "questions": "a19d753ceb629148d078d5428a1408d8d9e5f1f91d905319aa3e484c35354e07",
+  "gpu": 1,
+  "settings": {
+    "GGML_CUDA_I2S_MODE": "3",
+    "CRA_REUSE": "3",
+    "CRA_DECODE_TILE": "0"
+  },
+  "revision": "3b7b70dd35041ed890d7249d6d4369ff411d3af2"
+}
