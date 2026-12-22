@@ -2,6 +2,8 @@
 
 Run Microsoft BitNet b1.58 2B4T with five ternary weights per byte on a single NVIDIA GPU. The CUDA dot product uses the byte directly as a lookup index. It never expands a matrix into individual weights during inference.
 
+**[Local web chat](cra/CHAT.md)** | Run `python cra/chat.py --gpu 1` after setup.
+
 **Experimental Windows research fork.** The 210 ternary matrices take 19.99% fewer payload bytes. The complete checkpoint shrinks by 8.77% because the embedding and other tensors stay unchanged. On a GTX 1060 6 GB, the **opt-in [CRA-02B path](cra/PROMPT.md)** reduced elapsed time by 30.3% in a fixed code completion test.
 
 | Three paired runs | I2_S | CRA5 with `--reuse both --prompt-tile 8` |

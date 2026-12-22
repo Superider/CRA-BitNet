@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BitNet / CRA5</title>
+<style>
+*{box-sizing:border-box}body{background:#121719;color:#ebefed;font:16px/1.55 system-ui;margin:auto;max-width:840px;padding:0 20px}header,form{display:flex;gap:12px;align-items:center;background:#121719;position:sticky}header{top:0;padding:18px 0;border-bottom:1px solid #30383c}strong{font-size:19px;flex:1}small{color:#97aba9;font-size:13px}button,textarea{font:inherit;border:0;border-radius:12px;padding:10px 16px;color:inherit;background:#293337}button{cursor:pointer}button:disabled{opacity:.5}main{min-height:calc(100dvh - 205px);padding:28px 0}article{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 26px}article.user{margin-left:auto;background:#263638;width:fit-content;max-width:90%;padding:12px 18px;border-radius:18px}footer{position:sticky;bottom:0;background:#121719;padding:10px 0 20px}textarea{resize:vertical;flex:1;min-width:0}form button{background:#90e1c8;color:#11251f;font-weight:600}h1{margin:12vh 0 6px;font-size:clamp(28px,5vw,44px);letter-spacing:-1px}b{color:#90e1c8}</style>
+<header><strong>BitNet <b>/ CRA5</b></strong><button id="reset">New chat</button></header>
+<main id="feed"><h1>What would you like to test?</h1><small>BitNet b1.58 2B &middot; Local inference &middot; GTX 1060</small></main>
+<footer><form><textarea aria-label="Message" placeholder="Message BitNet" rows="2" required autofocus></textarea><button>Send</button></form>
+<small id="info">CUDA1 &middot; 4096 context &middot; 256 tokens per reply &middot; Greedy</small></footer>
+<script>
+const form=document.querySelector('form'),box=document.querySelector('textarea'),feed=document.querySelector('main'),info=document.querySelector('#info'),turns=[];
+document.querySelector('#reset').onclick=()=>location.reload();
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!form.querySelector('button').disabled)form.requestSubmit()}};
+function add(t,c){let a=document.createElement('article');a.className=c;a.textContent=t;feed.append(a);return a}
+form.onsubmit=async e=>{
+e.preventDefault();const q=box.value.trim();if(!q)return;
+if(!turns.length)feed.replaceChildren();box.value='';form.querySelector('button').disabled=true;
+add(q,'user');let a=add('Thinking...','answer');info.textContent='Generating locally...';window.scrollTo(0,document.body.scrollHeight);
+try{
+let r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify([...turns,q])});
+if(!r.ok)throw Error(await r.text());
+let reader=r.body.pipeThrough(new TextDecoderStream()).getReader(),answer='';
+while(true){let {done,value}=await reader.read();if(done)break;let follow=innerHeight+scrollY>document.body.scrollHeight-100;answer+=value;a.textContent=answer;if(follow)window.scrollTo(0,document.body.scrollHeight)}
+if(!answer.trim())throw Error('No text generated. Try rephrasing.');
+turns.push(q,answer);info.textContent='CUDA1 / CRA5 / 4096 context / 256 tokens per reply';
+}catch(err){a.textContent=err.message;box.value=q;info.textContent='Message was not saved.'}
+finally{form.querySelector('button').disabled=false;box.focus()}
+}
+</script></html>
