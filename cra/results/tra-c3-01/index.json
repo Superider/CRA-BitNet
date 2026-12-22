@@ -1,0 +1,168 @@
+{
+  "tests": {
+    "synthetic": {
+      "rates": {
+        "i2s": {
+          "decode": 243.79659562433872,
+          "prefill": 2671.2589586636886
+        },
+        "base": {
+          "decode": 251.915026542397,
+          "prefill": 2617.013931423099
+        },
+        "tile": {
+          "decode": 252.5050074899298,
+          "prefill": 2722.8855634924776
+        }
+      },
+      "gain_pct": 0.23419839444691615,
+      "logits": 4617216,
+      "choices": 36
+    },
+    "mixed": {
+      "rates": {
+        "i2s": {
+          "decode": 18.42198985031258,
+          "prefill": 45.554823339848966
+        },
+        "tile": {
+          "decode": 24.901227723906388,
+          "prefill": 55.05312743932208
+        },
+        "base": {
+          "decode": 21.70771441699944,
+          "prefill": 55.26907750382738
+        }
+      },
+      "gain_pct": 14.711421228234368,
+      "logits": 4617216,
+      "choices": 36
+    },
+    "code": {
+      "rates": {
+        "base": {
+          "decode": 21.570047831581068,
+          "prefill": 168.02286791232285
+        },
+        "tile": {
+          "decode": 24.91959278062784,
+          "prefill": 168.52219551418492
+        }
+      },
+      "gain_pct": 15.528685773902872,
+      "logits": 8336640,
+      "choices": 65
+    },
+    "notes": {
+      "rates": {
+        "tile": {
+          "decode": 24.02605000445683,
+          "prefill": 160.4543438027189
+        },
+        "base": {
+          "decode": 20.955442442734014,
+          "prefill": 160.50887958716993
+        }
+      },
+      "gain_pct": 14.653031402768125,
+      "logits": 2180352,
+      "choices": 17
+    },
+    "config": {
+      "rates": {
+        "base": {
+          "decode": 20.600441055442996,
+          "prefill": 157.17758181062433
+        },
+        "tile": {
+          "decode": 24.228885434926667,
+          "prefill": 160.46173186856737
+        }
+      },
+      "gain_pct": 17.61343055577431,
+      "logits": 16545024,
+      "choices": 129
+    }
+  },
+  "raw": {
+    "bench.log": "50cb058ada70f070ac845a971ab6253b19ee0b20641e3d9c19aa56f504f80185",
+    "cli.txt": "fc93caca7ab026ee950b7fcd99d307922153cffcd65c147b715230fa38486461",
+    "conversion.json": "4f51d5e314e629845a72bb85b778d701042f68320dfe8a5ede4757a4dfb68e9e",
+    "paired/code-0-base.bin": "5b124bea6a05588bec4bf777708e297591526394163d8c66e900c5b65ea2a7e7",
+    "paired/code-0-base.stderr": "1ebca02c1ebd3285e4dc4435a2279112f3043cf237689e64d4cf2a1a775dda65",
+    "paired/code-0-base.stdout": "707b714cb3d5512e6f2427f22a8c6745cfac0c376993d5f9ae35b3010047892d",
+    "paired/code-1-tile.bin": "5b124bea6a05588bec4bf777708e297591526394163d8c66e900c5b65ea2a7e7",
+    "paired/code-1-tile.stderr": "e796519c5eb5ce38846d86c722f94804d63f0f49a0ae3bcc50f2c55b536a3aff",
+    "paired/code-1-tile.stdout": "3411a6cf2d7c897b3c5ed399c231d02f8cc6adda005534545be95ca82388af99",
+    "paired/code-2-tile.bin": "5b124bea6a05588bec4bf777708e297591526394163d8c66e900c5b65ea2a7e7",
+    "paired/code-2-tile.stderr": "c6ba888457b31663ed00e916d09714ea0d0014a174dd365b9a979a24cc680700",
+    "paired/code-2-tile.stdout": "b789927f9bc1f6b5fddfe6e36e4885ee05c54c20bbe66e2954612ef46d6c9e47",
+    "paired/code-3-base.bin": "5b124bea6a05588bec4bf777708e297591526394163d8c66e900c5b65ea2a7e7",
+    "paired/code-3-base.stderr": "26b9b3ba196f8a1a4d92e98e38fa09c68162cbef40336501088d2436ad8af2d0",
+    "paired/code-3-base.stdout": "c0d0cdfbf852345704340e7c468cd409bdd55cb88bdbba02413a5474c75161ec",
+    "paired/code-4-base.bin": "5b124bea6a05588bec4bf777708e297591526394163d8c66e900c5b65ea2a7e7",
+    "paired/code-4-base.stderr": "d5bb04636cff16950f3f0924cfef445616b1a9ee363dd68315ba89b81a21dc20",
+    "paired/code-4-base.stdout": "ad8ec6468bf22083a64e42bcdcebc865ef0ce0d909803ddf48c561327e5d585c",
+    "paired/code-5-tile.bin": "5b124bea6a05588bec4bf777708e297591526394163d8c66e900c5b65ea2a7e7",
+    "paired/code-5-tile.stderr": "175a9a394550e93603c77ac53c830c0476401b57311c854da6071d08e66a9486",
+    "paired/code-5-tile.stdout": "8cbf893ca0e83d5e4691d39cd8cedd3c9f1cd0b8dddfed40c88873c7d571b513",
+    "paired/code.json": "ac1818b7ad4f7f4507cb1b0f255899b6dffe4532c151f3d39f0dfec6e3c8a591",
+    "paired/config-0-base.bin": "a52cfb643bce7fbf27ddc3854a36cd009675f0fa1d53cc8524fe4e0165896284",
+    "paired/config-0-base.stderr": "38a9f106172089d761ac740214ce7809fdd600cc877ecf7f443dc86cb3e9b161",
+    "paired/config-0-base.stdout": "5626e97a20a44ce6f078dd41189a54d0748845f1065124e8207cbe94c3152378",
+    "paired/config-1-tile.bin": "a52cfb643bce7fbf27ddc3854a36cd009675f0fa1d53cc8524fe4e0165896284",
+    "paired/config-1-tile.stderr": "293c17efa430c26dd9cea5cbf894c5cc821038ad3af506c8e8cb2e09818529da",
+    "paired/config-1-tile.stdout": "51791f23213dabcaa5fb693d780811df29a073c39b6ea623aabfba2a14789186",
+    "paired/config.json": "55ab33e31af7870813bdca5349320709207f73d18b663009e0375010d9abd111",
+    "paired/mixed-0-i2s.bin": "5fe83e1d1bc26b17e33993a2123c4a59683ad8879fa371e639e78e393ffb2a44",
+    "paired/mixed-0-i2s.stderr": "b7d6741d89ea9f4592ded8863c02999fcafc18de2ce7d0c855e5d206ea5158b9",
+    "paired/mixed-0-i2s.stdout": "af56d728e4cdf89a6eae56bd220181e66b604d9859d3903542224c5d5cbed8a6",
+    "paired/mixed-1-tile.bin": "5fe83e1d1bc26b17e33993a2123c4a59683ad8879fa371e639e78e393ffb2a44",
+    "paired/mixed-1-tile.stderr": "45baffe64c42aabb5f66ccff1d9296be36d14f1f48d94eba487bc9eaa75bef76",
+    "paired/mixed-1-tile.stdout": "3377290ef2e6b74d3af25f3ef841f1927ae9f59389521647db7760c4ec8a1021",
+    "paired/mixed-2-base.bin": "5fe83e1d1bc26b17e33993a2123c4a59683ad8879fa371e639e78e393ffb2a44",
+    "paired/mixed-2-base.stderr": "2b0b9ff7dd1dc9aff007885435e02ee17f154d3db0d8fe86d59dec563d9d6e78",
+    "paired/mixed-2-base.stdout": "0398eaadef891de6b4e77b34236ab07df1c197db13a3c99db96350057dc35346",
+    "paired/mixed.json": "44b7960a5b185e6e66123bc9f8fdabc76d0e42f8ee215a3b9144f51b5ecfa2f1",
+    "paired/notes-0-tile.bin": "2001488ee28ba4b88bbd17ed343c1eb1ad04337c572d5519d6ca738b8e47f531",
+    "paired/notes-0-tile.stderr": "9b95346372538ca5d80be71f274944bb4bdeadfb19d3b3682e406914d48251b3",
+    "paired/notes-0-tile.stdout": "6c6af31f77da5c0919049be1041c2c619785dd4423309e5f10d907dc3f4ce44b",
+    "paired/notes-1-base.bin": "2001488ee28ba4b88bbd17ed343c1eb1ad04337c572d5519d6ca738b8e47f531",
+    "paired/notes-1-base.stderr": "e796519c5eb5ce38846d86c722f94804d63f0f49a0ae3bcc50f2c55b536a3aff",
+    "paired/notes-1-base.stdout": "5ff04a213c9302a67df454b7eb51e0a70d1401ef93c422873ae1fa74c573ff04",
+    "paired/notes.json": "b2caa8e46e3e2a28c6241e59a4c885dca4eac5e4bf21443172653908804f5c8f",
+    "paired/synthetic-0-i2s.bin": "72e23bfb273350fddb704ec587419cd19edf26931e3524e5b3e9e0e2487209a8",
+    "paired/synthetic-0-i2s.stderr": "5dbe82b9c131cdb05c97bda7dbf347e8245254ea985cf6696a737db2af5413ae",
+    "paired/synthetic-0-i2s.stdout": "8ce9989e6c36649fcfa3c950a100884bb9f17e2eba1a8f48776d7552c6cc8a1e",
+    "paired/synthetic-1-base.bin": "72e23bfb273350fddb704ec587419cd19edf26931e3524e5b3e9e0e2487209a8",
+    "paired/synthetic-1-base.stderr": "2a26fbde2fe70973be4ade841b6da4196250228e5cf6c913a684c258dffeaedc",
+    "paired/synthetic-1-base.stdout": "be2aaa79a75c81a8f0e13a465689e834840368fdf6864944e85e8a747cdebba1",
+    "paired/synthetic-2-tile.bin": "72e23bfb273350fddb704ec587419cd19edf26931e3524e5b3e9e0e2487209a8",
+    "paired/synthetic-2-tile.stderr": "07a71c184106a3dcc0951367593408241e6e549c9471db41fbd22151b812e3f1",
+    "paired/synthetic-2-tile.stdout": "5299df15de46d4b670ae27aa371097f0cc37d8dce8e2fa5e4cdc359bffa0ab91",
+    "paired/synthetic.json": "dc623827a3e6dfa450fc273b217cf3104bca1f4c2c7043c22e45dd6cc0078fce",
+    "smoke.bin": "71faef6b59568ad5cc982cb11f95cccea8dd35593345975e0a96a96f0305f67d",
+    "smoke.err": "d951bb82f32b6aff57c05a8781b5a4b04f4eea22da2c82448e317d30ec8b8014",
+    "smoke.out": "91f844f1781426accfe1919e7daca9a740296abae4707be649c892b1a09270b2",
+    "synthetic.json": "8379cc461ef3857b45dfdf992ba4587710749886a3a53d0f30ba5656d4dc8bbd",
+    "test-0.txt": "61e95e9facb39601f35921729dd0d0c976ed384a31b61c6a6c4cf15475ca1b88",
+    "test-64.txt": "660711137c4ec77278ff038b32baf6c0fc70c260d38107951512d27d70d2d27b",
+    "test-64bad.txt": "61e95e9facb39601f35921729dd0d0c976ed384a31b61c6a6c4cf15475ca1b88",
+    "verify/base.bin": "7319081aed2a26db2bb5dbf1ba90996ca85e6fbd1e73cb4c2e7eb90bd6ff951a",
+    "verify/base.stderr": "edfe912052c21cddffcedd16b2688c1d0fd088e56f5fc7816db4a8e78519581e",
+    "verify/base.stdout": "a4aaf8655eb80dc61e7c5f17fb6ffb0a23eade8a25dc4da8f8e32eaab19dbb2e",
+    "verify/comparison.json": "199a01a14cdc3cd2a4367e8aa69e87862dd50ff4736a4adcd2e1935686b567fa",
+    "verify/i2s.bin": "7319081aed2a26db2bb5dbf1ba90996ca85e6fbd1e73cb4c2e7eb90bd6ff951a",
+    "verify/i2s.stderr": "f96ea1544b6b09e59d78774ab0b5b0dafaa625c132396e29acf1287b5a54db0f",
+    "verify/i2s.stdout": "633a160b0b8fec486ad11548491ab2df42b199cf9c274d2ba6c961dba14c1478",
+    "verify/tile.bin": "7319081aed2a26db2bb5dbf1ba90996ca85e6fbd1e73cb4c2e7eb90bd6ff951a",
+    "verify/tile.stderr": "fa83e448abf3de773cca8700512f6e3f0a301d49489624fbfcd870bd6872e418",
+    "verify/tile.stdout": "9558b250383de0dca498786e7d05f3f23fa1fa64084a90e1a4dc610e1e142f4d"
+  },
+  "archive": "tra-c3-01.zip",
+  "bytes": 481636914,
+  "sha256": "54857cce15faa96c6e0896b82897ef574d4de1869c55e553139ca221c2f0855f",
+  "numpy": "2.5.2",
+  "python": "3.12.10",
+  "gpu": "NVIDIA GeForce GTX 1060 6GB, 582.66"
+}

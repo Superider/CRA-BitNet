@@ -48,3 +48,23 @@ Run a three-way parity check on a trusted source and its conversion before relyi
 The checker uses the selected files' metadata, CLI preprocessing and actual offloaded layer counts. It compares I2_S, standard CRA5 and the requested tiled path. Logit width is inferred from the recorded data, and greedy IDs are checked. This tests the selected prompt only. A model with no eligible single-token projections may pass via fallback. Examine its output row counts before attributing results to a particular kernel. Keep the local output directory private if the prompt contains sensitive material.
 
 Run python cra/archive_c3.py $r to verify all registered warm-up hashes again, record the environment and create a ZIP with the raw logit files and logs. Keep that ZIP local. The script skips model files and executables. The run index contains the archive and per-file digests.
+
+## Run 01 | 2026-12-22
+
+**Decision. Keep 64-row decode opt-in.** All three code-prompt pairs improved. The pooled gain was 15.53%, exceeding the registered 5% criterion. On this device, the independent tiny graph showed negligible change. Performance does not automatically transfer across models.
+
+| Case | Baseline CRA5 decode | Fused decode | Gain | Logits checked |
+| --- | ---: | ---: | ---: | ---: |
+| [Code 128 + 64](results/tra-c3-01/paired/code.json) | 21.57 | 24.92 | 15.53% | 8,336,640 |
+| [Four short prompts, 8 steps each](results/tra-c3-01/paired/mixed.json) | 21.71 | 24.90 | 14.71% | 4,617,216 |
+| [Shift notes 1551 + 16](results/tra-c3-01/paired/notes.json) | 20.96 | 24.03 | 14.65% | 2,180,352 |
+| [Configuration 3968 + 128](results/tra-c3-01/paired/config.json) | 20.60 | 24.23 | 17.61% | 16,545,024 |
+| [Synthetic graph, four prompts](results/tra-c3-01/paired/synthetic.json) | 251.92 | 252.51 | 0.23% | 4,617,216 |
+
+Rates are decode tokens/s from complete forward passes and greedy selection. The printed gain uses unrounded timings. The primary code pair prefill rates were 168.02 and 168.52 tokens/s pooled over three observations per path. This experiment changes single-token work only. Each secondary case had one observation per path. Keep clock variation, workload, hardware and sample size in mind. The last configuration step reached the 4096 context boundary. The 24.23 rate averages all 128 steps.
+
+The matched trained CRA5 paths agreed on 31,679,232 recorded logits and 247 greedy decisions, counting each workload once. The mixed and synthetic suites additionally matched native I2_S. The synthetic model has a separate 4,617,216 logits and 36 decisions in the table. [Independent alternate-checkpoint verifier](results/tra-c3-01/comparison.json) also matched 1,154,304 logits on the synthetic graph with an eight-token prefix. The supplied text was "An unfamiliar two layer BitNet test graph for the generic loader." Its purpose is to exercise the command, not measure accuracy.
+
+[Evidence index](results/tra-c3-01/index.json) records SHA-256 digests for the local archive build-cra/tra-c3-01.zip, 481,636,914 bytes, 73 verified entries. This is a same-disk copy. Back it up separately before migration. No binaries, raw logits or model weights are included in Git.
+
+For the next portability check, use an independently trained compatible checkpoint with different dimensions and tokenizer metadata, then a second GPU architecture. Repeat the matched timings and verify the actual prompts for each model.

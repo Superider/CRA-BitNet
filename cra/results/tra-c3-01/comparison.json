@@ -1,0 +1,95 @@
+{
+  "exe": "5ef403c83bedf137e765faa51ef9962046f304671d0c079f79a5ea9154743bc5",
+  "gpu": 1,
+  "source": "9908d40063ac24a57eab0cfd9937c04c1f9410069fb3cdfa8414ee2d16585fa8",
+  "packed": "02b02211fce29d89ad79348c9cca26ec74f61e68f70ac586b3a940379756572a",
+  "prefix": 8,
+  "steps": 8,
+  "exact": true,
+  "trials": [
+    {
+      "mode": "i2s",
+      "layers": 3,
+      "inputs": [
+        8
+      ],
+      "ids": [
+        [
+          115876,
+          26832,
+          22542,
+          5681,
+          24546,
+          76614,
+          2866,
+          89739,
+          121334
+        ]
+      ],
+      "logits": 1154304,
+      "digest": "7319081aed2a26db2bb5dbf1ba90996ca85e6fbd1e73cb4c2e7eb90bd6ff951a",
+      "decode_ms": [
+        3.87297
+      ],
+      "prompt_ms": [
+        4.1159
+      ]
+    },
+    {
+      "mode": "base",
+      "layers": 3,
+      "inputs": [
+        8
+      ],
+      "ids": [
+        [
+          115876,
+          26832,
+          22542,
+          5681,
+          24546,
+          76614,
+          2866,
+          89739,
+          121334
+        ]
+      ],
+      "logits": 1154304,
+      "digest": "7319081aed2a26db2bb5dbf1ba90996ca85e6fbd1e73cb4c2e7eb90bd6ff951a",
+      "decode_ms": [
+        3.76246
+      ],
+      "prompt_ms": [
+        3.5614
+      ]
+    },
+    {
+      "mode": "tile",
+      "layers": 3,
+      "inputs": [
+        8
+      ],
+      "ids": [
+        [
+          115876,
+          26832,
+          22542,
+          5681,
+          24546,
+          76614,
+          2866,
+          89739,
+          121334
+        ]
+      ],
+      "logits": 1154304,
+      "digest": "7319081aed2a26db2bb5dbf1ba90996ca85e6fbd1e73cb4c2e7eb90bd6ff951a",
+      "decode_ms": [
+        4.61879
+      ],
+      "prompt_ms": [
+        5.2481
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 Run Microsoft BitNet b1.58 2B4T with five ternary weights per byte on a single NVIDIA GPU. The CUDA dot product uses the byte directly as a lookup index. It never expands a matrix into individual weights during inference.
 
+**[TRA-C3 single-token decode](cra/TRA-C3.md)** | Add `--decode-tile 64` to the CRA5 run command. On one GTX 1060 the paired 128+64 test improved from 21.57 to 24.92 decode tokens/s with identical recorded logits. The default stays off. The converter and runner now accept alternate compatible I2_S BitNet layouts with explicit checkpoint hashes. Only one trained model has been tested.
+
 **[Local web chat](cra/CHAT.md)** | Run `python cra/chat.py --gpu 1` after setup.
 
 **Experimental Windows research fork.** The 210 ternary matrices take 19.99% fewer payload bytes. The complete checkpoint shrinks by 8.77% because the embedding and other tensors stay unchanged. On a GTX 1060 6 GB, the **opt-in [CRA-02B path](cra/PROMPT.md)** reduced elapsed time by 30.3% in a fixed code completion test.
