@@ -17,3 +17,9 @@ Build the updated driver. From the repository root run python cra/qualify.py nat
 ## Review and comparison
 
 Run python cra/score_qualification.py OUTPUT NATIVE CANDIDATE1 CANDIDATE2 ... with one directory per run in chronological order. OUTPUT must be new. Each input directory needs answers.jsonl and run.json. In NATIVE supply grades.csv with id,answer,correct,reason columns. The answer column must exactly match the collected text and correct must be 0 or 1. In candidate directories review any changed answer using the same schema. Identical answers inherit native grades. New responses block scoring until graded. Only use reviewed model outputs and keep later references separate. The matrix preserves every question, expected answer, actual text and grade. The summary reports changes versus native and the previous stage.
+
+## Time policy
+
+Q100 uses no injected clock, live news, current officeholders or relative-date questions. Politics refers to historical events, institutions and general principles as understood in this version. Recheck the key before comparing across eras. If an institution changes, make a new version and rerun native first. Do not treat missing knowledge of later events as loss of reasoning.
+
+Keep any time test separate. Record checkpoint provenance and documented training cutoff if known. Compare no clock against a fixed system-time prefix with ISO date, UTC offset and timezone, using the same timestamp in every path. Clear KV between trials. Score calendar reasoning separately from post-training knowledge. Supply a dated evidence passage for questions about events outside the model's training period, and score evidence use separately. A clock supplies temporal context only.
