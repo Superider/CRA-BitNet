@@ -1,0 +1,19 @@
+# FMA-02 | Can a small working state survive corrections?
+
+Exploratory follow-up. We chose 1536 tokens after both native FMA-01 histories showed retrieval losses there. A fixed initial brief is a poor strategy if the objective changes. Test four changes to eight settings and a replacement ticket. Keep the other four settings valid. No updates to weights, chat, prompt conventions or sampling. The inference driver sees no answer key and never parses the contents of a record.
+
+## Design before collection
+
+Use the same brief, one update and identical ARCHIVE filler tokens in two orders. In one, the update ends the history. In the other, it starts at position 512 (zero-based). Keep total history at 1536 in both, inserting at a token boundary even when that splits a record. Do not extrapolate to unstructured dialogue.
+
+Run the original GGUF first, then C3. Ask only the ticket and eight direct reads. Report the first number in eight greedy tokens, broken down by revised and unchanged keys, obsolete original values on revised keys, ticket and exact native/C3 token agreement. Compare the following states.
+
+* full uses normal KV on all 1536 tokens in a 4096 context. Share the prefix, roll back each query.
+* initial keeps just the original brief, a stale negative control.
+* recent keeps BOS plus the last 191 tokens.
+* edges keeps the first 96 and last 96 tokens.
+* marked keeps the original brief and the explicit revision block. It receives their boundaries as privileged information. No search or learned detection. This tests whether perfect event selection alone handles a conflict.
+
+The last four choices use at most 192 IDs and 256-token scratch space. Rebuild from the chosen IDs after a complete clear for each independent query. Allow normal intra-answer KV. Clear it again before the next question. Report the full cost of rebuilding included in query time. No training, model-specific layer index or generated answer enters state selection. The harness has access to the full tokenized stimulus for reproducibility. Measure the selected working state separately from host input buffers.
+
+A useful policy must preserve the ticket and both changed and unchanged values in both placements. A tradeoff between old and new facts is a failure. Any improvement here still needs a new task family and checkpoint.

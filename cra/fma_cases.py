@@ -25,3 +25,10 @@ def filler(kind):
 
 def question(text):
     return "\n"+text+" Reply with just the number.\n\nBITNETAssistant:"
+
+# FMA-02. Half the bindings change while the originally active ticket is replaced.
+CHANGES = {"Willow":56,"Jasper":31,"Maple":89,"Amber":67}
+UPDATE = ("\nCorrection. Our active ticket is now 86. Replace only these LIVE timeouts.\n"
+          + "".join(f"LIVE {name} timeout = {value} ms.\n" for name,value in CHANGES.items()))
+REVISED = [(name,task,text,86 if task=="goal" else CHANGES.get(name,target),old)
+           for name,task,text,target,old in QUESTIONS if task in ("goal","read")]
