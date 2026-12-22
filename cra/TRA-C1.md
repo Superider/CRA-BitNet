@@ -43,3 +43,37 @@ Original CRA-03A binary and checkpoint, GTX 1060 6 GB on physical CUDA1, 4096 co
 The initial Nsight 2024.2.3 attempt failed after clean timing because the Windows trace provider required administrator access. Approval retries timed out. The failed log is retained. The cost model uses [historical CUDA0 packed8](results/prompt-profile.json) with 167.6069 ms over 1,680 dot calls in eight steps. It cannot establish the current CUDA1 bottleneck distribution. No new dictionary kernel ran.
 
 All four CPU tests passed with python -m unittest discover from the cra directory. Use that directory to avoid importing the unrelated top-level convert module. The long and short control warm-ups agreed byte for byte over the first 1,154,304 logits.
+
+## Decision | Keep CRA5 decode
+
+**Do not implement a materialized pair or triple dictionary on this layout.** Arithmetic can remain exact. Too few sums repeat locally to cover the proposed routing cost. The baseline already clears the absolute 20 tokens/s screen. Any improvement must beat a matched CRA5 control.
+
+| CUDA1 control | Clean steps | Mean ms per token | Tokens/s |
+| --- | ---: | ---: | ---: |
+| 128 + 8 | 5 x 8 | 47.64 | 20.99 |
+| 128 + 32 | 5 x 32 | 47.46 | 21.07 |
+
+Same 128-token code prompt, one warm-up per process. These are pooled rates on short requests without clock control. They are unsuitable for comparing other cards or long contexts.
+
+### What can be reused?
+
+The 210 matrices contain 416,855,040 packed bytes. The table reports the fraction of all byte lookups covered by repeated complete patterns at identical activation offsets. The cost ratios include native tails. Each pair represents ten trits, each triple fifteen, including any final zero padding.
+
+| Pattern | Row scope | Exact | Including sign | Logical traffic ratio | Persistent size ratio |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Pair | 32 | 2.05% | 2.22% | 1.97 | 1.98 |
+| Pair | 256 | 3.45% | 4.05% | 1.95 | 1.96 |
+| Pair | Projection | 9.36% | 14.02% | 1.81 | 1.86 |
+| Pair | Shared inputs | 12.56% | 19.46% | 1.74 | 1.81 |
+| Triple | 32 | 1.79% | 1.83% | 1.64 | 1.65 |
+| Triple | 256 | 2.54% | 2.62% | 1.63 | 1.64 |
+| Triple | Projection | 3.10% | 3.32% | 1.62 | 1.63 |
+| Triple | Shared inputs | 3.15% | 3.40% | 1.62 | 1.63 |
+
+Pooling combines Q/K/V or gate/up within the same layer. Attention output and FFN down stay independent. Even at maximum scope 167,831,884 distinct signed representatives remain for 208,389,120 pairs. A further 76,800 bytes stay on the ordinary path. Under the free-distribution scenario the 32-row pair saves 0.46 ms per token and shared inputs save 4.08 ms. Neither accounts for distribution and setup. These estimates combine different cards and are illustrative only.
+
+All 1,367,040 row checks matched using synthetic integer tables across both widths. This verifies the offline sign and summation logic. No expanded weight tensor is needed. It does not validate logits for an unbuilt kernel or establish a throughput improvement.
+
+### Remaining opportunity
+
+Single codes have 61.35% sign-folded reuse within 256 rows. CRA already materializes these values in its symmetric activation table. The open question is whether a warp can read that table more efficiently. Before writing a kernel, measure actual cache traffic and stalls on the target GPU. Compare a fused layout only if profiling shows table access dominates. The census leaves overlapping patterns, row permutations and alternative scheduling untested.
