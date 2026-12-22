@@ -50,6 +50,8 @@ static llama_token best(float * p, int nv) {
     return llama_token(std::max_element(p, p + nv) - p);
 }
 
+#include "fma.h"
+
 static void generate(llama_context * ctx, const llama_vocab * vocab, int steps) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
@@ -156,13 +158,14 @@ int main(int argc, char ** argv) try {
         adapter_path = argv[argc - 1];
         argc -= 2;
     }
+    const bool focus = argc == 5 && std::string(argv[1]) == "focus";
     const bool keys = argc == 5 && std::string(argv[1]) == "keys";
     const bool qualify = argc == 4 && std::string(argv[1]) == "qualify";
     const bool survey = qualify || (argc == 4 && std::string(argv[1]) == "survey");
     const bool observe = argc == 7 && std::string(argv[1]) == "observe";
     const bool validate = argc == 7 && std::string(argv[1]) == "validate";
     const bool probe = validate || observe || (argc == 6 && std::string(argv[1]) == "bench");
-    check(keys || survey || probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
+    check(focus || keys || survey || probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
     int steps = std::stoi(argv[3]);
     check(steps > 0 && steps <= 1024, "Expected 1-1024 steps");
     llama_backend_init();
@@ -187,6 +190,11 @@ int main(int argc, char ** argv) try {
     auto cp      = llama_context_default_params();
     cp.n_threads = cp.n_threads_batch = 8;
     cp.n_ctx                          = std::min(4096, llama_model_n_ctx_train(model.get()));
+    if (focus) {
+        const int limit=std::stoi(argv[4]);
+        check((limit==256 || limit==4096) && limit<=int(cp.n_ctx),"Invalid FMA context");
+        cp.n_ctx=limit;
+    }
     check(cp.n_ctx >= 32, "Expected at least 32 context tokens");
     cp.n_batch = cp.n_ubatch = 32;
     cp.n_seq_max             = 1;
@@ -208,7 +216,9 @@ int main(int argc, char ** argv) try {
         float scale = 1.0f;
         check(llama_set_adapters_lora(ctx.get(), &adapter, 1, &scale) == 0, "Cannot activate LoRA");
     }
-    if (survey || keys) {
+    if (focus) {
+        fma_run(ctx.get(),vocab,steps,cp.n_ctx==256);
+    } else if (survey || keys) {
         std::string line;
         while (std::getline(std::cin, line)) {
             if (qualify && !line.empty() && line.back() == '\r') line.pop_back();

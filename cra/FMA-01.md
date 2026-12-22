@@ -13,3 +13,15 @@ Measure eight LIVE reads, eight LIVE plus one operations, one active ticket ques
 At 3968, drop the appended KV positions and rerun against the original LIVE prefix. Any discrepancy from the short control needs investigation. Clear the entire cache and probe the same questions with BOS only. Test a second run with 256-token capacity, retaining just the exact LIVE prefix as token IDs outside the cache. Rebuild from those IDs on demand after clearing. Compare normal compact decoding with clearing and re-evaluating the compact sequence before every next token. The latter retains zero KV across steps but still uses temporary attention storage. Measure agreement, cache allocation and query cost. This is a known relevant prefix, an optimistic control. It assumes perfect selection and the archived data never changes the truth. No general KV replacement claim.
 
 Preserve raw bytes, token IDs, counts, latency, launch settings, binary and checkpoint digests. No change to the web service or production decoding paths.
+
+## Instrumented driver
+
+Build cra-bitnet with CUDA. Use the --exe argument if built outside build-c3/bin.
+For each engine (native, then c3) run the following pair. Supply --source PATH to the native runs.
+The c3 checkpoint is build-cra/bitnet.cra5. Use a new output directory for repeats.
+
+    python cra/fma_run.py ENGINE neutral 0 build-cra/fma01-01
+    python cra/fma_run.py ENGINE archive 1 build-cra/fma01-01
+    python cra/fma_run.py c3 compact 1 build-cra/fma01-01
+
+The focus command tokenizes each segment separately, uses batches of at most 32 and emits the raw bytes and generated IDs for every branch. The compact arm tokenizes filler during setup but never evaluates it. Timings include the query and rollback or replay, excluding shared prefill, model load and tokenization.
