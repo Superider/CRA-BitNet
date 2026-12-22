@@ -33,3 +33,13 @@ For N occurrences of width W and U distinct patterns after sign folding, count t
 Each code uses a byte and a two-byte table read. The dictionary writes two bytes per distinct sum, then each occurrence reads its index and sum. Ignore metadata, alignment, cache effects and final output stores. These are logical accesses. Physical DRAM traffic and runtime depend on the kernel. Even with one-byte indices in a 32-row block, pairs would need over 62.5% reuse for traffic savings. With two-byte indices they need over 75%. Neither estimate rules out a different fused algorithm.
 
 For sensitivity only, multiply the historical or fresh per-token dot duration by the reusable fraction and subtract it from clean latency. This optimistic scenario assumes proportional dot cost and free distribution. It is neither a measured speed nor a universal upper bound. Single-byte table entries are already computed and excluded from speed estimates.
+
+### Run 01 | 2026-12-22
+
+[Full census](results/tra-c1-01/census.json) | [Budget, timings and raw hashes](results/tra-c1-01/budget.json) | [ZIP inventory](results/tra-c1-01/inventory.json)
+
+Original CRA-03A binary and checkpoint, GTX 1060 6 GB on physical CUDA1, 4096 context, all 31 layers offloaded. The short control and census ran from CRA-03A using temporary output storage while branch access was pending. This independent CRA clone contains the same scripts, model, executable and raw files. The 32-step control ran in the clone. The verified local archive is build-cra/tra-c1-01.zip. Copy it separately when migrating. Model and binary are excluded from the ZIP and Git. Rebuild from the CRA instructions.
+
+The initial Nsight 2024.2.3 attempt failed after clean timing because the Windows trace provider required administrator access. Approval retries timed out. The failed log is retained. The cost model uses [historical CUDA0 packed8](results/prompt-profile.json) with 167.6069 ms over 1,680 dot calls in eight steps. It cannot establish the current CUDA1 bottleneck distribution. No new dictionary kernel ran.
+
+All four CPU tests passed with python -m unittest discover from the cra directory. Use that directory to avoid importing the unrelated top-level convert module. The long and short control warm-ups agreed byte for byte over the first 1,154,304 logits.
