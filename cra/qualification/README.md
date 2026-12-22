@@ -13,3 +13,7 @@ Replay configurations in one build. Native I2_S CUDA, CRA5 without reuse, CRA5 w
 ## Collection
 
 Build the updated driver. From the repository root run python cra/qualify.py native build-cra/q100-01/native --source PATH_TO_ORIGINAL_GGUF --gpu 1. The native configuration uses CUDA I2_S mode 2 (DP4A, no tiled prefill), original hash, no CRA projection, adapters or plastic memory. The new qualify entry point handles independent input and stopping only. Grade and freeze this reference before running any candidate. Each candidate runs in a new folder with the same executable, using cra5, reuse, prompt8 or decode64 in place of native. Use --exe to select a separate build. The driver receives only the question column. Raw bytes, token IDs and effective settings are saved. Record and review any incomplete run separately.
+
+## Review and comparison
+
+Run python cra/score_qualification.py OUTPUT NATIVE CANDIDATE1 CANDIDATE2 ... with one directory per run in chronological order. OUTPUT must be new. Each input directory needs answers.jsonl and run.json. In NATIVE supply grades.csv with id,answer,correct,reason columns. The answer column must exactly match the collected text and correct must be 0 or 1. In candidate directories review any changed answer using the same schema. Identical answers inherit native grades. New responses block scoring until graded. Only use reviewed model outputs and keep later references separate. The matrix preserves every question, expected answer, actual text and grade. The summary reports changes versus native and the previous stage.
