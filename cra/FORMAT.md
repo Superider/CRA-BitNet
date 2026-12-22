@@ -1,6 +1,6 @@
 # CRA5 v2 format and CUDA execution
 
-The [converter](convert.py) accepts one pinned GGUF v3 file. Both expected SHA-256 digests and byte counts are in [converted.json](results/converted.json). All offsets are relative to the aligned tensor data area. This fork reserves local type 43 for CRA5 and uses the name marker `cra5v002`. Neither identifier implies interoperability with other GGUF readers. Earlier laboratory files that reused type 36 are incompatible.
+The [converter](convert.py) defaults to one pinned GGUF v3 file. [TRA-C3](TRA-C3.md) also supports explicitly verified compatible BitNet I2_S layouts. Both expected SHA-256 digests and byte counts are in [converted.json](results/converted.json). All offsets are relative to the aligned tensor data area. This fork reserves local type 43 for CRA5 and uses the name marker `cra5v002`. Neither identifier implies interoperability with other GGUF readers. Earlier laboratory files that reused type 36 are incompatible.
 
 ## Encoding
 

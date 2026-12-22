@@ -24,7 +24,9 @@ git clone https://github.com/Superider/CRA-BitNet.git
 cd CRA-BitNet
 $env:CUDA_PATH = 'C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.5'
 python -m pip install -r cra/requirements.txt
-python -m unittest discover -s cra -v
+Push-Location cra
+python -m unittest discover -v
+Pop-Location
 .\cra\build.cmd
 ```
 
@@ -32,14 +34,14 @@ The build produces `build-cra/bin/cra-bitnet.exe`. The first build compiles the 
 
 ## Convert and run
 
-Weights are distributed separately by [Microsoft](https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-gguf). Only the exact I2_S file below is supported. If you have it already, set `$m` to its path and skip the download.
+Weights are distributed separately by [Microsoft](https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-gguf). The file below is the trained reference. For compatible alternate layouts, see [TRA-C3](cra/TRA-C3.md). If you have it already, set `$m` to its path and skip the download.
 
 ```powershell
 $m = 'build-cra/ggml-model-i2_s.gguf'
 curl.exe -fL https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-gguf/resolve/main/ggml-model-i2_s.gguf -o $m
 python cra/convert.py $m
 python cra/run.py "The capital of France is" --tokens 8 --gpu 0 --reuse both --prompt-tile 8
-python cra/run.py "The capital of France is" --tokens 8 --gpu 0 --reuse both --prompt-tile 8 --original --model $m
+python cra/run.py "The capital of France is" --tokens 8 --gpu 0 --original --model $m
 ```
 
 The converter checks the source SHA-256, verifies every converted slab by reconstructing its packed bytes, and writes a separate `build-cra/bitnet.cra5`. It refuses to overwrite an existing file. Keep about 2.3 GB free for both checkpoints in addition to the build. The Python launcher checks the selected file against its expected hash on each invocation. Use these wrappers with trusted files.

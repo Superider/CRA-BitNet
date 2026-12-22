@@ -1,0 +1,10 @@
+{
+  "original": 107564640,
+  "encoded": 107423840,
+  "source_sha256": "9908d40063ac24a57eab0cfd9937c04c1f9410069fb3cdfa8414ee2d16585fa8",
+  "compressed_sha256": "02b02211fce29d89ad79348c9cca26ec74f61e68f70ac586b3a940379756572a",
+  "verified": 14,
+  "weights": 2850816,
+  "payload": 712704,
+  "codes": 571904
+}

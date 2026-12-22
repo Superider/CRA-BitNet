@@ -57,7 +57,7 @@ static void generate(llama_context * ctx, const llama_vocab * vocab, int steps) 
 #endif
     std::string text(std::istreambuf_iterator<char>(std::cin), {});
     auto        ids = tokenize(vocab, text);
-    check(ids.size() + steps <= 4096, "Reduce prompt length or requested token count");
+    check(ids.size() + steps <= llama_n_ctx(ctx), "Reduce prompt length or requested token count");
     float * p = forward(ctx, ids.data(), int(ids.size()));
     for (int i = 0; i < steps; ++i) {
         auto token = best(p, llama_vocab_n_tokens(vocab));
@@ -86,7 +86,7 @@ static void benchmark(llama_context *     ctx,
     check(bool(file), "Cannot open logit file");
     std::vector<Tokens> prompts;
     if (prefix > 0) {
-        check(prefix <= 4096 - steps, "Validation exceeds context");
+        check(prefix + int64_t(steps) <= llama_n_ctx(ctx), "Validation exceeds context");
         std::string text(std::istreambuf_iterator<char>(std::cin), {});
         check(!text.empty() && text.size() <= 65536, "Invalid validation text");
         Tokens ids(65536);
@@ -174,15 +174,19 @@ int main(int argc, char ** argv) try {
     mp.n_gpu_layers = 99;
     mp.split_mode   = LLAMA_SPLIT_MODE_NONE;
     mp.use_mmap     = false;
-    mp.kv_overrides = kv;
+    mp.kv_overrides = std::getenv("CRA_EMBEDDED_TOKENIZER") ? nullptr : kv;
     using Model     = std::unique_ptr<llama_model, decltype(&llama_model_free)>;
     Model model(llama_model_load_from_file(argv[2], mp), llama_model_free);
-    check(model && llama_model_n_embd(model.get()) == 2560, "Expected BitNet b1.58 2B");
+    check(model != nullptr, "Failed to load model");
+    char arch[64] = {};
+    check(llama_model_meta_val_str(model.get(), "general.architecture", arch, sizeof(arch)) > 0 &&
+          (std::strcmp(arch, "bitnet") == 0 || std::strcmp(arch, "bitnet-b1.58") == 0), "Expected BitNet");
     auto vocab = llama_model_get_vocab(model.get());
-    check(llama_vocab_n_tokens(vocab) == 128256, "Unexpected vocabulary");
+    check(vocab && llama_vocab_n_tokens(vocab) > 0, "Missing vocabulary");
     auto cp      = llama_context_default_params();
     cp.n_threads = cp.n_threads_batch = 8;
-    cp.n_ctx                          = 4096;
+    cp.n_ctx                          = std::min(4096, llama_model_n_ctx_train(model.get()));
+    check(cp.n_ctx >= 32, "Expected at least 32 context tokens");
     cp.n_batch = cp.n_ubatch = 32;
     cp.n_seq_max             = 1;
     cp.offload_kqv           = true;

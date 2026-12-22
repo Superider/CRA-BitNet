@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-from convert import SOURCE_SHA, sha
+from convert import SOURCE_SHA, directory, sha, validate_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build-cra"
@@ -17,6 +17,21 @@ COMPRESSED_SHA = "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcc
 def check_model(path, expected):
     if not path.is_file() or sha(path) != expected:
         raise SystemExit(f"Missing or unsupported checkpoint: {path}. See README.md for conversion.")
+
+
+def verified_environment(path, expected, original, gpu, reuse, tile, decode_tile):
+    check_model(path, expected.lower())
+    info = {}
+    with path.open("rb") as f:
+        header, entries = directory(f, info)
+    validate_layout(info, entries, path.stat().st_size-len(header), not original)
+    env = environment(gpu, reuse=reuse, tile=tile)
+    if info.get("tokenizer.ggml.pre") or info.get("tokenizer.ggml.model") != "gpt2":
+        env["CRA_EMBEDDED_TOKENIZER"] = "1"
+    else:
+        env.pop("CRA_EMBEDDED_TOKENIZER", None)
+    env["CRA_DECODE_TILE"] = str(decode_tile)
+    return env
 
 
 def executable():
@@ -50,6 +65,8 @@ def main():
     p = argparse.ArgumentParser(description="Greedy BitNet text completion. No chat template is applied.")
     p.add_argument("prompt", help="Text prefix, or - for UTF-8 standard input")
     p.add_argument("--model", type=Path, default=DEFAULT)
+    p.add_argument("--model-sha256", help="Trusted hash for an alternate compatible checkpoint")
+    p.add_argument("--decode-tile", type=int, choices=(0, 64), default=0, help="Opt-in single-token CRA5 tile")
     p.add_argument("--adapter", type=Path, help="Trusted BitNet LoRA GGUF for this checkpoint")
     p.add_argument("--original", action="store_true", help="Use with --model pointing to the I2_S GGUF")
     p.add_argument("--tokens", type=int, default=64)
@@ -60,6 +77,8 @@ def main():
     p.add_argument("--reuse", choices=variants, default="off", help="Experimental CRA5 lookup table reuse")
     p.add_argument("--verbose", action="store_true")
     a = p.parse_args()
+    if a.original and a.decode_tile:
+        p.error("--decode-tile requires CRA5")
     if a.original and a.prompt_tile:
         p.error("--prompt-tile requires CRA5")
     if a.original and a.reuse != "off":
@@ -69,13 +88,15 @@ def main():
     prompt = sys.stdin.buffer.read() if a.prompt == "-" else a.prompt.encode()
     if not prompt or len(prompt) > 65536:
         p.error("Expected a nonempty prompt of up to 65536 bytes")
-    check_model(a.model, SOURCE_SHA if a.original else COMPRESSED_SHA)
+    expected = a.model_sha256 or (SOURCE_SHA if a.original else COMPRESSED_SHA)
+    env = verified_environment(a.model, expected, a.original, a.gpu, variants.index(a.reuse),
+                               a.prompt_tile, a.decode_tile)
     with tempfile.TemporaryFile() as log:
         cmd = [executable(), "generate", a.model, str(a.tokens)]
         if a.adapter:
             cmd.extend(["--adapter", a.adapter])
         result = subprocess.run(cmd,
-                                env=environment(a.gpu, reuse=variants.index(a.reuse), tile=a.prompt_tile), input=prompt,
+                                env=env, input=prompt,
                                 stderr=None if a.verbose else log)
         if result.returncode:
             log.seek(0)

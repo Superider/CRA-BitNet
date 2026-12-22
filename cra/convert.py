@@ -1,6 +1,7 @@
-"""Convert the single supported Microsoft checkpoint to experimental CRA5 v2."""
+"""Convert a verified compatible BitNet I2_S checkpoint to CRA5 v2."""
 import argparse
 import hashlib
+import math
 import json
 import struct
 from pathlib import Path
@@ -31,23 +32,70 @@ def skip(f, kind, count=1):
         f.seek(count * SCALAR[kind], 1)
 
 
-def directory(f):
+def directory(f, info=None):
     magic, version, n, metadata = struct.unpack("<4sIQQ", f.read(24))
     if magic != b"GGUF" or version != 3:
         raise ValueError("Expected GGUF v3")
     for _ in range(metadata):
-        skip(f, 8)
-        skip(f, number(f, "I"))
+        key = f.read(number(f, "Q")).decode()
+        kind = number(f, "I")
+        if info is not None and key in ("general.architecture", "general.name", "tokenizer.ggml.pre",
+                                        "tokenizer.ggml.model") and kind == 8:
+            pos = f.tell()
+            info[key] = f.read(number(f, "Q")).decode()
+            if key == "general.name":
+                info["span"] = (pos, f.tell())
+        elif key == "general.alignment":
+            if kind != 4 or number(f, "I") != 32:
+                raise ValueError("Only 32-byte GGUF alignment is supported")
+        else:
+            skip(f, kind)
     entries = []
     for _ in range(n):
-        skip(f, 8)
-        dims = tuple(number(f, "Q") for _ in range(number(f, "I")))
+        name = f.read(number(f, "Q")).decode()
+        nd = number(f, "I")
+        if not 1 <= nd <= 4:
+            raise ValueError("Invalid tensor rank")
+        dims = tuple(number(f, "Q") for _ in range(nd))
         pos = f.tell()
         kind, offset = struct.unpack("<IQ", f.read(12))
         entries.append((pos, kind, offset, dims))
+        if info is not None:
+            info.setdefault("names", []).append(name)
+    if info is not None:
+        info["end"] = f.tell()
     start = (f.tell() + 31) & ~31
     f.seek(0)
     return bytearray(f.read(start)), entries
+
+
+def validate_layout(info, entries, payload_size, packed):
+    if info.get("general.architecture") not in ("bitnet", "bitnet-b1.58") or "span" not in info:
+        raise ValueError("Expected a named BitNet GGUF")
+    if packed and info["general.name"] != "cra5v002":
+        raise ValueError("Missing CRA5 v2 marker")
+    spans, count = [], 0
+    for name, (_, kind, offset, dims) in zip(info["names"], entries):
+        if not all(dims) or offset % 32:
+            raise ValueError(f"Invalid shape or alignment for {name}")
+        if kind == (CRA5 if packed else I2S):
+            if len(dims) != 2 or not name.startswith("blk.") or not name.endswith(".weight"):
+                raise ValueError(f"Unsupported ternary tensor {name}")
+            k, m = dims
+            size = ((k+4)//5)*m
+            if k % 128 or k > (2**31-1)//128 or size % 4 or size >= 2**31:
+                raise ValueError(f"Incompatible I2_S shape {dims}")
+            length = (size if packed else k*m//4) + 32
+            count += 1
+        elif kind in (0, 1):
+            length = math.prod(dims) * (4 if kind == 0 else 2)
+        else:
+            raise ValueError(f"Unsupported tensor type {kind} in {name}")
+        spans.append((offset, offset+length))
+    spans.sort()
+    if not count or spans[-1][1] > payload_size or any(b>c for (_, b), (c, _) in zip(spans,spans[1:])):
+        raise ValueError("Missing projections, truncated or overlapping payloads")
+    return count
 
 
 def encode(raw, k):
@@ -77,53 +125,58 @@ def encode(raw, k):
     return payload
 
 
-def convert(src, dest):
-    if sha(src) != SOURCE_SHA:
-        raise ValueError("Unexpected SHA-256. Use Microsoft's ggml-model-i2_s.gguf from the README.")
+def convert(src, dest, expected=SOURCE_SHA):
+    digest = sha(src)
+    if digest != expected.lower():
+        raise ValueError("Unexpected SHA-256. Verify the source checkpoint and I2_S format.")
     if dest.suffix != ".cra5" or dest.exists():
         raise ValueError("Choose a new .cra5 output path")
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".cra5.partial")
-    count = weights = codes = 0
-    with src.open("rb") as f, tmp.open("xb") as out:
-        hdr, entries = directory(f)
-        hdr = hdr.replace(b"bitnet2b", b"cra5v002")
-        out.write(hdr)
-        for pos, kind, offset, dims in entries:
-            f.seek(len(hdr) + offset)
-            struct.pack_into("<IQ", hdr, pos, CRA5 if kind == I2S else kind, out.tell() - len(hdr))
-            if kind == I2S:
-                k, m = dims
-                if k not in (2560, 6912) or m % 32:
-                    raise ValueError("Unsupported projection shape")
-                for row in range(0, m, 256):
-                    raw = f.read(min(256, m - row) * k // 4)
-                    out.write(encode(raw, k))
-                out.write(f.read(32))
-                count += 1
-                weights += m * k
-                codes += m * ((k + 4) // 5)
-            else:
-                left = int(np.prod(dims)) * {0: 4, 1: 2}[kind]
-                while left:
-                    block = f.read(min(left, 1 << 22))
-                    if not block:
-                        raise EOFError("Incomplete tensor")
-                    out.write(block)
-                    left -= len(block)
-            out.write(bytes(-out.tell() % 32))
-        if count != 210 or out.tell() != 1083645120:
-            raise ValueError("Unexpected model dimensions")
-        out.seek(0)
-        out.write(hdr)
+    weights = codes = 0
+    with src.open("rb") as f:
+        info = {}
+        hdr, entries = directory(f, info)
+        count = validate_layout(info, entries, src.stat().st_size-len(hdr), False)
+        begin, end = info["span"]
+        header_size = (info["end"] + 16 - (end-begin) + 31) & ~31
+        with tmp.open("xb") as out:
+            out.write(bytes(header_size))
+            for pos, kind, offset, dims in entries:
+                f.seek(len(hdr)+offset)
+                struct.pack_into("<IQ", hdr, pos, CRA5 if kind == I2S else kind, out.tell()-header_size)
+                if kind == I2S:
+                    k, m = dims
+                    batch = min(256, max(1, (1 << 23)//k))
+                    for row in range(0, m, batch):
+                        raw = f.read(min(batch, m-row)*k//4)
+                        out.write(encode(raw, k))
+                    trailer = f.read(32)
+                    if len(trailer) != 32 or not math.isfinite(struct.unpack_from("<f", trailer)[0]):
+                        raise ValueError("Missing or invalid tensor scale")
+                    out.write(trailer)
+                    weights += m*k
+                    codes += m*((k+4)//5)
+                else:
+                    left = math.prod(dims) * (4 if kind == 0 else 2)
+                    while left:
+                        block = f.read(min(left, 1 << 22))
+                        if not block:
+                            raise EOFError("Incomplete tensor")
+                        out.write(block)
+                        left -= len(block)
+                out.write(bytes(-out.tell() % 32))
+            out.seek(0)
+            out.write(hdr[:begin]+struct.pack("<Q8s", 8, b"cra5v002")+hdr[end:info["end"]])
     tmp.rename(dest)
-    return dict(original=src.stat().st_size, encoded=dest.stat().st_size, source_sha256=SOURCE_SHA,
-                compressed_sha256=sha(dest), verified=count, weights=weights, payload=weights // 4, codes=codes)
+    return dict(original=src.stat().st_size, encoded=dest.stat().st_size, source_sha256=digest,
+                compressed_sha256=sha(dest), verified=count, weights=weights, payload=weights//4, codes=codes)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path, nargs="?", default=Path("build-cra/bitnet.cra5"))
+    parser.add_argument("--source-sha256", default=SOURCE_SHA, help="Expected hash of a trusted compatible I2_S GGUF")
     args = parser.parse_args()
-    print(json.dumps(convert(args.source, args.output), indent=2))
+    print(json.dumps(convert(args.source, args.output, args.source_sha256), indent=2))
