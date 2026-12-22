@@ -25,3 +25,9 @@ The c3 checkpoint is build-cra/bitnet.cra5. Use a new output directory for repea
     python cra/fma_run.py c3 compact 1 build-cra/fma01-01
 
 The focus command tokenizes each segment separately, uses batches of at most 32 and emits the raw bytes and generated IDs for every branch. The compact arm tokenizes filler during setup but never evaluates it. Timings include the query and rollback or replay, excluding shared prefill, model load and tokenization.
+
+## Analysis
+
+Run python cra/fma_score.py build-cra/fma01-01 cra/results/fma01-01 after the five launches. Use a new destination. The scorer checks hashes and exact input payloads, full GPU placement, context capacity, all stage boundaries, order and question count. It compares each answer to the same question in the short arm. The cursor position and occupied range are checked in the driver. The tests run with python -m unittest test_fma from cra/.
+
+A secondary diagnostic was added after seeing short native replies that began with operands. The equations column counts complete correct x + 1 = y responses at the start of an apply answer, optionally with ms. This never overrides the original first-number score. apply_given_read uses the read column as denominator. archive_reads is an exact match to the requested key's own obsolete value, not a classifier of all interference. Missing means no integer in the emitted bytes.
