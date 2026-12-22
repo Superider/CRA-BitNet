@@ -7,6 +7,7 @@ struct cra_workspace {
     ggml_cuda_pool_alloc<short> table;
     ggml_cuda_pool_alloc<float> scales;
     const ggml_tensor * input = nullptr;
+    int groups = 0;
     int calls[2] = {};
     int hits[2] = {};
     bool trace = false;

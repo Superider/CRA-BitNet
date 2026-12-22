@@ -2,6 +2,9 @@
 // Output is signed, so the I2_S zero-point subtraction is already included.
 template <int stride, int T = 1> __global__ void cra_tables(const int8_t * acts, short * table, int k, int groups) {
     const int g = blockIdx.x, col = blockIdx.y, index = threadIdx.x;
+    if (stride == 124 && T == 1 && (index == 122 || index == 123)) {
+        table[(col * groups + g) * stride + index] = 0;
+    }
     if (index >= (stride == 124 ? 122 : 243)) {
         return;
     }
@@ -45,6 +48,49 @@ __global__ void cra_dot(const uint8_t * codes,
     if (lane == 0) {
         dst[col * m + row] = float(sum) * (scales[col] != 0 ? *ws / scales[col] : 0.0f);
     }
+}
+
+// Single-token CRA5. Each of eight warps updates eight rows per table slice.
+static __global__ void cra_decode64(const uint8_t * codes, const short * table, const float * scales,
+                                    float * dst, int groups, const float * ws) {
+    __shared__ short tile[32 * 124];
+    const int row = blockIdx.x * 64 + threadIdx.x / 32;
+    const int lane = threadIdx.x % 32;
+    int sums[8] = {};
+    for (int start = 0; start < groups; start += 32) {
+        const int count = min(32, groups - start);
+        for (int i = threadIdx.x; i < count * 124; i += 256) {
+            // Each symmetric table has two padding entries.
+            tile[i] = __ldg(table + start * 124 + i);
+        }
+        __syncthreads();
+        if (lane < count) {
+#pragma unroll
+            for (int r = 0; r < 8; ++r) {
+                const int c = min(242, int(__ldg(codes + (row + 8 * r) * groups + start + lane)));
+                const int value = tile[lane * 124 + min(c, 242 - c)];
+                sums[r] += c > 121 ? -value : value;
+            }
+        }
+        __syncthreads();
+    }
+#pragma unroll
+    for (int r = 0; r < 8; ++r) {
+        for (int d = 16; d; d >>= 1) {
+            sums[r] += __shfl_down_sync(0xffffffff, sums[r], d);
+        }
+        if (lane == 0) {
+            dst[row + 8 * r] = float(sums[r]) * (*scales != 0 ? *ws / *scales : 0.0f);
+        }
+    }
+}
+
+static bool cra_use_decode64(int stride, int m, int n) {
+    static const bool enabled = [] {
+        const char * s = getenv("CRA_DECODE_TILE");
+        return s && s[0] == '6' && s[1] == '4' && !s[2];
+    }();
+    return enabled && stride == 124 && n == 1 && m >= 64 && m % 64 == 0;
 }
 
 // CRA-02B. A warp computes one output row for T prompt tokens. The control
@@ -130,6 +176,10 @@ template <int stride>
 static void cra_apply(cudaStream_t stream, const uint8_t * codes, const short * table, const float * scales,
                       float * dst, int groups, int m, int n) {
     const float * ws = reinterpret_cast<const float *>(codes + groups * m);
+    if (cra_use_decode64(stride, m, n)) {
+        cra_decode64<<<m / 64, 256, 0, stream>>>(codes, table, scales, dst, groups, ws);
+        return;
+    }
     const int width = stride == 124 ? cra_prompt_width(n) : 0;
     const dim3 grid((m + 7) / 8, n / (width ? abs(width) : 1));
     switch (width) {

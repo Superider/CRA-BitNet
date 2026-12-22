@@ -270,6 +270,13 @@ void ggml_cuda_mul_mat_i2s(
     GGML_ASSERT(ggml_n_dims(src0) == 2);
     GGML_ASSERT(src0->ne[2] == 1 && src0->ne[3] == 1);
 
+    if (src0->type == GGML_TYPE_CRA5) {
+        const int64_t k = src0->ne[0], m = src0->ne[1], n = ggml_nrows(src1);
+        GGML_ASSERT(k > 0 && k % 128 == 0 && k <= INT32_MAX / 128);
+        const int64_t groups = (k + 4) / 5;
+        GGML_ASSERT(m > 0 && m <= INT32_MAX / groups && (m * groups) % 4 == 0);
+        GGML_ASSERT(n > 0 && n <= 65535 && n * groups * 244 <= INT32_MAX && n * m <= INT32_MAX);
+    }
     const int K = (int) src0->ne[0];
     const int M = (int) src0->ne[1];
     const int N = (int) ggml_nrows(src1);
@@ -292,7 +299,6 @@ void ggml_cuda_mul_mat_i2s(
             (const float *) src1->data, acts_q.get(), act_scales.get(), act_sums.get(), K, stride);
 
     if (src0->type == GGML_TYPE_CRA5) {
-        GGML_ASSERT(M % 32 == 0 && (K == 2560 || K == 6912));
         const auto launch = getenv("CRA_FULL_TABLE") ? cra_run<244> : cra_run<124>;
         launch(ctx, weights, acts_q.get(), act_scales.get(), (float *) dst->data, K, M, N);
         return;
@@ -387,8 +393,9 @@ void ggml_cuda_mul_mat_i2s(
 bool cra_project(ggml_backend_cuda_context & ctx, ggml_tensor * dst, cra_workspace & work, int mask) {
     const auto * w = dst->src[0];
     const auto * x = dst->src[1];
-    constexpr int k = 2560, groups = k / 5, capacity = 32;
-    if (w->type != GGML_TYPE_CRA5 || w->ne[0] != k || x->ne[0] != k || x->ne[1] > capacity ||
+    constexpr int capacity = 32;
+    const int64_t width = w->ne[0];
+    if (w->type != GGML_TYPE_CRA5 || width <= 0 || width % 128 || width > INT32_MAX / 128 || x->ne[0] != width || x->ne[1] > capacity ||
         x->type != GGML_TYPE_F32 || dst->type != GGML_TYPE_F32 || x->ne[1] <= 0 ||
         !ggml_is_matrix(x) || !ggml_is_matrix(w) || !ggml_is_matrix(dst) ||
         !ggml_is_contiguous(x) || !ggml_is_contiguous(w) || !ggml_is_contiguous(dst) ||
@@ -401,12 +408,15 @@ bool cra_project(ggml_backend_cuda_context & ctx, ggml_tensor * dst, cra_workspa
         return false;
     }
     const int m = int(w->ne[1]), n = int(x->ne[1]);
-    if (m != 6912 && m != 2560 && m != 640) {
+    const int k = int(width), groups = (k + 4) / 5;
+    if (w->ne[1] != m || m <= 0 || int64_t(m) * groups > INT32_MAX || (m * groups) % 4 || int64_t(m) * n > INT32_MAX ||
+        int64_t(groups) * capacity * 124 > INT32_MAX || (work.groups && work.groups != groups)) {
         return false;
     }
 
     work.calls[family]++;
     if (!work.table.get()) {
+        work.groups = groups;
         work.table.alloc(ctx.pool(), capacity * groups * 124);
         work.scales.alloc(ctx.pool(), capacity);
     }
