@@ -103,3 +103,5 @@ Next experiment: train a content-dependent address projection across variable ph
 ### Artifacts
 
 The two verified local archives build-cra/fma04-01.zip and build-cra/fma04-02.zip contain 36 and 39 files, including every training episode, raw response, controller and full launch log. Git stores manifests, selected results, held examples and all six 5156-byte controller files. Rebuild the local basis and episodes to replay a published controller using python cra/fma04_replay.py build-cra/fma04-02 PATH_TO_I2_S_GGUF build-cra/replay-new --gpu 1 --export cra/results/fma04-02. This verifies matching model, basis, episode and parameter digests. The training recipes require no network service.
+
+The [exported snapshot replay](results/fma04-02/export-replay.json) ran separately from the local-parameter replay. It matched all 256 name, arm, token ID and byte records and reproduced 64/64 trained. The reference model SHA-256 was rechecked after all runs. All 22 automated tests passed.

@@ -1,0 +1,16 @@
+{
+  "model": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+  "basis": "fe7331145b28bc2d9e1ceabab8dd9ffc4731e15a2a13a1519b458af9e5ec2956",
+  "controller": "f546f04f889248151f6ba23a61b74d5c206fcce9f9ac75a57ac6802fb434ec50",
+  "seed": 41,
+  "exe": "f14e988d983197d94e01bfc6f0864c9680ff1ec13fc5f84776c800ccb8110c09",
+  "gpu": 1,
+  "n": 64,
+  "scores": {
+    "disabled": 0,
+    "initial": 0,
+    "trained": 64,
+    "clear": 0
+  },
+  "output": "ac01966637e789a10c3d63eebd95e105aeef6845321f738384a5099f4aef6d98"
+}
