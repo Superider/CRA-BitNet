@@ -39,3 +39,29 @@ The FMA-02 driver running standard C3 decode on GPU 0 repeated the frozen [100 q
 
     python cra/qualify.py decode64 build-cra/fma02-01/q100 --exe build-c3/bin/fma2.exe --gpu 0
     python cra/score_qualification.py build-cra/fma02-01/review cra/qualification/v1/native cra/qualification/v1/decode64 build-cra/fma02-01/q100 --gate
+
+## Step 4 | Move the revision
+
+In this one 1536-token synthetic history the update was 53 tokens. The original brief plus the revision occupied 146 tokens (584 bytes of 32-bit IDs). The marked selection was identical in both placements. It is a single positive control repeated twice. The two placements ran on different GTX 1060 cards. All tests used greedy decoding.
+
+| State | Buried ticket | Revised /4 | Stable /4 | Late ticket | Revised /4 | Stable /4 |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Full | yes | 1 | 1 | yes | 4 | 2 |
+| Initial | no | 0 | 4 | no | 0 | 4 |
+| Recent | no | 0 | 0 | yes | 4 | 0 |
+| Edges | no | 0 | 4 | yes | 4 | 3 |
+| Marked | yes | 4 | 4 | yes | 4 | 4 |
+
+With the buried correction, recent returned all eight archive values. Edges returned three original stale values on the four revised keys. Moving the revision to the end helped all strategies that included the end. Neither fixed window handled both placements.
+
+Native and C3 agreed on all 90 generated sequences. C3 took 1.81 s (buried) and 1.78 s (late) per marked probe including state reconstruction. Full history took 0.74 s and 0.75 s per probe after shared prefill. This is a quality and capacity tradeoff, with no demonstrated decode speedup.
+
+## Step 5 | Decision
+
+Carry forward a bounded state rebuilt once per query. Reject simple prefix retention, recency alone and fixed edges as general policies. Only the privileged selection passed both placements. These experiments did not learn a memory, remove temporary KV, or establish behavior on other checkpoints. The reduction from 300 to 18.75 MiB concerns the allocated GPU KV buffer alone. Rebuilding trades computation for that reduction.
+
+Next test a selector blind to revision offsets and answer labels on new histories. Keep irrelevant corrections, negations and reversals. Compare against marked selection and the same full-history questions. Track stale answers, lost unchanged facts, token budget and rebuild cost. Hold off on integrating a policy into chat until it passes those tests.
+
+[Scores](results/fma02-01/scores.csv) | [180 answers](results/fma02-01/answers.csv) | [Token histories](results/fma02-01/histories.json) | [Run evidence](results/fma02-01/evidence.json) | [Local ZIP manifest](results/fma02-01/archive.json)
+
+Archive with python cra/archive_fma.py build-cra/fma02-01 cra/results/fma02-01 after scoring and qualification. ZIP files with raw machine logs remain local.

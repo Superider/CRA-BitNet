@@ -1,5 +1,7 @@
 # CRA-BitNet
 
+**[Context interference](cra/FMA-01.md) and [bounded state after corrections](cra/FMA-02.md)** | Native and optimized BitNet matched on 384 paired probes. Keeping a known brief and correction recovered all eight settings on a synthetic task. Selection was supplied and temporary KV remained. These experiments are isolated from chat.
+
 Run Microsoft BitNet b1.58 2B4T with five ternary weights per byte on a single NVIDIA GPU. The CUDA dot product uses the byte directly as a lookup index. It never expands a matrix into individual weights during inference.
 
 [TRA-Q100 capability checks](cra/qualification/README.md) compare 100 independent answers against the original I2_S checkpoint. Use the domain regression gate for new milestones.

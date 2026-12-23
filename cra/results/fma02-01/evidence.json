@@ -1,0 +1,332 @@
+{
+  "checks": {
+    "buried": {
+      "full": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      },
+      "initial": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      },
+      "recent": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      },
+      "edges": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      },
+      "marked": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      }
+    },
+    "late": {
+      "full": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      },
+      "initial": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      },
+      "recent": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      },
+      "edges": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      },
+      "marked": {
+        "n": 9,
+        "same_ids": 9,
+        "same_first": 9,
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "runs": {
+    "native-buried-full": {
+      "engine": "native",
+      "kind": "buried-full",
+      "capacity": 4096,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "aabb71b29d879824d5924871e5b87f9a3d92364028c8bb5f9a4a5660fc4d7d1d",
+      "gpu": 0,
+      "start": "2026-12-22T23:52:36.746308+00:00",
+      "revision": "48f971487382875a5843e8f68f3c05d13c5f60d2",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-22T23:53:33.357009+00:00",
+      "elapsed_s": 56.575,
+      "status": 0,
+      "sha256": {
+        "input": "4b0b05bef591942738d33383d921900269dfe715c198fd0c95bf1c28d8d046fb",
+        "stdout": "0f45cebd0b746830d37f7aeef2d5a84882264ab921f7d5eae89555a3f88c2738",
+        "stderr": "3a3966a4ef7c8195b2a6a3e64de70c4c5960af56ebdcc963209aad9eae93b1a7"
+      },
+      "kv_mib": 300.0,
+      "layers": 31,
+      "offset": 512,
+      "length": 53,
+      "prefill_ms": 45195.2
+    },
+    "native-buried-views": {
+      "engine": "native",
+      "kind": "buried-views",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "aabb71b29d879824d5924871e5b87f9a3d92364028c8bb5f9a4a5660fc4d7d1d",
+      "gpu": 0,
+      "start": "2026-12-22T23:53:36.334289+00:00",
+      "revision": "48f971487382875a5843e8f68f3c05d13c5f60d2",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-22T23:56:57.828156+00:00",
+      "elapsed_s": 201.458,
+      "status": 0,
+      "sha256": {
+        "input": "4b0b05bef591942738d33383d921900269dfe715c198fd0c95bf1c28d8d046fb",
+        "stdout": "1025f5c901527d8bec8ddd46cc6b772672022aea21b34976129cbfcd623c760c",
+        "stderr": "2c1f6496bf98f42b745fa4ebe07f29f09336f5a91d89871d71e63b6f45980b05"
+      },
+      "kv_mib": 18.75,
+      "layers": 31,
+      "offset": 512,
+      "length": 53
+    },
+    "native-late-full": {
+      "engine": "native",
+      "kind": "late-full",
+      "capacity": 4096,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "aabb71b29d879824d5924871e5b87f9a3d92364028c8bb5f9a4a5660fc4d7d1d",
+      "gpu": 1,
+      "start": "2026-12-23T02:14:05.193461+00:00",
+      "revision": "48f971487382875a5843e8f68f3c05d13c5f60d2",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T02:14:59.478044+00:00",
+      "elapsed_s": 54.251,
+      "status": 0,
+      "sha256": {
+        "input": "4b0b05bef591942738d33383d921900269dfe715c198fd0c95bf1c28d8d046fb",
+        "stdout": "3e4f447039a2d0e92d1b04556df8d47c873ef5de0f33b30eb2f7b3d6c7abf07d",
+        "stderr": "d5c031d77edd3b5aff1a902bbd2ab7be7464145cb186e27fea263acb4df9a36d"
+      },
+      "kv_mib": 300.0,
+      "layers": 31,
+      "offset": 1483,
+      "length": 53,
+      "prefill_ms": 43964.2
+    },
+    "native-late-views": {
+      "engine": "native",
+      "kind": "late-views",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "aabb71b29d879824d5924871e5b87f9a3d92364028c8bb5f9a4a5660fc4d7d1d",
+      "gpu": 1,
+      "start": "2026-12-23T02:15:02.609861+00:00",
+      "revision": "a7e2c4fd4d6ad9b398068441be8a1bacdbfd15af",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T02:18:21.437187+00:00",
+      "elapsed_s": 198.79,
+      "status": 0,
+      "sha256": {
+        "input": "4b0b05bef591942738d33383d921900269dfe715c198fd0c95bf1c28d8d046fb",
+        "stdout": "6db7189593db80e8d02325ff0219651bfce487c7f244f68ab7ee9b745648e74d",
+        "stderr": "1a780f3332e1625b8c1891f8fbdd6feea8ef94c445cbfe48572bc8fdce173178"
+      },
+      "kv_mib": 18.75,
+      "layers": 31,
+      "offset": 1483,
+      "length": 53
+    },
+    "c3-buried-full": {
+      "engine": "c3",
+      "kind": "buried-full",
+      "capacity": 4096,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "aabb71b29d879824d5924871e5b87f9a3d92364028c8bb5f9a4a5660fc4d7d1d",
+      "gpu": 0,
+      "start": "2026-12-23T02:14:28.541463+00:00",
+      "revision": "48f971487382875a5843e8f68f3c05d13c5f60d2",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T02:14:45.940805+00:00",
+      "elapsed_s": 17.363,
+      "status": 0,
+      "sha256": {
+        "input": "4b0b05bef591942738d33383d921900269dfe715c198fd0c95bf1c28d8d046fb",
+        "stdout": "9c264e7aead298bee5a4abc7747a5a441bddb82dfbb35b923747a23e9b2148f3",
+        "stderr": "596ff265f135365c96aa4290c669c5c9c0e85ca0b239cc0afe7c1785bd0f883b"
+      },
+      "kv_mib": 300.0,
+      "layers": 31,
+      "offset": 512,
+      "length": 53,
+      "prefill_ms": 9466.13
+    },
+    "c3-buried-views": {
+      "engine": "c3",
+      "kind": "buried-views",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "aabb71b29d879824d5924871e5b87f9a3d92364028c8bb5f9a4a5660fc4d7d1d",
+      "gpu": 0,
+      "start": "2026-12-23T02:14:48.487062+00:00",
+      "revision": "48f971487382875a5843e8f68f3c05d13c5f60d2",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T02:15:56.594554+00:00",
+      "elapsed_s": 68.072,
+      "status": 0,
+      "sha256": {
+        "input": "4b0b05bef591942738d33383d921900269dfe715c198fd0c95bf1c28d8d046fb",
+        "stdout": "212ed0a284cd220551245d788f49493c01223af314884f8810101f477d1943df",
+        "stderr": "fcccb91e72e49c2cb0dd748add3e3d13d6c29dae7e93dce39ca41ee1b13cabf8"
+      },
+      "kv_mib": 18.75,
+      "layers": 31,
+      "offset": 512,
+      "length": 53
+    },
+    "c3-late-full": {
+      "engine": "c3",
+      "kind": "late-full",
+      "capacity": 4096,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "aabb71b29d879824d5924871e5b87f9a3d92364028c8bb5f9a4a5660fc4d7d1d",
+      "gpu": 1,
+      "start": "2026-12-23T02:18:24.497387+00:00",
+      "revision": "784200ad13e24d6de369feff0134d527016b348f",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T02:18:41.679279+00:00",
+      "elapsed_s": 17.148,
+      "status": 0,
+      "sha256": {
+        "input": "4b0b05bef591942738d33383d921900269dfe715c198fd0c95bf1c28d8d046fb",
+        "stdout": "d251841e14a2c67568ba1614e9d1c44121c033cb79857425787f2f1d5c05f27f",
+        "stderr": "c351bc8dae30e6123db7898aea0c71cd28497df60360b6f23e7ca466ed736b87"
+      },
+      "kv_mib": 300.0,
+      "layers": 31,
+      "offset": 1483,
+      "length": 53,
+      "prefill_ms": 9270.35
+    },
+    "c3-late-views": {
+      "engine": "c3",
+      "kind": "late-views",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "aabb71b29d879824d5924871e5b87f9a3d92364028c8bb5f9a4a5660fc4d7d1d",
+      "gpu": 1,
+      "start": "2026-12-23T02:18:44.066423+00:00",
+      "revision": "784200ad13e24d6de369feff0134d527016b348f",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T02:19:49.489569+00:00",
+      "elapsed_s": 65.386,
+      "status": 0,
+      "sha256": {
+        "input": "4b0b05bef591942738d33383d921900269dfe715c198fd0c95bf1c28d8d046fb",
+        "stdout": "cf390af45775343ec859628dd9e0090d3075a5917790d1e4f6b85052702e3844",
+        "stderr": "c8a67b1b096a2236c1d063a8eca7e0dd53f92d3e231a89607b886333fa5fad5d"
+      },
+      "kv_mib": 18.75,
+      "layers": 31,
+      "offset": 1483,
+      "length": 53
+    }
+  }
+}
