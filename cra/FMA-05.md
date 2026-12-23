@@ -15,3 +15,13 @@ Use the Windows CUDA build in build-c3/bin or pass --exe to override. Use the or
     python cra/fma05_data.py MODEL RUN
 
 Generator seed 505. Reuse FMA-04 B assignment logic for each key, interleaving randomly. Independently sample nine training phrases and four question forms. Every fifth training question instead asks an unrelated question with a zero-vector target. Of 3200 examples, 2560 train retrieval and 640 train suppression. Reserve the original FMA-04 test name pool too. Store generated texts, exact IDs, targets and hashes. Status and question vocabulary may overlap between splits. All values are single-token numbers.
+
+## 2. Train the controller
+
+Use the original FMA-04 feature generator (128 standardized embedding columns from seed 404 and 64-dimensional unit sign codes from seed 405). The unchanged nine-position write projection drives a sigmoid. For each history token, score each of the preceding eight candidate tokens by the sum of a learned lag bias, a projection of that candidate's embedding and another projection of its predecessor. Missing predecessors contribute zero. Mask invalid positions. Include a null candidate with zero score and value. Take the softmax-weighted code as key k. Write M += g (value - M k) k^T with a fresh 64 by 64 matrix M per episode. The query uses two separate projections on each token and its predecessor and the same null option, without lag biases. Read M times the weighted query code. The targets are the correct value code or the zero vector for unrelated queries. This introduces no literal word match at inference.
+
+    python cra/fma05_train.py RUN 41
+    python cra/fma05_train.py RUN 42
+    python cra/fma05_train.py RUN 43
+
+Train all 1673 FP32 parameters on CPU through the full sequence with half squared distance averaged over the batch. Independent PCG64 streams for initialization (normal standard deviation 0.003, write bias -2) and minibatches use the run seed. Adam with betas 0.9, 0.999, epsilon 1e-8. Draw 24 distinct training episodes per step. Learning rate 0.003 for 1200 updates and 0.0006 for 400. No early stopping. The FP64 central-difference check on positive and negative examples had maximum absolute error below 3e-12. Ablate content after fitting by zeroing both key embedding projections with all lag biases and read projections intact. This tests dependence on content, not performance of a separately trained static model.
