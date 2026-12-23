@@ -46,3 +46,7 @@ Schedule A memory-only evaluation missed 16/16 obsolete distractors for seeds 41
     python cra/fma04_train.py build-cra/fma04-02 41 --steps 1200
 
 Repeat training with 42 and 43. Repeat step 4 using the second run directory.
+
+## 6. Audit and preservation
+
+After both experiments, run python cra/fma04_score.py RUN OTHER OUTPUT for each schedule, swapping RUN and OTHER and using fresh destinations cra/results/fma04-01 and cra/results/fma04-02. It cross-tests both parameter sets on the same held episodes, checks Python and C++ top memory codes for seed 41, verifies input and run hashes, and saves raw logs and training episodes in a local ZIP alongside each directory. Each archive excludes the regenerable checkpoint-derived basis.bin. Verify the ZIP manifest before reuse. The learned FP32 controller files and JSON loss curves are public. Standard Q100 is checked separately. Unit checks from cra/ use python -m unittest discover.
