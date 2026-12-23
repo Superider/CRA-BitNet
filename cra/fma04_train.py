@@ -121,6 +121,7 @@ def check_gradient():
 
 
 def train(root,seed,steps):
+    varied = json.loads((root/"data.json").read_text()).get("schedule")=="varied"
     begin = time.perf_counter()
     out = root/str(seed)
     out.mkdir()
@@ -141,6 +142,8 @@ def train(root,seed,steps):
         m = .9*m+.1*dp
         s = .999*s+.001*dp**2
         lr = .015 if i<=steps*3//4 else .003
+        if varied:
+            lr *= .2
         p -= lr*(m/(1-.9**i))/(np.sqrt(s/(1-.999**i))+1e-8)
         losses.append(loss)
         if i%100==0:

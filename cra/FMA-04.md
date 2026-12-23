@@ -37,3 +37,12 @@ Nearest-code results on 64 held episodes were 48, 48 and 56 correct (initial con
 Rebuild the cra-bitnet target after adding fast04. Set RUN to build-cra/fma04-01 and GGUF to the original model path. Run python cra/fma04_run.py RUN GGUF prepare once, then python cra/fma04_run.py RUN GGUF native --gpu 0 and repeat with --gpu 1. Run both shards again with c3 after both native runs finish. Even and odd examples are independent. The cold query is evaluated once, then four probes share its logits. Disabled, initial and trained arms branch from the same KV prefix. A fourth arm uses an empty state with trained parameters and checks exact restoration of all first-step scores. The adapter adds 48 times the code similarity to each logit once. Every additional generated token uses standard decoding. Full histories are used only for fast-weight writes, never as transformer input. The harness keeps token IDs for replay. CPU code scans the 128256 codes per answer. The matrix itself occupies 16 KiB and the large reusable basis must be counted separately.
 
 Score the 64 held cases at the first token. For FMA-03 reuse the flat ID streams and original questions with a cold Human prefix. Generate up to eight tokens. For all 100 unrelated questions pair each with a populated held history cyclically and measure first-token changes separately from standard Q100.
+
+## 5. Exploratory schedule B
+
+Schedule A memory-only evaluation missed 16/16 obsolete distractors for seeds 41 and 42 and 8/16 for 43. It got the three other roles right. Preserve all those results. For an exploratory follow-up use the same name split with new histories, shuffle interleaving while preserving each key's update order, vary distractor counts and balance query roles (seed 407). Use one fifth of the original learning rates for 1200 steps. This changes several factors together, so it is not a causal test of one factor. No controller code changes in inference. Run all seeds and keep 41 for the second engine run regardless of results. The fresh episodes use the same held names. Compare both schedules on both episode sets offline.
+
+    python cra/fma04_varied.py build-cra/fma04-01 build-cra/fma04-02 PATH_TO_I2_S_GGUF
+    python cra/fma04_train.py build-cra/fma04-02 41 --steps 1200
+
+Repeat training with 42 and 43. Repeat step 4 using the second run directory.
