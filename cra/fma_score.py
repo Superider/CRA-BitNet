@@ -24,7 +24,7 @@ def grade(raw, item):
     expr = re.match(r"\s*(\d+)\s*(?:ms\s*)?\+\s*1\s*(?:ms\s*)?=\s*(\d+)", text)
     equation = bool(task=="apply" and expr and int(expr[1])==expected-1 and int(expr[2])==expected)
     return dict(name=name, task=task, target=expected, first=number, correct=number==expected,
-                decoy=old is not None and number==old, equation=equation, text=text)
+                decoy=old is not None and number==old, equation=equation, text_json=json.dumps(text))
 
 
 def evidence(base):

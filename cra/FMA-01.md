@@ -35,3 +35,29 @@ A secondary diagnostic was added after seeing short native replies that began wi
 ## Step 1 | Native baseline
 
 The original GGUF ran first on both cards at commit a8ccc0913. All 31 reported layers offloaded. Each run used a 300 MiB GPU KV buffer. Both started at 8/8 correct reads and 1/1 ticket. At 3968 tokens the ticket was still correct with both fillers. Direct reads fell to 2/8 with prose and 0/8 with archive. Neither stream degraded monotonically. Removing just the suffix restored all 21 greedy sequences on each card. Removing everything except BOS lost the ticket and all eight bindings. The four self-contained calculations improved from 2/4 to 4/4 after that clear. The loss is selective even within this tiny task.
+
+## Step 2 | Matched optimized run
+
+All 294 paired greedy sequences matched between native and optimized C3, including the errors. The following numbers apply to both paths. The ticket remained correct across both filled histories.
+
+| Tokens before question | Reads with prose /8 | Reads with archive /8 | Arithmetic with prose /4 | Arithmetic with archive /4 |
+| ---: | ---: | ---: | ---: | ---: |
+| 93 | 8 | 8 | 2 | 2 |
+| 512 | 6 | 7 | 4 | 2 |
+| 1536 | 1 | 3 | 0 | 0 |
+| 3072 | 4 | 5 | 0 | 0 |
+| 3968 | 2 | 0 | 0 | 0 |
+| Trim to 93 | 8 | 8 | 2 | 2 |
+| Clear to BOS | 0 | 0 | 4 | 4 |
+
+At 3968 the archive stream yielded eight incorrect values with zero exact same-key archive matches. Simple copying from the most recent record cannot explain these errors. The arithmetic-with-retrieval score was already 0/8 at the short baseline, where one complete correct equation appeared. Its floor and the eight-token limit prevent a useful estimate of reasoning loss.
+
+## Step 3 | Remove persistent KV
+
+C3 at 256 context used 18.75 MiB of GPU KV allocation versus 300 MiB at 4096, a 16-fold reduction in that buffer. With the known 93-token brief, normal compact decoding matched all 21 short outputs exactly. Clearing KV and replaying before each token matched all 21 first numbers and 17/21 full token sequences. Average elapsed time per probe rose from 759 ms to 7552 ms (9.95x). Shared setup is excluded. Replay changes batching and execution order. The cause of the four continuation differences was not isolated.
+
+Retain this as a cost control. Per-token replay is too expensive here. Prefer testing a small state rebuilt once per question with temporary decoding KV. The long history was excluded by construction. There is no evidence here for automatic selection, learned retention or eliminating attention scratch space.
+
+[Scores](results/fma01-01/scores.csv) | [630 responses with IDs and bytes](results/fma01-01/answers.csv) | [Run evidence](results/fma01-01/evidence.json) | [Corrections](FMA-02.md)
+
+The text_json column uses JSON string escaping to keep each CSV row on one line, including whitespace. The raw column contains exact hexadecimal bytes.
