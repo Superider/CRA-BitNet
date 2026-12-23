@@ -1,5 +1,7 @@
 # FMA-04 | Learned fast weights for cold recall
 
+**Decision.** Schedule B passed the narrow recall test. Both schedules failed transfer. See [the paired results](#10-results-and-decision) and [the porting recipe](#7-transfer-recipe-for-another-checkpoint). Keep the experiment isolated from chat.
+
 ## 1. Protocol before training
 
 Base abfaa5fa3. Single-slot supervised proof of concept. Freeze the GGUF and CRA5 model. Train a small neural controller on synthetic episodes with random assignments, overwrites, reversions and obsolete records. It receives history token IDs and a question. No record parser, memory labels, correction offsets, domain-specific gates, answer shortlist or access to the test histories during training. Frozen sampled input embeddings feed learned write strengths, lag attention and query attention. Each history token can change a fixed rectangular matrix via a delta update. Inject its readout as an additive first-step residual across the entire vocabulary in the C++ diagnostic. No sampled answer or label feeds back into memory.
@@ -10,7 +12,7 @@ This is an auxiliary fast-weight matrix at the output boundary. No claim of inte
 
 ## 2. Data and model interface
 
-Build cra-bitnet in build-c3 with CUDA as in [TRA-C3](TRA-C3.md). From the repository root use Python 3.11+ with NumPy (run used 2.5.2), set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS to 1. The encode command loads the same tokenizer as inference and returns BOS plus exact IDs. The following command requires a fresh directory.
+Build cra-bitnet in build-c3 with CUDA as in [TRA-C3](TRA-C3.md). From the repository root use Python 3.11+ with NumPy (run used 2.5.2), set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS to 1. The encode command loads the same tokenizer as inference and returns BOS plus exact IDs. The following command requires a fresh directory. A standard Windows build via cra/build.cmd uses build-cra instead. In that case pass --exe build-cra/bin/cra-bitnet.exe to each command that launches BitNet and use a fresh results directory for each rerun. No executable override is needed during NumPy training.
 
     python cra/fma04_data.py PATH_TO_I2_S_GGUF build-cra/fma04-01
 
@@ -76,3 +78,28 @@ All three schedule B controllers reached 64/64 in memory-only evaluation for bot
 Seed 41 integrated recall was 48/64. With disabled or untrained memory it was 0/64 on the strict first-token measure. This includes formatting failures such as leading whitespace, so it does not measure whether the model could eventually print the number. In the published regression tasks the trained cold read recovered 0/9 buried, 0/9 late, 0/9 ports and 4/9 overflow. The trained read changed the first token on 16/100 unrelated prompts. All 800 paired records matched between native and C3 including reset controls.
 
 Run python cra/qualify.py decode64 build-cra/fma04-01/q100 --exe build-c3/bin/cra-bitnet.exe --gpu 0 before archiving, then python cra/score_qualification.py build-cra/fma04-01/review cra/qualification/v1/native cra/qualification/v1/decode64 build-cra/fma04-01/q100 --gate. The [standard run](qualification/v1/fma04/answers.jsonl) scored 72/100. The entire Windows JSONL matched the native file byte for byte. This qualification has no active controller. Some runs shared GPU time with the regression. CPU milliseconds in the evidence include diagnostic full-vocabulary scoring and exclude ordinary decoder work. Do not infer throughput gains from them.
+
+## 10. Results and decision
+
+[Schedule B scores](results/fma04-02/scores.csv) | [All answers](results/fma04-02/answers.csv) | [Cross-evaluation](results/fma04-02/cross.csv) | [Stress test](results/fma04-02/stress.csv) | [Replay](results/fma04-02/replay.json) | [Manifest](results/fma04-02/archive.json)
+
+| Cold test, seed 41 | Schedule A | Schedule B |
+| --- | ---: | ---: |
+| Exact held token, own split | 48/64 | 64/64 |
+| Buried update | 0/9 | 3/9 |
+| Late update | 0/9 | 3/9 |
+| Ports | 0/9 | 4/9 |
+| Overflow | 4/9 | 5/9 |
+| Unrelated first tokens changed | 16/100 | 10/100 |
+
+All 800 paired records for B matched across engines including all four arms. With cold held queries and no controller BitNet began every B answer with a space, so the 0/64 strict baseline is format-sensitive. Trained B emitted the target ID directly. In a fresh process reloading the saved seed 41 parameters, all 256 held arm records matched the paired native run. This replay recomputed fast weights from the history. It does not establish persistence without replaying those tokens.
+
+All three B seeds retrieved 64/64 on each held set using the memory alone. All still scored 64/64 with a neutral prefix or shortened question. Changing e.g. Current Cedar port = 49 to Current Cedar port value = 49 dropped every seed to 0/64. Roughly 90% of learned lag attention went to the fourth previous token. This is strong evidence of a positional shortcut. These memory-only checks did not rerun BitNet generation. Multiple training factors changed, and the same held names were used for both schedules.
+
+FMA-03 selected history for transformer input and answered 9, 9, 6 and 7 out of nine respectively including the goal. FMA-04 provided the transformer only a cold question plus an output residual. These are distinct information paths. B answered 15/36 in aggregate and still interfered with unrelated prompts. A changed first token by itself does not establish a wrong answer. Neither deployment nor a speedup is justified.
+
+Next experiment: train a content-dependent address projection across variable phrase lengths with unrelated queries included as negative examples. Reserve unseen templates and identifiers before fitting. Preserve the one-word failure as a regression. Avoid one-off parsing or corrective inference rules.
+
+### Artifacts
+
+The two verified local archives build-cra/fma04-01.zip and build-cra/fma04-02.zip contain 36 and 39 files, including every training episode, raw response, controller and full launch log. Git stores manifests, selected results, held examples and all six 5156-byte controller files. Rebuild the local basis and episodes to replay a published controller using python cra/fma04_replay.py build-cra/fma04-02 PATH_TO_I2_S_GGUF build-cra/replay-new --gpu 1 --export cra/results/fma04-02. This verifies matching model, basis, episode and parameter digests. The training recipes require no network service.

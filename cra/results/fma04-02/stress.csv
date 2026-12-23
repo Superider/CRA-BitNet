@@ -1,0 +1,13 @@
+variant,seed,correct,total
+original,41,64,64
+original,42,64,64
+original,43,64,64
+extra_word,41,0,64
+extra_word,42,0,64
+extra_word,43,0,64
+extra_prefix,41,64,64
+extra_prefix,42,64,64
+extra_prefix,43,64,64
+short_question,41,64,64
+short_question,42,64,64
+short_question,43,64,64

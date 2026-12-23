@@ -1,5 +1,7 @@
 # CRA-BitNet
 
+**[FMA-04 learned fast weights and training recipe](cra/FMA-04.md)** | A small trained controller recovered 64/64 synthetic bindings with history absent from transformer KV. An extra word in each assignment broke retrieval. General transfer failed. The experiment is isolated from chat.
+
 **[FMA-03 automatic history selection](cra/FMA-03.md)** | A C++ diagnostic recovered all eight settings on both original histories and five of eight in a new correction task. The transfer gate failed. Standard decoding and web chat remain unchanged.
 
 **[Context interference](cra/FMA-01.md) and [bounded state after corrections](cra/FMA-02.md)** | Native and optimized BitNet matched on 384 paired probes. Keeping a known brief and correction recovered all eight settings on a synthetic task. Selection was supplied and temporary KV remained. These experiments are isolated from chat.

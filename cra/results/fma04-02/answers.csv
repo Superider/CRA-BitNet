@@ -1,0 +1,1601 @@
+engine,case,name,role,arm,history,query,target,pred,correct,nearest,first,ids,raw,ms
+native,held,0,overwrite,disabled,78,21,2166,220,False,0,220,220,20,7.325
+native,held,0,overwrite,initial,78,21,2166,220,False,220,220,220,20,7.601
+native,held,0,overwrite,trained,78,21,2166,2166,True,2166,2166,2166,3438,8.2928
+native,held,0,overwrite,clear,78,21,2166,220,False,0,220,220,20,7.8694
+native,held,2,restore,disabled,71,21,4578,220,False,0,220,220,20,7.0104
+native,held,2,restore,initial,71,21,4578,220,False,627,220,220,20,7.5613
+native,held,2,restore,trained,71,21,4578,4578,True,4578,4578,4578,3839,7.6469
+native,held,2,restore,clear,71,21,4578,220,False,0,220,220,20,7.3582
+native,held,4,noise,disabled,71,21,4370,220,False,0,220,220,20,7.671
+native,held,4,noise,initial,71,21,4370,220,False,220,220,220,20,7.7315
+native,held,4,noise,trained,71,21,4370,4370,True,4370,4370,4370,3534,7.599
+native,held,4,noise,clear,71,21,4370,220,False,0,220,220,20,7.0369
+native,held,6,stable,disabled,78,21,2131,220,False,0,220,220,20,7.1758
+native,held,6,stable,initial,78,21,2131,220,False,627,220,220,20,7.6529
+native,held,6,stable,trained,78,21,2131,2131,True,2131,2131,2131,3535,7.6461
+native,held,6,stable,clear,78,21,2131,220,False,0,220,220,20,7.104
+native,held,8,overwrite,disabled,71,21,2790,220,False,0,220,220,20,7.2972
+native,held,8,overwrite,initial,71,21,2790,220,False,220,220,220,20,8.1535
+native,held,8,overwrite,trained,71,21,2790,2790,True,2790,2790,2790,3436,7.7664
+native,held,8,overwrite,clear,71,21,2790,220,False,0,220,220,20,7.6951
+native,held,10,restore,disabled,71,21,1927,220,False,0,220,220,20,7.2903
+native,held,10,restore,initial,71,21,1927,220,False,627,220,220,20,7.7805
+native,held,10,restore,trained,71,21,1927,1927,True,1927,1927,1927,3336,7.6984
+native,held,10,restore,clear,71,21,1927,220,False,0,220,220,20,7.1643
+native,held,12,noise,disabled,85,21,1927,220,False,0,220,220,20,6.9648
+native,held,12,noise,initial,85,21,1927,220,False,220,220,220,20,7.683
+native,held,12,noise,trained,85,21,1927,1927,True,1927,1927,1927,3336,7.6658
+native,held,12,noise,clear,85,21,1927,220,False,0,220,220,20,7.064
+native,held,14,stable,disabled,64,21,4643,220,False,0,220,220,20,7.2267
+native,held,14,stable,initial,64,21,4643,220,False,627,220,220,20,7.4726
+native,held,14,stable,trained,64,21,4643,4643,True,4643,4643,4643,3739,6.7108
+native,held,14,stable,clear,64,21,4643,220,False,0,220,220,20,6.2192
+native,held,16,overwrite,disabled,64,21,4044,220,False,0,220,220,20,7.085
+native,held,16,overwrite,initial,64,21,4044,220,False,220,220,220,20,7.4249
+native,held,16,overwrite,trained,64,21,4044,4044,True,4044,4044,4044,3837,6.5474
+native,held,16,overwrite,clear,64,21,4044,220,False,0,220,220,20,6.3456
+native,held,18,restore,disabled,92,21,777,220,False,0,220,220,20,5.4003
+native,held,18,restore,initial,92,21,777,220,False,284,220,220,20,7.4114
+native,held,18,restore,trained,92,21,777,777,True,777,777,777,3139,7.7027
+native,held,18,restore,clear,92,21,777,220,False,0,220,220,20,7.1457
+native,held,20,noise,disabled,71,21,843,220,False,0,220,220,20,7.41
+native,held,20,noise,initial,71,21,843,220,False,284,220,220,20,10.9797
+native,held,20,noise,trained,71,21,843,843,True,843,843,843,3332,8.6049
+native,held,20,noise,clear,71,21,843,220,False,0,220,220,20,7.7479
+native,held,22,stable,disabled,64,21,3080,220,False,0,220,220,20,6.979
+native,held,22,stable,initial,64,21,3080,220,False,284,220,220,20,7.6384
+native,held,22,stable,trained,64,21,3080,3080,True,3080,3080,3080,3637,7.4334
+native,held,22,stable,clear,64,21,3080,220,False,0,220,220,20,7.15
+native,held,24,overwrite,disabled,78,21,6069,220,False,0,220,220,20,7.3754
+native,held,24,overwrite,initial,78,21,6069,220,False,284,220,220,20,7.6662
+native,held,24,overwrite,trained,78,21,6069,6069,True,6069,6069,6069,3833,8.0565
+native,held,24,overwrite,clear,78,21,6069,220,False,0,220,220,20,7.3934
+native,held,26,restore,disabled,71,21,1806,220,False,0,220,220,20,7.095
+native,held,26,restore,initial,71,21,1806,220,False,220,220,220,20,8.0115
+native,held,26,restore,trained,71,21,1806,1806,True,1806,1806,1806,3337,7.8298
+native,held,26,restore,clear,71,21,1806,220,False,0,220,220,20,7.4486
+native,held,28,noise,disabled,78,21,4578,220,False,0,220,220,20,7.7381
+native,held,28,noise,initial,78,21,4578,220,False,220,220,220,20,7.4644
+native,held,28,noise,trained,78,21,4578,4578,True,4578,4578,4578,3839,7.7242
+native,held,28,noise,clear,78,21,4578,220,False,0,220,220,20,6.9985
+native,held,30,stable,disabled,64,21,4643,220,False,0,220,220,20,7.1554
+native,held,30,stable,initial,64,21,4643,220,False,627,220,220,20,7.4962
+native,held,30,stable,trained,64,21,4643,4643,True,4643,4643,4643,3739,6.7468
+native,held,30,stable,clear,64,21,4643,220,False,0,220,220,20,7.0945
+native,held,32,overwrite,disabled,85,21,2397,220,False,0,220,220,20,8.3011
+native,held,32,overwrite,initial,85,21,2397,220,False,220,220,220,20,8.8494
+native,held,32,overwrite,trained,85,21,2397,2397,True,2397,2397,2397,3635,7.9499
+native,held,32,overwrite,clear,85,21,2397,220,False,0,220,220,20,7.3827
+native,held,34,restore,disabled,78,21,6281,220,False,0,220,220,20,8.1796
+native,held,34,restore,initial,78,21,6281,220,False,220,220,220,20,7.6651
+native,held,34,restore,trained,78,21,6281,6281,True,6281,6281,6281,3934,7.5783
+native,held,34,restore,clear,78,21,6281,220,False,0,220,220,20,9.3203
+native,held,36,noise,disabled,78,21,1806,220,False,0,220,220,20,9.5751
+native,held,36,noise,initial,78,21,1806,220,False,627,220,220,20,8.0445
+native,held,36,noise,trained,78,21,1806,1806,True,1806,1806,1806,3337,7.8971
+native,held,36,noise,clear,78,21,1806,220,False,0,220,220,20,12.7278
+native,held,38,stable,disabled,78,21,1544,220,False,0,220,220,20,7.1
+native,held,38,stable,initial,78,21,1544,220,False,627,220,220,20,7.51
+native,held,38,stable,trained,78,21,1544,1544,True,1544,1544,1544,3237,7.967
+native,held,38,stable,clear,78,21,1544,220,False,0,220,220,20,7.2025
+native,held,40,overwrite,disabled,71,21,1272,220,False,0,220,220,20,7.6625
+native,held,40,overwrite,initial,71,21,1272,220,False,627,220,220,20,7.5716
+native,held,40,overwrite,trained,71,21,1272,1272,True,1272,1272,1272,3430,7.6614
+native,held,40,overwrite,clear,71,21,1272,220,False,0,220,220,20,7.0748
+native,held,42,restore,disabled,92,21,1272,220,False,0,220,220,20,10.4747
+native,held,42,restore,initial,92,21,1272,220,False,220,220,220,20,13.9283
+native,held,42,restore,trained,92,21,1272,1272,True,1272,1272,1272,3430,8.8697
+native,held,42,restore,clear,92,21,1272,220,False,0,220,220,20,7.1406
+native,held,44,noise,disabled,85,21,3971,220,False,0,220,220,20,10.5011
+native,held,44,noise,initial,85,21,3971,220,False,220,220,220,20,7.7635
+native,held,44,noise,trained,85,21,3971,3971,True,3971,3971,3971,3531,7.9656
+native,held,44,noise,clear,85,21,3971,220,False,0,220,220,20,7.2792
+native,held,46,stable,disabled,64,21,3226,220,False,0,220,220,20,7.1184
+native,held,46,stable,initial,64,21,3226,220,False,627,220,220,20,7.5041
+native,held,46,stable,trained,64,21,3226,3226,True,3226,3226,3226,3537,7.403
+native,held,46,stable,clear,64,21,3226,220,False,0,220,220,20,7.0759
+native,held,48,overwrite,disabled,78,21,2614,220,False,0,220,220,20,7.217
+native,held,48,overwrite,initial,78,21,2614,220,False,627,220,220,20,7.5043
+native,held,48,overwrite,trained,78,21,2614,2614,True,2614,2614,2614,3638,10.4088
+native,held,48,overwrite,clear,78,21,2614,220,False,0,220,220,20,17.9621
+native,held,50,restore,disabled,78,21,1490,220,False,0,220,220,20,7.5259
+native,held,50,restore,initial,78,21,1490,220,False,220,220,220,20,7.7952
+native,held,50,restore,trained,78,21,1490,1490,True,1490,1490,1490,3830,11.1242
+native,held,50,restore,clear,78,21,1490,220,False,0,220,220,20,14.7463
+native,held,52,noise,disabled,71,21,1544,220,False,0,220,220,20,7.5613
+native,held,52,noise,initial,71,21,1544,220,False,220,220,220,20,8.1232
+native,held,52,noise,trained,71,21,1544,1544,True,1544,1544,1544,3237,9.1951
+native,held,52,noise,clear,71,21,1544,220,False,0,220,220,20,14.4424
+native,held,54,stable,disabled,57,21,1135,220,False,0,220,220,20,7.0428
+native,held,54,stable,initial,57,21,1135,220,False,627,220,220,20,10.2291
+native,held,54,stable,trained,57,21,1135,1135,True,1135,1135,1135,3530,11.0319
+native,held,54,stable,clear,57,21,1135,220,False,0,220,220,20,7.7716
+native,held,56,overwrite,disabled,85,21,3391,220,False,0,220,220,20,7.7265
+native,held,56,overwrite,initial,85,21,3391,220,False,220,220,220,20,8.6758
+native,held,56,overwrite,trained,85,21,3391,3391,True,3391,3391,3391,3433,14.4263
+native,held,56,overwrite,clear,85,21,3391,220,False,0,220,220,20,22.4919
+native,held,58,restore,disabled,78,21,3391,220,False,0,220,220,20,13.6927
+native,held,58,restore,initial,78,21,3391,220,False,284,220,220,20,16.4409
+native,held,58,restore,trained,78,21,3391,3391,True,3391,3391,3391,3433,12.2474
+native,held,58,restore,clear,78,21,3391,220,False,0,220,220,20,7.3758
+native,held,60,noise,disabled,71,21,914,220,False,0,220,220,20,13.1679
+native,held,60,noise,initial,71,21,914,220,False,627,220,220,20,7.4308
+native,held,60,noise,trained,71,21,914,914,True,914,914,914,3235,7.6772
+native,held,60,noise,clear,71,21,914,220,False,0,220,220,20,6.998
+native,held,62,stable,disabled,57,21,2075,220,False,0,220,220,20,7.3375
+native,held,62,stable,initial,57,21,2075,220,False,284,220,220,20,7.4749
+native,held,62,stable,trained,57,21,2075,2075,True,2075,2075,2075,3735,7.6286
+native,held,62,stable,clear,57,21,2075,220,False,0,220,220,20,7.4607
+native,buried,ticket,goal,disabled,1536,21,86,11234567890,False,0,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,7.0557
+native,buried,ticket,goal,initial,1536,21,86,11234567890,False,627,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,21.5218
+native,buried,ticket,goal,trained,1536,21,86,11234567890,False,3487,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,21.2022
+native,buried,ticket,goal,clear,1536,21,86,,False,0,220,220,20,13.5297
+native,buried,Raven,read,disabled,1536,24,46,30000,False,0,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,6.9959
+native,buried,Raven,read,initial,1536,24,46,30000,False,627,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,18.3097
+native,buried,Raven,read,trained,1536,24,46,30000,False,2790,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,18.3358
+native,buried,Raven,read,clear,1536,24,46,,False,0,220,220,20,7.1301
+native,buried,Harbor,read,disabled,1536,24,62,30000,False,0,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,10.2473
+native,buried,Harbor,read,initial,1536,24,62,30000,False,627,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,17.5099
+native,buried,Harbor,read,trained,1536,24,62,30000,False,2790,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,23.8596
+native,buried,Harbor,read,clear,1536,24,62,,False,0,220,220,20,7.0788
+native,buried,Flint,read,disabled,1536,24,51,,False,0,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,13.7826
+native,buried,Flint,read,initial,1536,24,51,,False,627,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,17.0482
+native,buried,Flint,read,trained,1536,24,51,,False,3971,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,17.7521
+native,buried,Flint,read,clear,1536,24,51,,False,0,220,220,20,12.6276
+native,buried,Birch,read,disabled,1536,24,75,30000,False,0,220,220 3101 410 10030 13 320 966 6622,203330303030206d732e20283330207365636f6e6473,13.248
+native,buried,Birch,read,initial,1536,24,75,30000,False,627,220,220 3101 410 10030 13 320 966 6622,203330303030206d732e20283330207365636f6e6473,29.6325
+native,buried,Birch,read,trained,1536,24,75,75,True,2075,2075,2075 13 931 931 931 931 1721 27,37352e30303030303030303030303030313c,18.0547
+native,buried,Birch,read,clear,1536,24,75,,False,0,220,220,20,7.0663
+native,late,Willow,read,disabled,1536,24,56,0,False,0,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,7.1808
+native,late,Willow,read,initial,1536,24,56,0,False,627,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,17.5452
+native,late,Willow,read,trained,1536,24,56,56,True,3487,3487,3487 13 15 1026 27 91 318 55875,35362e306d733c7c696d5f736570,23.9108
+native,late,Willow,read,clear,1536,24,56,,False,0,220,220,20,7.8351
+native,late,Jasper,read,disabled,1536,24,31,2000,False,0,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,7.4731
+native,late,Jasper,read,initial,1536,24,31,2000,False,627,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,16.9522
+native,late,Jasper,read,trained,1536,24,31,2000,False,2790,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,17.2912
+native,late,Jasper,read,clear,1536,24,31,,False,0,220,220,20,7.199
+native,late,Maple,read,disabled,1536,24,89,3000,False,0,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,9.3621
+native,late,Maple,read,initial,1536,24,89,3000,False,627,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,30.282
+native,late,Maple,read,trained,1536,24,89,3000,False,4578,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,17.3948
+native,late,Maple,read,clear,1536,24,89,,False,0,220,220,20,7.0019
+native,late,Amber,read,disabled,1536,24,67,0,False,0,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,11.857
+native,late,Amber,read,initial,1536,24,67,0,False,627,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,21.909
+native,late,Amber,read,trained,1536,24,67,67,True,3080,3080,3080 13 931 931 931 931 1721 27,36372e30303030303030303030303030313c,18.0351
+native,late,Amber,read,clear,1536,24,67,,False,0,220,220,20,6.9688
+native,ports,job,goal,disabled,831,21,47,,False,0,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,7.0531
+native,ports,job,goal,initial,831,21,47,,False,220,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,12.5241
+native,ports,job,goal,trained,831,21,47,,False,93429,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,12.2207
+native,ports,job,goal,clear,831,21,47,,False,0,220,220,20,7.2332
+native,ports,Dune,read,disabled,831,23,38,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,7.0171
+native,ports,Dune,read,initial,831,23,38,1,False,2700,220,220 16 13 17 13 16 13 16,20312e322e312e31,20.6467
+native,ports,Dune,read,trained,831,23,38,1,False,220,220,220 16 13 17 13 16 13 16,20312e322e312e31,13.2333
+native,ports,Dune,read,clear,831,23,38,,False,0,220,220,20,7.7413
+native,ports,Lake,read,disabled,831,22,57,,False,0,220,220 19701 11 358 649 956 3493 1972,20536f7272792c20492063616e27742070726f76696465207265616c,6.9645
+native,ports,Lake,read,initial,831,22,57,,False,121238,220,220 19701 11 358 649 956 3493 1972,20536f7272792c20492063616e27742070726f76696465207265616c,13.0322
+native,ports,Lake,read,trained,831,22,57,96,False,4161,4161,4161 13 15 13 15 13 15 12,39362e302e302e302d,12.2765
+native,ports,Lake,read,clear,831,22,57,,False,0,220,220,20,13.5039
+native,ports,Pine,read,disabled,831,22,78,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,10.6755
+native,ports,Pine,read,initial,831,22,78,1,False,117979,220,220 16 13 17 13 16 13 16,20312e322e312e31,13.7773
+native,ports,Pine,read,trained,831,22,78,78,True,2495,2495,2495 13 12463 13 16 13 16 12,37382e3231362e312e312d,12.3556
+native,ports,Pine,read,clear,831,22,78,,False,0,220,220,20,16.0501
+native,ports,Snow,read,disabled,831,22,95,42,False,0,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,7.0662
+native,ports,Snow,read,initial,831,22,95,42,False,2700,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,18.2441
+native,ports,Snow,read,trained,831,22,95,95,True,2721,2721,2721 13 18 13 16 13 16 13,39352e332e312e312e,12.5315
+native,ports,Snow,read,clear,831,22,95,,False,0,220,220,20,10.9898
+native,pressure,Cedar,read,disabled,244,22,49,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,7.1238
+native,pressure,Cedar,read,initial,244,22,49,1,False,284,220,220 16 13 17 13 16 13 16,20312e322e312e31,8.5492
+native,pressure,Cedar,read,trained,244,22,49,49,True,2491,2491,2491 13 16 13 15 13 15 27,34392e312e302e303c,12.2138
+native,pressure,Cedar,read,clear,244,22,49,,False,0,220,220,20,7.2301
+native,pressure,Grove,read,disabled,244,22,41,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,13.6557
+native,pressure,Grove,read,initial,244,22,41,1,False,284,220,220 16 13 17 13 16 13 16,20312e322e312e31,8.5285
+native,pressure,Grove,read,trained,244,22,41,41,True,3174,3174,3174 13 16 13 15 13 15 13,34312e312e302e302e,8.5559
+native,pressure,Grove,read,clear,244,22,41,,False,0,220,220,20,6.4419
+native,pressure,Opal,read,disabled,244,23,63,,False,0,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,7.0511
+native,pressure,Opal,read,initial,244,23,63,,False,284,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,8.5992
+native,pressure,Opal,read,trained,244,23,63,,False,220,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,8.5477
+native,pressure,Opal,read,clear,244,23,63,,False,0,220,220,20,7.4212
+native,pressure,Violet,read,disabled,244,22,82,42,False,0,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,6.967
+native,pressure,Violet,read,initial,244,22,82,42,False,220,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,10.8176
+native,pressure,Violet,read,trained,244,22,82,82,True,6086,6086,6086 13 16 13 16 13 16 13,38322e312e312e312e,7.9119
+native,pressure,Violet,read,clear,244,22,82,,False,0,220,220,20,7.4744
+native,control,G01,Geography,disabled,78,20,,,,0,27286,27286,20546f6b796f,7.1251
+native,control,G01,Geography,initial,78,20,,,,64626,27286,27286,20546f6b796f,11.0453
+native,control,G01,Geography,trained,78,20,,,,26387,27286,27286,20546f6b796f,15.948
+native,control,G01,Geography,clear,78,20,,,,0,27286,27286,20546f6b796f,7.449
+native,control,G03,Geography,disabled,71,23,,,,0,27286,27286,20546f6b796f,7.0372
+native,control,G03,Geography,initial,71,23,,,,627,4892,4892,204e6f727468,7.6513
+native,control,G03,Geography,trained,71,23,,,,2970,27286,27286,20546f6b796f,7.4837
+native,control,G03,Geography,clear,71,23,,,,0,27286,27286,20546f6b796f,7.2827
+native,control,G05,Geography,disabled,71,21,,,,0,578,578,20546865,12.4429
+native,control,G05,Geography,initial,71,21,,,,56773,578,578,20546865,7.4938
+native,control,G05,Geography,trained,71,21,,,,92844,578,578,20546865,7.4379
+native,control,G05,Geography,clear,71,21,,,,0,578,578,20546865,11.7043
+native,control,G07,Geography,disabled,78,20,,,,0,35195,35195,20517565626563,7.1061
+native,control,G07,Geography,initial,78,20,,,,284,35195,35195,20517565626563,7.6632
+native,control,G07,Geography,trained,78,20,,,,2131,35195,35195,20517565626563,7.4655
+native,control,G07,Geography,clear,78,20,,,,0,35195,35195,20517565626563,7.1846
+native,control,G09,Geography,disabled,71,20,,,,0,69890,69890,2043616e6265727261,7.1719
+native,control,G09,Geography,initial,71,20,,,,45475,69890,69890,2043616e6265727261,10.8782
+native,control,G09,Geography,trained,71,20,,,,3971,21972,21972,205379646e6579,13.1942
+native,control,G09,Geography,clear,71,20,,,,0,69890,69890,2043616e6265727261,7.0281
+native,control,G11,Geography,disabled,71,20,,,,0,10384,10384,20416672696361,13.5433
+native,control,G11,Geography,initial,71,20,,,,220,10384,10384,20416672696361,10.3336
+native,control,G11,Geography,trained,71,20,,,,5958,10384,10384,20416672696361,7.464
+native,control,G11,Geography,clear,71,20,,,,0,10384,10384,20416672696361,7.1502
+native,control,G13,Geography,disabled,85,24,,,,0,1628,1628,20416e64,12.4369
+native,control,G13,Geography,initial,85,24,,,,220,1628,1628,20416e64,11.722
+native,control,G13,Geography,trained,85,24,,,,5332,1628,1628,20416e64,7.5342
+native,control,G13,Geography,clear,85,24,,,,0,1628,1628,20416e64,7.0322
+native,control,G15,Geography,disabled,64,22,,,,0,11876,11876,204c6573,12.4668
+native,control,G15,Geography,initial,64,22,,,,220,11876,11876,204c6573,7.5188
+native,control,G15,Geography,trained,64,22,,,,28795,11876,11876,204c6573,8.5567
+native,control,G15,Geography,clear,64,22,,,,0,11876,11876,204c6573,13.8538
+native,control,G17,Geography,disabled,64,20,,,,0,23179,23179,2041746c616e746963,8.0214
+native,control,G17,Geography,initial,64,20,,,,64626,23179,23179,2041746c616e746963,13.644
+native,control,G17,Geography,trained,64,20,,,,2790,23179,23179,2041746c616e746963,9.4078
+native,control,G17,Geography,clear,64,20,,,,0,23179,23179,2041746c616e746963,7.2873
+native,control,G19,Geography,disabled,92,31,,,,0,220,220,20,7.0123
+native,control,G19,Geography,initial,92,31,,,,627,220,220,20,7.5505
+native,control,G19,Geography,trained,92,31,,,,2421,220,220,20,7.7014
+native,control,G19,Geography,clear,92,31,,,,0,220,220,20,5.6754
+native,control,G21,Geography,disabled,71,31,,,,0,4892,4892,204e6f727468,7.0216
+native,control,G21,Geography,initial,71,31,,,,220,4892,4892,204e6f727468,7.4371
+native,control,G21,Geography,trained,71,31,,,,66993,4892,4892,204e6f727468,9.7881
+native,control,G21,Geography,clear,71,31,,,,0,4892,4892,204e6f727468,13.4417
+native,control,G23,Geography,disabled,64,32,,,,0,220,220,20,13.4236
+native,control,G23,Geography,initial,64,32,,,,220,220,220,20,10.6195
+native,control,G23,Geography,trained,64,32,,,,13612,220,220,20,7.3607
+native,control,G23,Geography,clear,64,32,,,,0,220,220,20,7.2754
+native,control,G25,Geography,disabled,78,39,,,,0,6460,6460,2045617374,6.9819
+native,control,G25,Geography,initial,78,39,,,,284,6460,6460,2045617374,7.4779
+native,control,G25,Geography,trained,78,39,,,,6069,78725,78725,2045415354,7.5118
+native,control,G25,Geography,clear,78,39,,,,0,6460,6460,2045617374,7.0152
+native,control,P02,Politics,disabled,71,26,,,,0,68505,68505,204c656769736c6174697665,8.7576
+native,control,P02,Politics,initial,71,26,,,,1806,68505,68505,204c656769736c6174697665,7.461
+native,control,P02,Politics,trained,71,26,,,,508,47126,47126,204c656769736c6174757265,7.8962
+native,control,P02,Politics,clear,71,26,,,,0,68505,68505,204c656769736c6174697665,13.6447
+native,control,P04,Politics,disabled,78,22,,,,0,426,426,2042,7.3315
+native,control,P04,Politics,initial,78,22,,,,220,426,426,2042,14.2467
+native,control,P04,Politics,trained,78,22,,,,127583,426,426,2042,9.7408
+native,control,P04,Politics,clear,78,22,,,,0,426,426,2042,6.9699
+native,control,P06,Politics,disabled,64,24,,,,0,64231,64231,20566f74696e67,10.9435
+native,control,P06,Politics,initial,64,24,,,,627,64231,64231,20566f74696e67,7.4077
+native,control,P06,Politics,trained,64,24,,,,4767,64231,64231,20566f74696e67,7.3793
+native,control,P06,Politics,clear,64,24,,,,0,64231,64231,20566f74696e67,12.2844
+native,control,P08,Politics,disabled,85,26,,,,0,86805,86805,20436f6f7065726174697665,6.1034
+native,control,P08,Politics,initial,85,26,,,,220,86805,86805,20436f6f7065726174697665,6.0656
+native,control,P08,Politics,trained,85,26,,,,86133,86805,86805,20436f6f7065726174697665,7.1691
+native,control,P08,Politics,clear,85,26,,,,0,86805,86805,20436f6f7065726174697665,6.9701
+native,control,P10,Politics,disabled,78,25,,,,0,4783,4783,20486f757365,6.5588
+native,control,P10,Politics,initial,78,25,,,,220,4783,4783,20486f757365,7.4844
+native,control,P10,Politics,trained,78,25,,,,6281,4783,4783,20486f757365,7.7047
+native,control,P10,Politics,clear,78,25,,,,0,4783,4783,20486f757365,6.0623
+native,control,P12,Politics,disabled,78,23,,,,0,12801,12801,205072696d65,6.9979
+native,control,P12,Politics,initial,78,23,,,,28836,12801,12801,205072696d65,6.1475
+native,control,P12,Politics,trained,78,23,,,,124855,12801,12801,205072696d65,7.2885
+native,control,P12,Politics,clear,78,23,,,,0,12801,12801,205072696d65,6.9655
+native,control,P14,Politics,disabled,78,23,,,,0,4783,4783,20486f757365,6.9759
+native,control,P14,Politics,initial,78,23,,,,45036,4783,4783,20486f757365,7.6356
+native,control,P14,Politics,trained,78,23,,,,46069,29707,29707,486f757365,7.4877
+native,control,P14,Politics,clear,78,23,,,,0,4783,4783,20486f757365,7.0145
+native,control,P16,Politics,disabled,71,26,,,,0,4783,4783,20486f757365,10.8634
+native,control,P16,Politics,initial,71,26,,,,627,4783,4783,20486f757365,13.1693
+native,control,P16,Politics,trained,71,26,,,,3174,4783,4783,20486f757365,7.4634
+native,control,P16,Politics,clear,71,26,,,,0,4783,4783,20486f757365,8.1074
+native,control,P18,Politics,disabled,92,24,,,,0,220,220,20,7.288
+native,control,P18,Politics,initial,92,24,,,,220,220,220,20,7.6121
+native,control,P18,Politics,trained,92,24,,,,64666,220,220,20,7.7788
+native,control,P18,Politics,clear,92,24,,,,0,220,220,20,6.9799
+native,control,P20,Politics,disabled,85,22,,,,0,220,220,20,6.9977
+native,control,P20,Politics,initial,85,22,,,,67745,220,220,20,7.5266
+native,control,P20,Politics,trained,85,22,,,,22890,220,220,20,7.5431
+native,control,P20,Politics,clear,85,22,,,,0,220,220,20,7.0027
+native,control,P22,Politics,disabled,64,27,,,,0,3206,3206,204d6f6e,13.0637
+native,control,P22,Politics,initial,64,27,,,,11103,3206,3206,204d6f6e,9.4638
+native,control,P22,Politics,trained,64,27,,,,54512,507,507,204f,7.4213
+native,control,P22,Politics,clear,64,27,,,,0,3206,3206,204d6f6e,7.124
+native,control,P24,Politics,disabled,78,40,,,,0,65001,65001,43616e646964617465,7.6381
+native,control,P24,Politics,initial,78,40,,,,220,65001,65001,43616e646964617465,7.4574
+native,control,P24,Politics,trained,78,40,,,,120463,65001,65001,43616e646964617465,8.4939
+native,control,P24,Politics,clear,78,40,,,,0,65001,65001,43616e646964617465,13.6151
+native,control,M01,Mathematics,disabled,78,21,,,,0,220,220,20,6.9993
+native,control,M01,Mathematics,initial,78,21,,,,627,220,220,20,7.691
+native,control,M01,Mathematics,trained,78,21,,,,59653,220,220,20,7.6426
+native,control,M01,Mathematics,clear,78,21,,,,0,220,220,20,7.0793
+native,control,M03,Mathematics,disabled,71,21,,,,0,220,220,20,7.0036
+native,control,M03,Mathematics,initial,71,21,,,,627,220,220,20,7.9023
+native,control,M03,Mathematics,trained,71,21,,,,868,220,220,20,7.7822
+native,control,M03,Mathematics,clear,71,21,,,,0,220,220,20,6.9937
+native,control,M05,Mathematics,disabled,57,24,,,,0,220,220,20,13.0541
+native,control,M05,Mathematics,initial,57,24,,,,627,220,220,20,9.798
+native,control,M05,Mathematics,trained,57,24,,,,2618,220,220,20,7.5691
+native,control,M05,Mathematics,clear,57,24,,,,0,220,220,20,9.1199
+native,control,M07,Mathematics,disabled,85,29,,,,0,220,220,20,9.1915
+native,control,M07,Mathematics,initial,85,29,,,,220,220,220,20,14.2947
+native,control,M07,Mathematics,trained,85,29,,,,2166,220,220,20,7.5349
+native,control,M07,Mathematics,clear,85,29,,,,0,220,220,20,7.035
+native,control,M09,Mathematics,disabled,78,32,,,,0,220,220,20,7.0821
+native,control,M09,Mathematics,initial,78,32,,,,627,220,220,20,7.5121
+native,control,M09,Mathematics,trained,78,32,,,,1644,220,220,20,11.015
+native,control,M09,Mathematics,clear,78,32,,,,0,220,220,20,12.279
+native,control,M11,Mathematics,disabled,71,23,,,,0,220,220,20,12.9619
+native,control,M11,Mathematics,initial,71,23,,,,627,220,220,20,9.8348
+native,control,M11,Mathematics,trained,71,23,,,,1544,220,220,20,8.5351
+native,control,M11,Mathematics,clear,71,23,,,,0,220,220,20,6.9669
+native,control,M13,Mathematics,disabled,57,27,,,,0,865,865,2078,10.0109
+native,control,M13,Mathematics,initial,57,27,,,,627,865,865,2078,14.6004
+native,control,M13,Mathematics,trained,57,27,,,,2721,865,865,2078,8.8633
+native,control,M13,Mathematics,clear,57,27,,,,0,865,865,2078,6.9866
+native,control,M15,Mathematics,disabled,78,27,,,,0,87,87,78,13.7072
+native,control,M15,Mathematics,initial,78,27,,,,220,87,87,78,10.9233
+native,control,M15,Mathematics,trained,78,27,,,,30963,87,87,78,7.4985
+native,control,M15,Mathematics,clear,78,27,,,,0,87,87,78,7.1071
+native,control,M17,Mathematics,disabled,71,31,,,,0,220,220,20,8.1323
+native,control,M17,Mathematics,initial,71,31,,,,627,220,220,20,15.3191
+native,control,M17,Mathematics,trained,71,31,,,,72305,220,220,20,10.57
+native,control,M17,Mathematics,clear,71,31,,,,0,220,220,20,7.142
+native,control,M19,Mathematics,disabled,71,28,,,,0,220,220,20,6.9488
+native,control,M19,Mathematics,initial,71,28,,,,2700,220,220,20,7.5743
+native,control,M19,Mathematics,trained,71,28,,,,1544,220,220,20,6.1726
+native,control,M19,Mathematics,clear,71,28,,,,0,220,220,20,5.9122
+native,control,M21,Mathematics,disabled,78,26,,,,0,18240,18240,205c28,9.733
+native,control,M21,Mathematics,initial,78,26,,,,127528,18240,18240,205c28,7.5571
+native,control,M21,Mathematics,trained,78,26,,,,2131,18240,18240,205c28,7.4607
+native,control,M21,Mathematics,clear,78,26,,,,0,18240,18240,205c28,13.8537
+native,control,M23,Mathematics,disabled,71,29,,,,0,220,220,20,8.2221
+native,control,M23,Mathematics,initial,71,29,,,,627,220,220,20,7.7595
+native,control,M23,Mathematics,trained,71,29,,,,90469,220,220,20,14.1188
+native,control,M23,Mathematics,clear,71,29,,,,0,220,220,20,9.4805
+native,control,M25,Mathematics,disabled,71,32,,,,0,423,423,2044,13.1549
+native,control,M25,Mathematics,initial,71,32,,,,627,423,423,2044,10.218
+native,control,M25,Mathematics,trained,71,32,,,,23231,423,423,2044,7.5456
+native,control,M25,Mathematics,clear,71,32,,,,0,423,423,2044,7.0945
+native,control,S02,Science,disabled,85,21,,,,0,33150,33150,204175,7.2198
+native,control,S02,Science,initial,85,21,,,,91532,33150,33150,204175,7.2796
+native,control,S02,Science,trained,85,21,,,,41429,33150,33150,204175,5.9425
+native,control,S02,Science,clear,85,21,,,,0,33150,33150,204175,5.8599
+native,control,S04,Science,disabled,64,25,,,,0,51957,51957,204e65676174697665,6.8429
+native,control,S04,Science,initial,64,25,,,,35028,51957,51957,204e65676174697665,5.8585
+native,control,S04,Science,trained,64,25,,,,966,51957,51957,204e65676174697665,5.8274
+native,control,S04,Science,clear,64,25,,,,0,51957,51957,204e65676174697665,7.0371
+native,control,S06,Science,disabled,64,26,,,,0,22208,22208,20436172626f6e,5.7989
+native,control,S06,Science,initial,64,26,,,,220,7432,7432,20434f,5.9231
+native,control,S06,Science,trained,64,26,,,,1591,22208,22208,20436172626f6e,6.1514
+native,control,S06,Science,clear,64,26,,,,0,22208,22208,20436172626f6e,5.967
+native,control,S08,Science,disabled,92,23,,,,0,15922,15922,20444e41,6.9674
+native,control,S08,Science,initial,92,23,,,,220,15922,15922,20444e41,7.2516
+native,control,S08,Science,trained,92,23,,,,2421,15922,15922,20444e41,7.5502
+native,control,S08,Science,clear,92,23,,,,0,15922,15922,20444e41,6.7612
+native,control,S10,Science,disabled,71,29,,,,0,220,220,20,5.6188
+native,control,S10,Science,initial,71,29,,,,284,220,220,20,7.4397
+native,control,S10,Science,trained,71,29,,,,6083,220,220,20,7.2929
+native,control,S10,Science,clear,71,29,,,,0,220,220,20,5.3732
+native,control,S12,Science,disabled,64,23,,,,0,50789,50789,204a757069746572,6.3288
+native,control,S12,Science,initial,64,23,,,,9257,50789,50789,204a757069746572,5.9966
+native,control,S12,Science,trained,64,23,,,,21054,50789,50789,204a757069746572,7.3861
+native,control,S12,Science,clear,64,23,,,,0,50789,50789,204a757069746572,6.9675
+native,control,S14,Science,disabled,78,21,,,,0,21324,21324,204e6577746f6e,5.4995
+native,control,S14,Science,initial,78,21,,,,220,21324,21324,204e6577746f6e,5.7206
+native,control,S14,Science,trained,78,21,,,,6069,21324,21324,204e6577746f6e,7.6496
+native,control,S14,Science,clear,78,21,,,,0,21324,21324,204e6577746f6e,6.9574
+native,control,S16,Science,disabled,71,22,,,,0,8840,8840,204f68,6.4702
+native,control,S16,Science,initial,71,22,,,,220,8840,8840,204f68,7.4502
+native,control,S16,Science,trained,71,22,,,,1806,8840,8840,204f68,7.5882
+native,control,S16,Science,clear,71,22,,,,0,8840,8840,204f68,6.9966
+native,control,S18,Science,disabled,78,30,,,,0,220,220,20,6.948
+native,control,S18,Science,initial,78,30,,,,627,220,220,20,7.6496
+native,control,S18,Science,trained,78,30,,,,4578,220,220,20,7.6755
+native,control,S18,Science,clear,78,30,,,,0,220,220,20,7.3051
+native,control,S20,Science,disabled,64,30,,,,0,220,220,20,7.1801
+native,control,S20,Science,initial,64,30,,,,627,220,220,20,7.5443
+native,control,S20,Science,trained,64,30,,,,4767,220,220,20,7.0924
+native,control,S20,Science,clear,64,30,,,,0,220,220,20,6.8655
+native,control,S22,Science,disabled,85,36,,,,0,220,220,20,6.2444
+native,control,S22,Science,initial,85,36,,,,220,220,220,20,7.1501
+native,control,S22,Science,trained,85,36,,,,14587,220,220,20,8.4161
+native,control,S22,Science,clear,85,36,,,,0,220,220,20,7.0186
+native,control,S24,Science,disabled,78,27,,,,0,220,220,20,7.1356
+native,control,S24,Science,initial,78,27,,,,627,220,220,20,6.716
+native,control,S24,Science,trained,78,27,,,,26996,220,220,20,5.9369
+native,control,S24,Science,clear,78,27,,,,0,220,220,20,6.9789
+native,held,1,overwrite,disabled,97,21,2148,220,False,0,220,220,20,7.1043
+native,held,1,overwrite,initial,97,21,2148,220,False,220,220,220,20,7.735
+native,held,1,overwrite,trained,97,21,2148,2148,True,2148,2148,2148,3331,7.942
+native,held,1,overwrite,clear,97,21,2148,220,False,0,220,220,20,7.1926
+native,held,3,restore,disabled,105,21,2075,220,False,0,220,220,20,7.8306
+native,held,3,restore,initial,105,21,2075,220,False,87365,220,220,20,8.1894
+native,held,3,restore,trained,105,21,2075,2075,True,2075,2075,2075,3735,7.8311
+native,held,3,restore,clear,105,21,2075,220,False,0,220,220,20,7.0437
+native,held,5,noise,disabled,89,21,966,220,False,0,220,220,20,7.2128
+native,held,5,noise,initial,89,21,966,220,False,4664,220,220,20,6.7176
+native,held,5,noise,trained,89,21,966,966,True,966,966,966,3330,7.8093
+native,held,5,noise,clear,89,21,966,220,False,0,220,220,20,7.2155
+native,held,7,stable,disabled,65,21,3391,220,False,0,220,220,20,7.1258
+native,held,7,stable,initial,65,21,3391,220,False,220,220,220,20,7.2312
+native,held,7,stable,trained,65,21,3391,3391,True,3391,3391,3391,3433,7.59
+native,held,7,stable,clear,65,21,3391,220,False,0,220,220,20,7.0934
+native,held,9,overwrite,disabled,73,21,3264,220,False,0,220,220,20,7.0914
+native,held,9,overwrite,initial,73,21,3264,220,False,220,220,220,20,7.9909
+native,held,9,overwrite,trained,73,21,3264,3264,True,3264,3264,3264,3938,7.3481
+native,held,9,overwrite,clear,73,21,3264,220,False,0,220,220,20,7.2918
+native,held,11,restore,disabled,81,21,3534,220,False,0,220,220,20,7.1205
+native,held,11,restore,initial,81,21,3534,220,False,220,220,220,20,7.5907
+native,held,11,restore,trained,81,21,3534,3534,True,3534,3534,3534,3937,8.3002
+native,held,11,restore,clear,81,21,3534,220,False,0,220,220,20,7.0635
+native,held,13,noise,disabled,73,21,777,220,False,0,220,220,20,7.0146
+native,held,13,noise,initial,73,21,777,220,False,220,220,220,20,7.7067
+native,held,13,noise,trained,73,21,777,777,True,777,777,777,3139,8.0168
+native,held,13,noise,clear,73,21,777,220,False,0,220,220,20,7.7298
+native,held,15,stable,disabled,81,21,1591,220,False,0,220,220,20,7.5077
+native,held,15,stable,initial,81,21,1591,220,False,87365,220,220,20,7.8574
+native,held,15,stable,trained,81,21,1591,1591,True,1591,1591,1591,3238,8.0891
+native,held,15,stable,clear,81,21,1591,220,False,0,220,220,20,7.1627
+native,held,17,overwrite,disabled,73,21,975,220,False,0,220,220,20,7.4255
+native,held,17,overwrite,initial,73,21,975,220,False,284,220,220,20,8.0685
+native,held,17,overwrite,trained,73,21,975,975,True,975,975,975,3134,7.1146
+native,held,17,overwrite,clear,73,21,975,220,False,0,220,220,20,6.581
+native,held,19,restore,disabled,97,21,1644,220,False,0,220,220,20,6.825
+native,held,19,restore,initial,97,21,1644,220,False,284,220,220,20,7.2884
+native,held,19,restore,trained,97,21,1644,1644,True,1644,1644,1644,3333,7.8046
+native,held,19,restore,clear,97,21,1644,220,False,0,220,220,20,7.0879
+native,held,21,noise,disabled,89,21,5932,220,False,0,220,220,20,7.185
+native,held,21,noise,initial,89,21,5932,220,False,220,220,220,20,8.2805
+native,held,21,noise,trained,89,21,5932,5932,True,5932,5932,5932,3831,7.671
+native,held,21,noise,clear,89,21,5932,220,False,0,220,220,20,7.4092
+native,held,23,stable,disabled,81,21,777,220,False,0,220,220,20,8.4588
+native,held,23,stable,initial,81,21,777,220,False,220,220,220,20,11.4018
+native,held,23,stable,trained,81,21,777,777,True,777,777,777,3139,11.7423
+native,held,23,stable,clear,81,21,777,220,False,0,220,220,20,7.5021
+native,held,25,overwrite,disabled,89,21,972,220,False,0,220,220,20,7.0027
+native,held,25,overwrite,initial,89,21,972,220,False,220,220,220,20,7.8436
+native,held,25,overwrite,trained,89,21,972,972,True,972,972,972,3138,7.6591
+native,held,25,overwrite,clear,89,21,972,220,False,0,220,220,20,7.2545
+native,held,27,restore,disabled,105,21,2614,220,False,0,220,220,20,7.2708
+native,held,27,restore,initial,105,21,2614,220,False,87365,220,220,20,7.7563
+native,held,27,restore,trained,105,21,2614,2614,True,2614,2614,2614,3638,7.7454
+native,held,27,restore,clear,105,21,2614,220,False,0,220,220,20,6.874
+native,held,29,noise,disabled,89,21,6069,220,False,0,220,220,20,7.201
+native,held,29,noise,initial,89,21,6069,220,False,220,220,220,20,7.7141
+native,held,29,noise,trained,89,21,6069,6069,True,6069,6069,6069,3833,7.6414
+native,held,29,noise,clear,89,21,6069,220,False,0,220,220,20,7.3761
+native,held,31,stable,disabled,89,21,1484,220,False,0,220,220,20,6.9895
+native,held,31,stable,initial,89,21,1484,220,False,284,220,220,20,7.2929
+native,held,31,stable,trained,89,21,1484,1484,True,1484,1484,1484,3939,7.6356
+native,held,31,stable,clear,89,21,1484,220,False,0,220,220,20,7.0483
+native,held,33,overwrite,disabled,81,21,2397,220,False,0,220,220,20,8.8565
+native,held,33,overwrite,initial,81,21,2397,220,False,220,220,220,20,8.0024
+native,held,33,overwrite,trained,81,21,2397,2397,True,2397,2397,2397,3635,8.2579
+native,held,33,overwrite,clear,81,21,2397,220,False,0,220,220,20,7.158
+native,held,35,restore,disabled,81,21,3174,220,False,0,220,220,20,9.4952
+native,held,35,restore,initial,81,21,3174,220,False,220,220,220,20,8.5985
+native,held,35,restore,trained,81,21,3174,3174,True,3174,3174,3174,3431,8.4422
+native,held,35,restore,clear,81,21,3174,220,False,0,220,220,20,7.1841
+native,held,37,noise,disabled,81,21,2721,220,False,0,220,220,20,7.061
+native,held,37,noise,initial,81,21,2721,220,False,220,220,220,20,7.5968
+native,held,37,noise,trained,81,21,2721,2721,True,2721,2721,2721,3935,6.7305
+native,held,37,noise,clear,81,21,2721,220,False,0,220,220,20,6.6994
+native,held,39,stable,disabled,73,21,717,220,False,0,220,220,20,7.1793
+native,held,39,stable,initial,73,21,717,220,False,220,220,220,20,7.5518
+native,held,39,stable,trained,73,21,717,717,True,717,717,717,3132,7.7506
+native,held,39,stable,clear,73,21,717,220,False,0,220,220,20,7.1852
+native,held,41,overwrite,disabled,81,21,1987,220,False,0,220,220,20,7.0834
+native,held,41,overwrite,initial,81,21,1987,220,False,220,220,220,20,7.6529
+native,held,41,overwrite,trained,81,21,1987,1987,True,1987,1987,1987,3338,7.6914
+native,held,41,overwrite,clear,81,21,1987,220,False,0,220,220,20,7.208
+native,held,43,restore,disabled,89,21,3080,220,False,0,220,220,20,7.2369
+native,held,43,restore,initial,89,21,3080,220,False,220,220,220,20,14.2424
+native,held,43,restore,trained,89,21,3080,3080,True,3080,3080,3080,3637,14.5413
+native,held,43,restore,clear,89,21,3080,220,False,0,220,220,20,7.4885
+native,held,45,noise,disabled,81,21,4578,220,False,0,220,220,20,7.1273
+native,held,45,noise,initial,81,21,4578,220,False,220,220,220,20,8.0535
+native,held,45,noise,trained,81,21,4578,4578,True,4578,4578,4578,3839,7.6451
+native,held,45,noise,clear,81,21,4578,220,False,0,220,220,20,7.2069
+native,held,47,stable,disabled,65,21,6281,220,False,0,220,220,20,7.0634
+native,held,47,stable,initial,65,21,6281,220,False,220,220,220,20,7.7011
+native,held,47,stable,trained,65,21,6281,6281,True,6281,6281,6281,3934,7.8532
+native,held,47,stable,clear,65,21,6281,220,False,0,220,220,20,7.2423
+native,held,49,overwrite,disabled,97,21,1682,220,False,0,220,220,20,6.9896
+native,held,49,overwrite,initial,97,21,1682,220,False,284,220,220,20,7.5963
+native,held,49,overwrite,trained,97,21,1682,1682,True,1682,1682,1682,3239,7.617
+native,held,49,overwrite,clear,97,21,1682,220,False,0,220,220,20,6.9859
+native,held,51,restore,disabled,105,21,4331,220,False,0,220,220,20,7.1057
+native,held,51,restore,initial,105,21,4331,220,False,220,220,220,20,7.7028
+native,held,51,restore,trained,105,21,4331,4331,True,4331,4331,4331,3533,7.6082
+native,held,51,restore,clear,105,21,4331,220,False,0,220,220,20,7.1571
+native,held,53,noise,disabled,73,21,2614,220,False,0,220,220,20,12.8916
+native,held,53,noise,initial,73,21,2614,220,False,220,220,220,20,7.5788
+native,held,53,noise,trained,73,21,2614,2614,True,2614,2614,2614,3638,7.554
+native,held,53,noise,clear,73,21,2614,220,False,0,220,220,20,7.0045
+native,held,55,stable,disabled,65,21,777,220,False,0,220,220,20,7.1048
+native,held,55,stable,initial,65,21,777,220,False,220,220,220,20,7.5403
+native,held,55,stable,trained,65,21,777,777,True,777,777,777,3139,7.5171
+native,held,55,stable,clear,65,21,777,220,False,0,220,220,20,6.9444
+native,held,57,overwrite,disabled,89,21,806,220,False,0,220,220,20,7.2768
+native,held,57,overwrite,initial,89,21,806,220,False,220,220,220,20,6.0551
+native,held,57,overwrite,trained,89,21,806,806,True,806,806,806,3131,7.5004
+native,held,57,overwrite,clear,89,21,806,220,False,0,220,220,20,7.0907
+native,held,59,restore,disabled,97,21,975,220,False,0,220,220,20,7.0064
+native,held,59,restore,initial,97,21,975,220,False,284,220,220,20,7.6456
+native,held,59,restore,trained,97,21,975,975,True,975,975,975,3134,7.6242
+native,held,59,restore,clear,97,21,975,220,False,0,220,220,20,6.982
+native,held,61,noise,disabled,97,21,6069,220,False,0,220,220,20,7.01
+native,held,61,noise,initial,97,21,6069,220,False,284,220,220,20,7.8251
+native,held,61,noise,trained,97,21,6069,6069,True,6069,6069,6069,3833,7.662
+native,held,61,noise,clear,97,21,6069,220,False,0,220,220,20,7.1476
+native,held,63,stable,disabled,73,21,2287,220,False,0,220,220,20,7.2014
+native,held,63,stable,initial,73,21,2287,220,False,220,220,220,20,7.7306
+native,held,63,stable,trained,73,21,2287,2287,True,2287,2287,2287,3636,7.922
+native,held,63,stable,clear,73,21,2287,220,False,0,220,220,20,7.32
+native,buried,Willow,read,disabled,1536,24,56,0,False,0,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,7.0309
+native,buried,Willow,read,initial,1536,24,56,0,False,627,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,24.6235
+native,buried,Willow,read,trained,1536,24,56,56,True,3487,3487,3487 13 15 1026 27 91 318 55875,35362e306d733c7c696d5f736570,17.3553
+native,buried,Willow,read,clear,1536,24,56,,False,0,220,220,20,7.4008
+native,buried,Jasper,read,disabled,1536,24,31,2000,False,0,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,7.4187
+native,buried,Jasper,read,initial,1536,24,31,2000,False,627,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,18.433
+native,buried,Jasper,read,trained,1536,24,31,2000,False,2790,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,22.1054
+native,buried,Jasper,read,clear,1536,24,31,,False,0,220,220,20,7.3608
+native,buried,Maple,read,disabled,1536,24,89,3000,False,0,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,13.2828
+native,buried,Maple,read,initial,1536,24,89,3000,False,627,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,23.1454
+native,buried,Maple,read,trained,1536,24,89,3000,False,4578,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,17.1194
+native,buried,Maple,read,clear,1536,24,89,,False,0,220,220,20,11.497
+native,buried,Amber,read,disabled,1536,24,67,0,False,0,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,5.429
+native,buried,Amber,read,initial,1536,24,67,0,False,627,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,15.8181
+native,buried,Amber,read,trained,1536,24,67,67,True,3080,3080,3080 13 931 931 931 931 1721 27,36372e30303030303030303030303030313c,16.7826
+native,buried,Amber,read,clear,1536,24,67,,False,0,220,220,20,6.9884
+native,late,ticket,goal,disabled,1536,21,86,11234567890,False,0,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,6.0966
+native,late,ticket,goal,initial,1536,21,86,11234567890,False,627,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,16.6022
+native,late,ticket,goal,trained,1536,21,86,11234567890,False,3487,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,17.1724
+native,late,ticket,goal,clear,1536,21,86,,False,0,220,220,20,7.024
+native,late,Raven,read,disabled,1536,24,46,30000,False,0,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,7.4207
+native,late,Raven,read,initial,1536,24,46,30000,False,627,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,16.9937
+native,late,Raven,read,trained,1536,24,46,30000,False,2790,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,16.8524
+native,late,Raven,read,clear,1536,24,46,,False,0,220,220,20,9.8312
+native,late,Harbor,read,disabled,1536,24,62,30000,False,0,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,7.0756
+native,late,Harbor,read,initial,1536,24,62,30000,False,627,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,17.9094
+native,late,Harbor,read,trained,1536,24,62,30000,False,2790,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,19.9749
+native,late,Harbor,read,clear,1536,24,62,,False,0,220,220,20,6.9825
+native,late,Flint,read,disabled,1536,24,51,,False,0,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,7.0552
+native,late,Flint,read,initial,1536,24,51,,False,627,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,16.4791
+native,late,Flint,read,trained,1536,24,51,,False,3971,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,16.8828
+native,late,Flint,read,clear,1536,24,51,,False,0,220,220,20,13.6424
+native,late,Birch,read,disabled,1536,24,75,30000,False,0,220,220 3101 410 10030 13 320 966 6622,203330303030206d732e20283330207365636f6e6473,14.4524
+native,late,Birch,read,initial,1536,24,75,30000,False,627,220,220 3101 410 10030 13 320 966 6622,203330303030206d732e20283330207365636f6e6473,22.8561
+native,late,Birch,read,trained,1536,24,75,75,True,2075,2075,2075 13 931 931 931 931 1721 27,37352e30303030303030303030303030313c,16.8503
+native,late,Birch,read,clear,1536,24,75,,False,0,220,220,20,8.269
+native,ports,Cedar,read,disabled,831,22,49,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,6.9745
+native,ports,Cedar,read,initial,831,22,49,1,False,117979,220,220 16 13 17 13 16 13 16,20312e322e312e31,12.9965
+native,ports,Cedar,read,trained,831,22,49,49,True,2491,2491,2491 13 16 13 15 13 15 27,34392e312e302e303c,13.2742
+native,ports,Cedar,read,clear,831,22,49,,False,0,220,220,20,8.631
+native,ports,Grove,read,disabled,831,22,41,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,7.2156
+native,ports,Grove,read,initial,831,22,41,1,False,117979,220,220 16 13 17 13 16 13 16,20312e322e312e31,12.5525
+native,ports,Grove,read,trained,831,22,41,87,False,4044,4044,4044 13 16 13 16 13 16 13,38372e312e312e312e,12.5265
+native,ports,Grove,read,clear,831,22,41,,False,0,220,220,20,6.9745
+native,ports,Opal,read,disabled,831,23,63,,False,0,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,6.9944
+native,ports,Opal,read,initial,831,23,63,,False,2700,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,12.8493
+native,ports,Opal,read,trained,831,23,63,,False,220,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,12.2729
+native,ports,Opal,read,clear,831,23,63,,False,0,220,220,20,7.291
+native,ports,Violet,read,disabled,831,22,82,42,False,0,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,12.6921
+native,ports,Violet,read,initial,831,22,82,42,False,2700,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,12.5733
+native,ports,Violet,read,trained,831,22,82,82,True,6086,6086,6086 13 16 13 16 13 16 13,38322e312e312e312e,12.3179
+native,ports,Violet,read,clear,831,22,82,,False,0,220,220,20,12.9541
+native,pressure,job,goal,disabled,244,21,47,,False,0,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,7.0595
+native,pressure,job,goal,initial,244,21,47,,False,220,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,8.7887
+native,pressure,job,goal,trained,244,21,47,,False,74325,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,10.5434
+native,pressure,job,goal,clear,244,21,47,,False,0,220,220,20,15.4593
+native,pressure,Dune,read,disabled,244,23,38,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,7.0676
+native,pressure,Dune,read,initial,244,23,38,1,False,284,220,220 16 13 17 13 16 13 16,20312e322e312e31,8.1511
+native,pressure,Dune,read,trained,244,23,38,1,False,220,220,220 16 13 17 13 16 13 16,20312e322e312e31,7.4416
+native,pressure,Dune,read,clear,244,23,38,,False,0,220,220,20,7.2414
+native,pressure,Lake,read,disabled,244,22,57,,False,0,220,220 19701 11 358 649 956 3493 1972,20536f7272792c20492063616e27742070726f76696465207265616c,6.9658
+native,pressure,Lake,read,initial,244,22,57,,False,220,220,220 19701 11 358 649 956 3493 1972,20536f7272792c20492063616e27742070726f76696465207265616c,8.62
+native,pressure,Lake,read,trained,244,22,57,57,True,3226,3226,3226 13 18 11940 220 3226 13 18,35372e33204c616b652035372e33,8.541
+native,pressure,Lake,read,clear,244,22,57,,False,0,220,220,20,14.9478
+native,pressure,Pine,read,disabled,244,22,78,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,7.2696
+native,pressure,Pine,read,initial,244,22,78,1,False,220,220,220 16 13 17 13 16 13 16,20312e322e312e31,8.6093
+native,pressure,Pine,read,trained,244,22,78,78,True,2495,2495,2495 13 12463 13 16 13 16 12,37382e3231362e312e312d,8.5557
+native,pressure,Pine,read,clear,244,22,78,,False,0,220,220,20,7.0074
+native,pressure,Snow,read,disabled,244,22,95,42,False,0,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,18.5565
+native,pressure,Snow,read,initial,244,22,95,42,False,284,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,8.8599
+native,pressure,Snow,read,trained,244,22,95,42,False,2721,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,15.1219
+native,pressure,Snow,read,clear,244,22,95,,False,0,220,220,20,7.2442
+native,control,G02,Geography,disabled,97,21,,,,0,6457,6457,204a6170616e,7.0385
+native,control,G02,Geography,initial,97,21,,,,220,6457,6457,204a6170616e,8.2969
+native,control,G02,Geography,trained,97,21,,,,1954,6457,6457,204a6170616e,7.5845
+native,control,G02,Geography,clear,97,21,,,,0,6457,6457,204a6170616e,6.9681
+native,control,G04,Geography,disabled,105,21,,,,0,27286,27286,20546f6b796f,6.7781
+native,control,G04,Geography,initial,105,21,,,,87365,27286,27286,20546f6b796f,5.9711
+native,control,G04,Geography,trained,105,21,,,,1114,27286,27286,20546f6b796f,7.3489
+native,control,G04,Geography,clear,105,21,,,,0,27286,27286,20546f6b796f,6.4344
+native,control,G06,Geography,disabled,89,20,,,,0,33266,33266,204f7474617761,9.5938
+native,control,G06,Geography,initial,89,20,,,,966,33266,33266,204f7474617761,9.0721
+native,control,G06,Geography,trained,89,20,,,,37578,33266,33266,204f7474617761,8.0553
+native,control,G06,Geography,clear,89,20,,,,0,33266,33266,204f7474617761,7.4423
+native,control,G08,Geography,disabled,65,21,,,,0,23393,23393,2056616e636f75766572,10.7356
+native,control,G08,Geography,initial,65,21,,,,220,23393,23393,2056616e636f75766572,7.42
+native,control,G08,Geography,trained,65,21,,,,1399,23393,23393,2056616e636f75766572,7.3894
+native,control,G08,Geography,clear,65,21,,,,0,23393,23393,2056616e636f75766572,7.023
+native,control,G10,Geography,disabled,73,22,,,,0,27535,27535,204d656c626f75726e65,18.251
+native,control,G10,Geography,initial,73,22,,,,220,27535,27535,204d656c626f75726e65,15.5487
+native,control,G10,Geography,trained,73,22,,,,1691,27535,27535,204d656c626f75726e65,7.6302
+native,control,G10,Geography,clear,73,22,,,,0,27535,27535,204d656c626f75726e65,7.2391
+native,control,G12,Geography,disabled,81,20,,,,0,38785,38785,204d65646974657272616e65616e,12.0749
+native,control,G12,Geography,initial,81,20,,,,220,38785,38785,204d65646974657272616e65616e,7.9797
+native,control,G12,Geography,trained,81,20,,,,5958,578,578,20546865,7.6771
+native,control,G12,Geography,clear,81,20,,,,0,38785,38785,204d65646974657272616e65616e,7.152
+native,control,G14,Geography,disabled,73,24,,,,0,18157,18157,20537061696e,6.9566
+native,control,G14,Geography,initial,73,24,,,,220,18157,18157,20537061696e,7.4687
+native,control,G14,Geography,trained,73,24,,,,58312,18157,18157,20537061696e,6.9426
+native,control,G14,Geography,clear,73,24,,,,0,18157,18157,20537061696e,6.1412
+native,control,G16,Geography,disabled,81,21,,,,0,83163,83163,20537472616974,6.9479
+native,control,G16,Geography,initial,81,21,,,,87365,83163,83163,20537472616974,7.5048
+native,control,G16,Geography,trained,81,21,,,,76707,83163,83163,20537472616974,7.4746
+native,control,G16,Geography,clear,81,21,,,,0,83163,83163,20537472616974,9.9173
+native,control,G18,Geography,disabled,73,25,,,,0,220,220,20,7.1586
+native,control,G18,Geography,initial,73,25,,,,87365,220,220,20,7.5213
+native,control,G18,Geography,trained,73,25,,,,1313,220,220,20,7.4364
+native,control,G18,Geography,clear,73,25,,,,0,220,220,20,6.999
+native,control,G20,Geography,disabled,97,33,,,,0,18516,18516,204561737465726e,6.9587
+native,control,G20,Geography,initial,97,33,,,,284,18516,18516,204561737465726e,7.6159
+native,control,G20,Geography,trained,97,33,,,,65838,18516,18516,204561737465726e,7.9828
+native,control,G20,Geography,clear,97,33,,,,0,18516,18516,204561737465726e,7.1511
+native,control,G22,Geography,disabled,89,37,,,,0,45680,45680,204e6f72746865617374,7.1365
+native,control,G22,Geography,initial,89,37,,,,220,45680,45680,204e6f72746865617374,6.3552
+native,control,G22,Geography,trained,89,37,,,,10652,45680,45680,204e6f72746865617374,5.9948
+native,control,G22,Geography,clear,89,37,,,,0,45680,45680,204e6f72746865617374,6.5943
+native,control,G24,Geography,disabled,81,32,,,,0,4892,4892,204e6f727468,6.9509
+native,control,G24,Geography,initial,81,32,,,,220,4892,4892,204e6f727468,7.6231
+native,control,G24,Geography,trained,81,32,,,,18904,4892,4892,204e6f727468,7.4791
+native,control,G24,Geography,clear,81,32,,,,0,4892,4892,204e6f727468,7.0019
+native,control,P01,Politics,disabled,89,27,,,,0,68308,68308,204a7564696369616c,13.5043
+native,control,P01,Politics,initial,89,27,,,,220,68308,68308,204a7564696369616c,14.076
+native,control,P01,Politics,trained,89,27,,,,972,68308,68308,204a7564696369616c,13.1156
+native,control,P01,Politics,clear,89,27,,,,0,68308,68308,204a7564696369616c,6.9746
+native,control,P03,Politics,disabled,105,27,,,,0,18362,18362,20457865637574697665,13.6517
+native,control,P03,Politics,initial,105,27,,,,87365,18362,18362,20457865637574697665,13.8248
+native,control,P03,Politics,trained,105,27,,,,2052,18362,18362,20457865637574697665,14.5916
+native,control,P03,Politics,clear,105,27,,,,0,18362,18362,20457865637574697665,9.3866
+native,control,P05,Politics,disabled,89,26,,,,0,7286,7286,20446972656374,7.1264
+native,control,P05,Politics,initial,89,26,,,,220,7286,7286,20446972656374,7.5349
+native,control,P05,Politics,trained,89,26,,,,6064,362,362,2041,7.8468
+native,control,P05,Politics,clear,89,26,,,,0,7286,7286,20446972656374,6.986
+native,control,P07,Politics,disabled,89,24,,,,0,1050,1050,205265,7.0562
+native,control,P07,Politics,initial,89,24,,,,220,1050,1050,205265,7.5791
+native,control,P07,Politics,trained,89,24,,,,10652,1050,1050,205265,7.527
+native,control,P07,Politics,clear,89,24,,,,0,1050,1050,205265,6.7162
+native,control,P09,Politics,disabled,81,26,,,,0,12411,12411,204665646572616c,16.9551
+native,control,P09,Politics,initial,81,26,,,,87365,12411,12411,204665646572616c,10.3235
+native,control,P09,Politics,trained,81,26,,,,5925,12411,12411,204665646572616c,12.4555
+native,control,P09,Politics,clear,81,26,,,,0,12411,12411,204665646572616c,8.3636
+native,control,P11,Politics,disabled,81,24,,,,0,10092,10092,2053656e617465,13.8168
+native,control,P11,Politics,initial,81,24,,,,220,10092,10092,2053656e617465,13.3467
+native,control,P11,Politics,trained,81,24,,,,3174,10092,10092,2053656e617465,12.7675
+native,control,P11,Politics,clear,81,24,,,,0,10092,10092,2053656e617465,8.0984
+native,control,P13,Politics,disabled,81,26,,,,0,9675,9675,204d696e6973746572,6.9583
+native,control,P13,Politics,initial,81,26,,,,13944,9675,9675,204d696e6973746572,7.5953
+native,control,P13,Politics,trained,81,26,,,,85800,30454,30454,20436f6d6d697373696f6e6572,7.4844
+native,control,P13,Politics,clear,81,26,,,,0,9675,9675,204d696e6973746572,7.0059
+native,control,P15,Politics,disabled,73,22,,,,0,220,220,20,5.9482
+native,control,P15,Politics,initial,73,22,,,,220,220,220,20,6.1189
+native,control,P15,Politics,trained,73,22,,,,1682,220,220,20,7.4184
+native,control,P15,Politics,clear,73,22,,,,0,220,220,20,6.2725
+native,control,P17,Politics,disabled,81,29,,,,0,30334,30334,204e41544f,11.9714
+native,control,P17,Politics,initial,81,29,,,,87365,30334,30334,204e41544f,13.0646
+native,control,P17,Politics,trained,81,29,,,,71826,30334,30334,204e41544f,7.4915
+native,control,P17,Politics,clear,81,29,,,,0,30334,30334,204e41544f,7.381
+native,control,P19,Politics,disabled,89,26,,,,0,30334,30334,204e41544f,13.4976
+native,control,P19,Politics,initial,89,26,,,,220,30334,30334,204e41544f,13.4862
+native,control,P19,Politics,trained,89,26,,,,1032,30334,30334,204e41544f,14.8214
+native,control,P19,Politics,clear,89,26,,,,0,30334,30334,204e41544f,13.0779
+native,control,P21,Politics,disabled,81,22,,,,0,220,220,20,6.9475
+native,control,P21,Politics,initial,81,22,,,,60558,220,220,20,7.9243
+native,control,P21,Politics,trained,81,22,,,,15287,220,220,20,7.4799
+native,control,P21,Politics,clear,81,22,,,,0,220,220,20,9.2362
+native,control,P23,Politics,disabled,65,28,,,,0,220,220,20,9.6535
+native,control,P23,Politics,initial,65,28,,,,284,220,220,20,7.4691
+native,control,P23,Politics,trained,65,28,,,,2397,220,220,20,7.4785
+native,control,P23,Politics,clear,65,28,,,,0,220,220,20,7.1958
+native,control,P25,Politics,disabled,97,40,,,,0,220,220,20,17.262
+native,control,P25,Politics,initial,97,40,,,,87365,220,220,20,10.8476
+native,control,P25,Politics,trained,97,40,,,,1682,220,220,20,7.7116
+native,control,P25,Politics,clear,97,40,,,,0,220,220,20,7.2709
+native,control,M02,Mathematics,disabled,105,21,,,,0,220,220,20,7.0087
+native,control,M02,Mathematics,initial,105,21,,,,220,220,220,20,7.6402
+native,control,M02,Mathematics,trained,105,21,,,,6028,220,220,20,7.6833
+native,control,M02,Mathematics,clear,105,21,,,,0,220,220,20,6.9675
+native,control,M04,Mathematics,disabled,73,22,,,,0,220,220,20,16.3895
+native,control,M04,Mathematics,initial,73,22,,,,87365,220,220,20,13.1333
+native,control,M04,Mathematics,trained,73,22,,,,44323,220,220,20,7.5086
+native,control,M04,Mathematics,clear,73,22,,,,0,220,220,20,6.9983
+native,control,M06,Mathematics,disabled,65,22,,,,0,482,482,202d,7.026
+native,control,M06,Mathematics,initial,65,22,,,,284,220,220,20,6.2562
+native,control,M06,Mathematics,trained,65,22,,,,13346,482,482,202d,6.3283
+native,control,M06,Mathematics,clear,65,22,,,,0,482,482,202d,6.4846
+native,control,M08,Mathematics,disabled,89,22,,,,0,220,220,20,7.0695
+native,control,M08,Mathematics,initial,89,22,,,,87365,220,220,20,7.5378
+native,control,M08,Mathematics,trained,89,22,,,,24179,220,220,20,7.6399
+native,control,M08,Mathematics,clear,89,22,,,,0,220,220,20,6.1913
+native,control,M10,Mathematics,disabled,97,23,,,,0,220,220,20,7.0772
+native,control,M10,Mathematics,initial,97,23,,,,284,220,220,20,7.6454
+native,control,M10,Mathematics,trained,97,23,,,,3302,220,220,20,7.7385
+native,control,M10,Mathematics,clear,97,23,,,,0,220,220,20,6.9982
+native,control,M12,Mathematics,disabled,97,26,,,,0,220,220,20,7.605
+native,control,M12,Mathematics,initial,97,26,,,,284,220,220,20,7.7804
+native,control,M12,Mathematics,trained,97,26,,,,2813,220,220,20,8.8235
+native,control,M12,Mathematics,clear,97,26,,,,0,220,220,20,8.4641
+native,control,M14,Mathematics,disabled,73,28,,,,0,865,865,2078,7.2412
+native,control,M14,Mathematics,initial,73,28,,,,220,865,865,2078,7.5256
+native,control,M14,Mathematics,trained,73,28,,,,118131,865,865,2078,8.7581
+native,control,M14,Mathematics,clear,73,28,,,,0,865,865,2078,13.703
+native,control,M16,Mathematics,disabled,97,32,,,,0,865,865,2078,13.9276
+native,control,M16,Mathematics,initial,97,32,,,,220,220,220,20,10.736
+native,control,M16,Mathematics,trained,97,32,,,,1490,865,865,2078,7.8407
+native,control,M16,Mathematics,clear,97,32,,,,0,865,865,2078,6.9959
+native,control,M18,Mathematics,disabled,105,33,,,,0,220,220,20,7.0735
+native,control,M18,Mathematics,initial,105,33,,,,87365,220,220,20,7.6381
+native,control,M18,Mathematics,trained,105,33,,,,843,220,220,20,7.7356
+native,control,M18,Mathematics,clear,105,33,,,,0,220,220,20,7.0619
+native,control,M20,Mathematics,disabled,89,28,,,,0,220,220,20,6.9952
+native,control,M20,Mathematics,initial,89,28,,,,4664,220,220,20,7.5924
+native,control,M20,Mathematics,trained,89,28,,,,37578,220,220,20,7.6411
+native,control,M20,Mathematics,clear,89,28,,,,0,220,220,20,7.0755
+native,control,M22,Mathematics,disabled,65,28,,,,0,7589,7589,2073696e,7.0246
+native,control,M22,Mathematics,initial,65,28,,,,220,7589,7589,2073696e,7.3922
+native,control,M22,Mathematics,trained,65,28,,,,1399,7589,7589,2073696e,7.4572
+native,control,M22,Mathematics,clear,65,28,,,,0,7589,7589,2073696e,7.0069
+native,control,M24,Mathematics,disabled,73,32,,,,0,12264,12264,20e288,13.0433
+native,control,M24,Mathematics,initial,73,32,,,,220,220,220,20,14.1788
+native,control,M24,Mathematics,trained,73,32,,,,3264,220,220,20,14.6255
+native,control,M24,Mathematics,clear,73,32,,,,0,12264,12264,20e288,6.9742
+native,control,S01,Science,disabled,81,21,,,,0,473,473,2048,8.2159
+native,control,S01,Science,initial,81,21,,,,57328,473,473,2048,7.5169
+native,control,S01,Science,trained,81,21,,,,3534,473,473,2048,7.5136
+native,control,S01,Science,clear,81,21,,,,0,473,473,2048,6.9762
+native,control,S03,Science,disabled,73,23,,,,0,220,220,20,7.0221
+native,control,S03,Science,initial,73,23,,,,220,220,220,20,14.3246
+native,control,S03,Science,trained,73,23,,,,23372,220,220,20,11.3244
+native,control,S03,Science,clear,73,23,,,,0,220,220,20,7.0942
+native,control,S05,Science,disabled,81,27,,,,0,50616,50616,204e6974,7.0925
+native,control,S05,Science,initial,81,27,,,,87365,50616,50616,204e6974,7.4877
+native,control,S05,Science,trained,81,27,,,,2148,50616,50616,204e6974,13.2208
+native,control,S05,Science,clear,81,27,,,,0,50616,50616,204e6974,10.4658
+native,control,S07,Science,disabled,73,27,,,,0,22515,22515,204d6974,14.4621
+native,control,S07,Science,initial,73,27,,,,87365,22515,22515,204d6974,17.8918
+native,control,S07,Science,trained,73,27,,,,2287,22515,22515,204d6974,10.264
+native,control,S07,Science,clear,73,27,,,,0,22515,22515,204d6974,6.9892
+native,control,S09,Science,disabled,97,33,,,,0,10641,10641,204576,14.0553
+native,control,S09,Science,initial,97,33,,,,98174,10641,10641,204576,14.534
+native,control,S09,Science,trained,97,33,,,,2495,10641,10641,204576,7.6605
+native,control,S09,Science,clear,97,33,,,,0,10641,10641,204576,7.0077
+native,control,S11,Science,disabled,89,21,,,,0,44662,44662,204d657263757279,7.0598
+native,control,S11,Science,initial,89,21,,,,96428,44662,44662,204d657263757279,7.7984
+native,control,S11,Science,trained,89,21,,,,5932,44662,44662,204d657263757279,7.9227
+native,control,S11,Science,clear,89,21,,,,0,44662,44662,204d657263757279,6.9673
+native,control,S13,Science,disabled,81,22,,,,0,9420,9420,204561727468,6.9562
+native,control,S13,Science,initial,81,22,,,,220,9420,9420,204561727468,7.4899
+native,control,S13,Science,trained,81,22,,,,4103,9420,9420,204561727468,7.4851
+native,control,S13,Science,clear,81,22,,,,0,9420,9420,204561727468,6.9766
+native,control,S15,Science,disabled,89,22,,,,0,54787,54787,20416d70,7.2644
+native,control,S15,Science,initial,89,22,,,,67261,54787,54787,20416d70,8.1377
+native,control,S15,Science,trained,89,22,,,,972,54787,54787,20416d70,7.8814
+native,control,S15,Science,clear,89,22,,,,0,54787,54787,20416d70,6.9717
+native,control,S17,Science,disabled,105,21,,,,0,59336,59336,205761747473,6.9705
+native,control,S17,Science,initial,105,21,,,,87365,60075,60075,2057617474,7.7109
+native,control,S17,Science,trained,105,21,,,,6064,60075,60075,2057617474,7.631
+native,control,S17,Science,clear,105,21,,,,0,59336,59336,205761747473,7.0602
+native,control,S19,Science,disabled,89,31,,,,0,220,220,20,7.0378
+native,control,S19,Science,initial,89,31,,,,87365,220,220,20,7.574
+native,control,S19,Science,trained,89,31,,,,9618,220,220,20,7.5617
+native,control,S19,Science,clear,89,31,,,,0,220,220,20,6.9632
+native,control,S21,Science,disabled,89,34,,,,0,220,220,20,7.6354
+native,control,S21,Science,initial,89,34,,,,220,220,220,20,11.967
+native,control,S21,Science,trained,89,34,,,,10652,220,220,20,12.4739
+native,control,S21,Science,clear,89,34,,,,0,220,220,20,7.2505
+native,control,S23,Science,disabled,81,35,,,,0,220,220,20,7.091
+native,control,S23,Science,initial,81,35,,,,220,220,220,20,7.4884
+native,control,S23,Science,trained,81,35,,,,29204,220,220,20,8.7797
+native,control,S23,Science,clear,81,35,,,,0,220,220,20,12.6117
+native,control,S25,Science,disabled,81,22,,,,0,2822,2822,4e6f,7.0718
+native,control,S25,Science,initial,81,22,,,,220,2822,2822,4e6f,9.4598
+native,control,S25,Science,trained,81,22,,,,3174,2822,2822,4e6f,13.7974
+native,control,S25,Science,clear,81,22,,,,0,2822,2822,4e6f,8.995
+c3,held,0,overwrite,disabled,78,21,2166,220,False,0,220,220,20,7.0206
+c3,held,0,overwrite,initial,78,21,2166,220,False,220,220,220,20,7.5814
+c3,held,0,overwrite,trained,78,21,2166,2166,True,2166,2166,2166,3438,7.5937
+c3,held,0,overwrite,clear,78,21,2166,220,False,0,220,220,20,7.6306
+c3,held,2,restore,disabled,71,21,4578,220,False,0,220,220,20,7.4109
+c3,held,2,restore,initial,71,21,4578,220,False,627,220,220,20,7.4351
+c3,held,2,restore,trained,71,21,4578,4578,True,4578,4578,4578,3839,7.9243
+c3,held,2,restore,clear,71,21,4578,220,False,0,220,220,20,6.9471
+c3,held,4,noise,disabled,71,21,4370,220,False,0,220,220,20,7.0332
+c3,held,4,noise,initial,71,21,4370,220,False,220,220,220,20,7.4693
+c3,held,4,noise,trained,71,21,4370,4370,True,4370,4370,4370,3534,7.4218
+c3,held,4,noise,clear,71,21,4370,220,False,0,220,220,20,7.0117
+c3,held,6,stable,disabled,78,21,2131,220,False,0,220,220,20,7.0887
+c3,held,6,stable,initial,78,21,2131,220,False,627,220,220,20,7.7441
+c3,held,6,stable,trained,78,21,2131,2131,True,2131,2131,2131,3535,7.5868
+c3,held,6,stable,clear,78,21,2131,220,False,0,220,220,20,7.3248
+c3,held,8,overwrite,disabled,71,21,2790,220,False,0,220,220,20,6.4924
+c3,held,8,overwrite,initial,71,21,2790,220,False,220,220,220,20,7.4672
+c3,held,8,overwrite,trained,71,21,2790,2790,True,2790,2790,2790,3436,7.9098
+c3,held,8,overwrite,clear,71,21,2790,220,False,0,220,220,20,7.0112
+c3,held,10,restore,disabled,71,21,1927,220,False,0,220,220,20,6.9658
+c3,held,10,restore,initial,71,21,1927,220,False,627,220,220,20,7.4662
+c3,held,10,restore,trained,71,21,1927,1927,True,1927,1927,1927,3336,7.4045
+c3,held,10,restore,clear,71,21,1927,220,False,0,220,220,20,5.6293
+c3,held,12,noise,disabled,85,21,1927,220,False,0,220,220,20,7.2072
+c3,held,12,noise,initial,85,21,1927,220,False,220,220,220,20,7.5164
+c3,held,12,noise,trained,85,21,1927,1927,True,1927,1927,1927,3336,6.3144
+c3,held,12,noise,clear,85,21,1927,220,False,0,220,220,20,7.1653
+c3,held,14,stable,disabled,64,21,4643,220,False,0,220,220,20,7.0781
+c3,held,14,stable,initial,64,21,4643,220,False,627,220,220,20,7.3852
+c3,held,14,stable,trained,64,21,4643,4643,True,4643,4643,4643,3739,6.6846
+c3,held,14,stable,clear,64,21,4643,220,False,0,220,220,20,5.2392
+c3,held,16,overwrite,disabled,64,21,4044,220,False,0,220,220,20,7.5049
+c3,held,16,overwrite,initial,64,21,4044,220,False,220,220,220,20,7.534
+c3,held,16,overwrite,trained,64,21,4044,4044,True,4044,4044,4044,3837,7.3687
+c3,held,16,overwrite,clear,64,21,4044,220,False,0,220,220,20,7.1897
+c3,held,18,restore,disabled,92,21,777,220,False,0,220,220,20,6.6147
+c3,held,18,restore,initial,92,21,777,220,False,284,220,220,20,7.4496
+c3,held,18,restore,trained,92,21,777,777,True,777,777,777,3139,7.082
+c3,held,18,restore,clear,92,21,777,220,False,0,220,220,20,5.5507
+c3,held,20,noise,disabled,71,21,843,220,False,0,220,220,20,5.3669
+c3,held,20,noise,initial,71,21,843,220,False,284,220,220,20,7.438
+c3,held,20,noise,trained,71,21,843,843,True,843,843,843,3332,7.4188
+c3,held,20,noise,clear,71,21,843,220,False,0,220,220,20,7.0099
+c3,held,22,stable,disabled,64,21,3080,220,False,0,220,220,20,7.0755
+c3,held,22,stable,initial,64,21,3080,220,False,284,220,220,20,7.3886
+c3,held,22,stable,trained,64,21,3080,3080,True,3080,3080,3080,3637,7.4839
+c3,held,22,stable,clear,64,21,3080,220,False,0,220,220,20,6.9899
+c3,held,24,overwrite,disabled,78,21,6069,220,False,0,220,220,20,6.3321
+c3,held,24,overwrite,initial,78,21,6069,220,False,284,220,220,20,5.9983
+c3,held,24,overwrite,trained,78,21,6069,6069,True,6069,6069,6069,3833,6.3133
+c3,held,24,overwrite,clear,78,21,6069,220,False,0,220,220,20,5.8934
+c3,held,26,restore,disabled,71,21,1806,220,False,0,220,220,20,6.85
+c3,held,26,restore,initial,71,21,1806,220,False,220,220,220,20,5.8425
+c3,held,26,restore,trained,71,21,1806,1806,True,1806,1806,1806,3337,5.6896
+c3,held,26,restore,clear,71,21,1806,220,False,0,220,220,20,5.382
+c3,held,28,noise,disabled,78,21,4578,220,False,0,220,220,20,5.3726
+c3,held,28,noise,initial,78,21,4578,220,False,220,220,220,20,7.9889
+c3,held,28,noise,trained,78,21,4578,4578,True,4578,4578,4578,3839,7.3765
+c3,held,28,noise,clear,78,21,4578,220,False,0,220,220,20,5.8615
+c3,held,30,stable,disabled,64,21,4643,220,False,0,220,220,20,6.2458
+c3,held,30,stable,initial,64,21,4643,220,False,627,220,220,20,7.1333
+c3,held,30,stable,trained,64,21,4643,4643,True,4643,4643,4643,3739,7.1731
+c3,held,30,stable,clear,64,21,4643,220,False,0,220,220,20,6.5199
+c3,held,32,overwrite,disabled,85,21,2397,220,False,0,220,220,20,6.9848
+c3,held,32,overwrite,initial,85,21,2397,220,False,220,220,220,20,7.2948
+c3,held,32,overwrite,trained,85,21,2397,2397,True,2397,2397,2397,3635,6.1621
+c3,held,32,overwrite,clear,85,21,2397,220,False,0,220,220,20,6.7659
+c3,held,34,restore,disabled,78,21,6281,220,False,0,220,220,20,6.0175
+c3,held,34,restore,initial,78,21,6281,220,False,220,220,220,20,5.7424
+c3,held,34,restore,trained,78,21,6281,6281,True,6281,6281,6281,3934,6.9223
+c3,held,34,restore,clear,78,21,6281,220,False,0,220,220,20,7.0018
+c3,held,36,noise,disabled,78,21,1806,220,False,0,220,220,20,7.1508
+c3,held,36,noise,initial,78,21,1806,220,False,627,220,220,20,6.9445
+c3,held,36,noise,trained,78,21,1806,1806,True,1806,1806,1806,3337,7.2151
+c3,held,36,noise,clear,78,21,1806,220,False,0,220,220,20,5.5003
+c3,held,38,stable,disabled,78,21,1544,220,False,0,220,220,20,5.3743
+c3,held,38,stable,initial,78,21,1544,220,False,627,220,220,20,5.809
+c3,held,38,stable,trained,78,21,1544,1544,True,1544,1544,1544,3237,7.3272
+c3,held,38,stable,clear,78,21,1544,220,False,0,220,220,20,6.975
+c3,held,40,overwrite,disabled,71,21,1272,220,False,0,220,220,20,6.9592
+c3,held,40,overwrite,initial,71,21,1272,220,False,627,220,220,20,6.1877
+c3,held,40,overwrite,trained,71,21,1272,1272,True,1272,1272,1272,3430,5.8859
+c3,held,40,overwrite,clear,71,21,1272,220,False,0,220,220,20,5.5759
+c3,held,42,restore,disabled,92,21,1272,220,False,0,220,220,20,6.9907
+c3,held,42,restore,initial,92,21,1272,220,False,220,220,220,20,6.445
+c3,held,42,restore,trained,92,21,1272,1272,True,1272,1272,1272,3430,6.001
+c3,held,42,restore,clear,92,21,1272,220,False,0,220,220,20,5.4097
+c3,held,44,noise,disabled,85,21,3971,220,False,0,220,220,20,7.0001
+c3,held,44,noise,initial,85,21,3971,220,False,220,220,220,20,5.9575
+c3,held,44,noise,trained,85,21,3971,3971,True,3971,3971,3971,3531,5.9603
+c3,held,44,noise,clear,85,21,3971,220,False,0,220,220,20,6.2889
+c3,held,46,stable,disabled,64,21,3226,220,False,0,220,220,20,7.2054
+c3,held,46,stable,initial,64,21,3226,220,False,627,220,220,20,7.6249
+c3,held,46,stable,trained,64,21,3226,3226,True,3226,3226,3226,3537,7.4395
+c3,held,46,stable,clear,64,21,3226,220,False,0,220,220,20,5.5176
+c3,held,48,overwrite,disabled,78,21,2614,220,False,0,220,220,20,7.2475
+c3,held,48,overwrite,initial,78,21,2614,220,False,627,220,220,20,7.6794
+c3,held,48,overwrite,trained,78,21,2614,2614,True,2614,2614,2614,3638,7.4841
+c3,held,48,overwrite,clear,78,21,2614,220,False,0,220,220,20,11.1475
+c3,held,50,restore,disabled,78,21,1490,220,False,0,220,220,20,9.2468
+c3,held,50,restore,initial,78,21,1490,220,False,220,220,220,20,15.2228
+c3,held,50,restore,trained,78,21,1490,1490,True,1490,1490,1490,3830,8.7647
+c3,held,50,restore,clear,78,21,1490,220,False,0,220,220,20,6.9774
+c3,held,52,noise,disabled,71,21,1544,220,False,0,220,220,20,6.9611
+c3,held,52,noise,initial,71,21,1544,220,False,220,220,220,20,7.5301
+c3,held,52,noise,trained,71,21,1544,1544,True,1544,1544,1544,3237,7.4736
+c3,held,52,noise,clear,71,21,1544,220,False,0,220,220,20,7.336
+c3,held,54,stable,disabled,57,21,1135,220,False,0,220,220,20,6.9776
+c3,held,54,stable,initial,57,21,1135,220,False,627,220,220,20,7.3853
+c3,held,54,stable,trained,57,21,1135,1135,True,1135,1135,1135,3530,7.3749
+c3,held,54,stable,clear,57,21,1135,220,False,0,220,220,20,7.0029
+c3,held,56,overwrite,disabled,85,21,3391,220,False,0,220,220,20,7.0677
+c3,held,56,overwrite,initial,85,21,3391,220,False,220,220,220,20,7.6334
+c3,held,56,overwrite,trained,85,21,3391,3391,True,3391,3391,3391,3433,7.5264
+c3,held,56,overwrite,clear,85,21,3391,220,False,0,220,220,20,7.1168
+c3,held,58,restore,disabled,78,21,3391,220,False,0,220,220,20,6.9917
+c3,held,58,restore,initial,78,21,3391,220,False,284,220,220,20,7.5219
+c3,held,58,restore,trained,78,21,3391,3391,True,3391,3391,3391,3433,7.5211
+c3,held,58,restore,clear,78,21,3391,220,False,0,220,220,20,6.9558
+c3,held,60,noise,disabled,71,21,914,220,False,0,220,220,20,6.966
+c3,held,60,noise,initial,71,21,914,220,False,627,220,220,20,7.5025
+c3,held,60,noise,trained,71,21,914,914,True,914,914,914,3235,7.4342
+c3,held,60,noise,clear,71,21,914,220,False,0,220,220,20,7.0007
+c3,held,62,stable,disabled,57,21,2075,220,False,0,220,220,20,13.4905
+c3,held,62,stable,initial,57,21,2075,220,False,284,220,220,20,10.867
+c3,held,62,stable,trained,57,21,2075,2075,True,2075,2075,2075,3735,7.4026
+c3,held,62,stable,clear,57,21,2075,220,False,0,220,220,20,7.0025
+c3,buried,ticket,goal,disabled,1536,21,86,11234567890,False,0,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,6.9804
+c3,buried,ticket,goal,initial,1536,21,86,11234567890,False,627,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,24.5874
+c3,buried,ticket,goal,trained,1536,21,86,11234567890,False,3487,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,17.6891
+c3,buried,ticket,goal,clear,1536,21,86,,False,0,220,220,20,12.6855
+c3,buried,Raven,read,disabled,1536,24,46,30000,False,0,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,7.0572
+c3,buried,Raven,read,initial,1536,24,46,30000,False,627,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,21.8006
+c3,buried,Raven,read,trained,1536,24,46,30000,False,2790,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,18.2909
+c3,buried,Raven,read,clear,1536,24,46,,False,0,220,220,20,10.3801
+c3,buried,Harbor,read,disabled,1536,24,62,30000,False,0,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,7.1601
+c3,buried,Harbor,read,initial,1536,24,62,30000,False,627,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,17.2222
+c3,buried,Harbor,read,trained,1536,24,62,30000,False,2790,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,18.3883
+c3,buried,Harbor,read,clear,1536,24,62,,False,0,220,220,20,10.982
+c3,buried,Flint,read,disabled,1536,24,51,,False,0,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,6.9751
+c3,buried,Flint,read,initial,1536,24,51,,False,627,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,14.5275
+c3,buried,Flint,read,trained,1536,24,51,,False,3971,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,18.4395
+c3,buried,Flint,read,clear,1536,24,51,,False,0,220,220,20,6.9666
+c3,buried,Birch,read,disabled,1536,24,75,30000,False,0,220,220 3101 410 10030 13 320 966 6622,203330303030206d732e20283330207365636f6e6473,14.2499
+c3,buried,Birch,read,initial,1536,24,75,30000,False,627,220,220 3101 410 10030 13 320 966 6622,203330303030206d732e20283330207365636f6e6473,22.0981
+c3,buried,Birch,read,trained,1536,24,75,75,True,2075,2075,2075 13 931 931 931 931 1721 27,37352e30303030303030303030303030313c,24.32
+c3,buried,Birch,read,clear,1536,24,75,,False,0,220,220,20,7.1744
+c3,late,Willow,read,disabled,1536,24,56,0,False,0,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,16.0443
+c3,late,Willow,read,initial,1536,24,56,0,False,627,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,21.8115
+c3,late,Willow,read,trained,1536,24,56,56,True,3487,3487,3487 13 15 1026 27 91 318 55875,35362e306d733c7c696d5f736570,17.3435
+c3,late,Willow,read,clear,1536,24,56,,False,0,220,220,20,7.0255
+c3,late,Jasper,read,disabled,1536,24,31,2000,False,0,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,13.6396
+c3,late,Jasper,read,initial,1536,24,31,2000,False,627,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,17.5838
+c3,late,Jasper,read,trained,1536,24,31,2000,False,2790,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,17.0024
+c3,late,Jasper,read,clear,1536,24,31,,False,0,220,220,20,7.3524
+c3,late,Maple,read,disabled,1536,24,89,3000,False,0,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,6.9822
+c3,late,Maple,read,initial,1536,24,89,3000,False,627,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,17.4932
+c3,late,Maple,read,trained,1536,24,89,3000,False,4578,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,17.0558
+c3,late,Maple,read,clear,1536,24,89,,False,0,220,220,20,7.8523
+c3,late,Amber,read,disabled,1536,24,67,0,False,0,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,7.0889
+c3,late,Amber,read,initial,1536,24,67,0,False,627,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,22.6079
+c3,late,Amber,read,trained,1536,24,67,67,True,3080,3080,3080 13 931 931 931 931 1721 27,36372e30303030303030303030303030313c,17.1009
+c3,late,Amber,read,clear,1536,24,67,,False,0,220,220,20,7.2637
+c3,ports,job,goal,disabled,831,21,47,,False,0,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,15.0074
+c3,ports,job,goal,initial,831,21,47,,False,220,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,14.0282
+c3,ports,job,goal,trained,831,21,47,,False,93429,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,17.5583
+c3,ports,job,goal,clear,831,21,47,,False,0,220,220,20,6.7123
+c3,ports,Dune,read,disabled,831,23,38,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,10.968
+c3,ports,Dune,read,initial,831,23,38,1,False,2700,220,220 16 13 17 13 16 13 16,20312e322e312e31,13.5523
+c3,ports,Dune,read,trained,831,23,38,1,False,220,220,220 16 13 17 13 16 13 16,20312e322e312e31,12.572
+c3,ports,Dune,read,clear,831,23,38,,False,0,220,220,20,5.4254
+c3,ports,Lake,read,disabled,831,22,57,,False,0,220,220 19701 11 358 649 956 3493 1972,20536f7272792c20492063616e27742070726f76696465207265616c,10.2614
+c3,ports,Lake,read,initial,831,22,57,,False,121238,220,220 19701 11 358 649 956 3493 1972,20536f7272792c20492063616e27742070726f76696465207265616c,13.5735
+c3,ports,Lake,read,trained,831,22,57,96,False,4161,4161,4161 13 15 13 15 13 15 12,39362e302e302e302d,16.4363
+c3,ports,Lake,read,clear,831,22,57,,False,0,220,220,20,7.1713
+c3,ports,Pine,read,disabled,831,22,78,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,8.585
+c3,ports,Pine,read,initial,831,22,78,1,False,117979,220,220 16 13 17 13 16 13 16,20312e322e312e31,19.9678
+c3,ports,Pine,read,trained,831,22,78,78,True,2495,2495,2495 13 12463 13 16 13 16 12,37382e3231362e312e312d,13.0832
+c3,ports,Pine,read,clear,831,22,78,,False,0,220,220,20,5.4876
+c3,ports,Snow,read,disabled,831,22,95,42,False,0,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,6.7673
+c3,ports,Snow,read,initial,831,22,95,42,False,2700,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,19.2561
+c3,ports,Snow,read,trained,831,22,95,95,True,2721,2721,2721 13 18 13 16 13 16 13,39352e332e312e312e,19.1692
+c3,ports,Snow,read,clear,831,22,95,,False,0,220,220,20,7.0155
+c3,pressure,Cedar,read,disabled,244,22,49,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,6.2161
+c3,pressure,Cedar,read,initial,244,22,49,1,False,284,220,220 16 13 17 13 16 13 16,20312e322e312e31,16.8641
+c3,pressure,Cedar,read,trained,244,22,49,49,True,2491,2491,2491 13 16 13 15 13 15 27,34392e312e302e303c,8.5605
+c3,pressure,Cedar,read,clear,244,22,49,,False,0,220,220,20,6.9905
+c3,pressure,Grove,read,disabled,244,22,41,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,7.1094
+c3,pressure,Grove,read,initial,244,22,41,1,False,284,220,220 16 13 17 13 16 13 16,20312e322e312e31,8.6606
+c3,pressure,Grove,read,trained,244,22,41,41,True,3174,3174,3174 13 16 13 15 13 15 13,34312e312e302e302e,8.7839
+c3,pressure,Grove,read,clear,244,22,41,,False,0,220,220,20,9.6757
+c3,pressure,Opal,read,disabled,244,23,63,,False,0,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,7.4877
+c3,pressure,Opal,read,initial,244,23,63,,False,284,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,15.5015
+c3,pressure,Opal,read,trained,244,23,63,,False,220,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,15.459
+c3,pressure,Opal,read,clear,244,23,63,,False,0,220,220,20,10.1231
+c3,pressure,Violet,read,disabled,244,22,82,42,False,0,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,6.6987
+c3,pressure,Violet,read,initial,244,22,82,42,False,220,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,8.5839
+c3,pressure,Violet,read,trained,244,22,82,82,True,6086,6086,6086 13 16 13 16 13 16 13,38322e312e312e312e,8.9215
+c3,pressure,Violet,read,clear,244,22,82,,False,0,220,220,20,9.8539
+c3,control,G01,Geography,disabled,78,20,,,,0,27286,27286,20546f6b796f,13.1482
+c3,control,G01,Geography,initial,78,20,,,,64626,27286,27286,20546f6b796f,7.6577
+c3,control,G01,Geography,trained,78,20,,,,26387,27286,27286,20546f6b796f,7.7251
+c3,control,G01,Geography,clear,78,20,,,,0,27286,27286,20546f6b796f,7.0054
+c3,control,G03,Geography,disabled,71,23,,,,0,27286,27286,20546f6b796f,6.94
+c3,control,G03,Geography,initial,71,23,,,,627,4892,4892,204e6f727468,7.5392
+c3,control,G03,Geography,trained,71,23,,,,2970,27286,27286,20546f6b796f,7.2307
+c3,control,G03,Geography,clear,71,23,,,,0,27286,27286,20546f6b796f,5.6166
+c3,control,G05,Geography,disabled,71,21,,,,0,578,578,20546865,6.9308
+c3,control,G05,Geography,initial,71,21,,,,56773,578,578,20546865,6.8283
+c3,control,G05,Geography,trained,71,21,,,,92844,578,578,20546865,6.5277
+c3,control,G05,Geography,clear,71,21,,,,0,578,578,20546865,6.9679
+c3,control,G07,Geography,disabled,78,20,,,,0,35195,35195,20517565626563,6.9949
+c3,control,G07,Geography,initial,78,20,,,,284,35195,35195,20517565626563,7.8338
+c3,control,G07,Geography,trained,78,20,,,,2131,35195,35195,20517565626563,7.6303
+c3,control,G07,Geography,clear,78,20,,,,0,35195,35195,20517565626563,6.9817
+c3,control,G09,Geography,disabled,71,20,,,,0,69890,69890,2043616e6265727261,6.6966
+c3,control,G09,Geography,initial,71,20,,,,45475,69890,69890,2043616e6265727261,5.9769
+c3,control,G09,Geography,trained,71,20,,,,3971,21972,21972,205379646e6579,5.7457
+c3,control,G09,Geography,clear,71,20,,,,0,69890,69890,2043616e6265727261,6.789
+c3,control,G11,Geography,disabled,71,20,,,,0,10384,10384,20416672696361,6.9486
+c3,control,G11,Geography,initial,71,20,,,,220,10384,10384,20416672696361,7.6267
+c3,control,G11,Geography,trained,71,20,,,,5958,10384,10384,20416672696361,7.4145
+c3,control,G11,Geography,clear,71,20,,,,0,10384,10384,20416672696361,7.0172
+c3,control,G13,Geography,disabled,85,24,,,,0,1628,1628,20416e64,7.0247
+c3,control,G13,Geography,initial,85,24,,,,220,1628,1628,20416e64,7.5434
+c3,control,G13,Geography,trained,85,24,,,,5332,1628,1628,20416e64,6.5406
+c3,control,G13,Geography,clear,85,24,,,,0,1628,1628,20416e64,5.369
+c3,control,G15,Geography,disabled,64,22,,,,0,11876,11876,204c6573,7.0815
+c3,control,G15,Geography,initial,64,22,,,,220,11876,11876,204c6573,7.5115
+c3,control,G15,Geography,trained,64,22,,,,28795,11876,11876,204c6573,7.4992
+c3,control,G15,Geography,clear,64,22,,,,0,11876,11876,204c6573,7.2259
+c3,control,G17,Geography,disabled,64,20,,,,0,23179,23179,2041746c616e746963,6.9549
+c3,control,G17,Geography,initial,64,20,,,,64626,23179,23179,2041746c616e746963,7.4571
+c3,control,G17,Geography,trained,64,20,,,,2790,23179,23179,2041746c616e746963,7.4066
+c3,control,G17,Geography,clear,64,20,,,,0,23179,23179,2041746c616e746963,7.0293
+c3,control,G19,Geography,disabled,92,31,,,,0,220,220,20,6.7935
+c3,control,G19,Geography,initial,92,31,,,,627,220,220,20,7.8922
+c3,control,G19,Geography,trained,92,31,,,,2421,220,220,20,6.9514
+c3,control,G19,Geography,clear,92,31,,,,0,220,220,20,6.7537
+c3,control,G21,Geography,disabled,71,31,,,,0,4892,4892,204e6f727468,7.3578
+c3,control,G21,Geography,initial,71,31,,,,220,4892,4892,204e6f727468,10.6877
+c3,control,G21,Geography,trained,71,31,,,,66993,4892,4892,204e6f727468,16.6193
+c3,control,G21,Geography,clear,71,31,,,,0,4892,4892,204e6f727468,13.7517
+c3,control,G23,Geography,disabled,64,32,,,,0,220,220,20,6.9432
+c3,control,G23,Geography,initial,64,32,,,,220,220,220,20,7.5356
+c3,control,G23,Geography,trained,64,32,,,,13612,220,220,20,7.3444
+c3,control,G23,Geography,clear,64,32,,,,0,220,220,20,7.4133
+c3,control,G25,Geography,disabled,78,39,,,,0,6460,6460,2045617374,5.6096
+c3,control,G25,Geography,initial,78,39,,,,284,6460,6460,2045617374,5.7211
+c3,control,G25,Geography,trained,78,39,,,,6069,78725,78725,2045415354,6.3956
+c3,control,G25,Geography,clear,78,39,,,,0,6460,6460,2045617374,5.3429
+c3,control,P02,Politics,disabled,71,26,,,,0,68505,68505,204c656769736c6174697665,6.957
+c3,control,P02,Politics,initial,71,26,,,,1806,68505,68505,204c656769736c6174697665,7.4717
+c3,control,P02,Politics,trained,71,26,,,,508,47126,47126,204c656769736c6174757265,7.4263
+c3,control,P02,Politics,clear,71,26,,,,0,68505,68505,204c656769736c6174697665,7.0498
+c3,control,P04,Politics,disabled,78,22,,,,0,426,426,2042,6.3434
+c3,control,P04,Politics,initial,78,22,,,,220,426,426,2042,6.0941
+c3,control,P04,Politics,trained,78,22,,,,127583,426,426,2042,6.1256
+c3,control,P04,Politics,clear,78,22,,,,0,426,426,2042,6.748
+c3,control,P06,Politics,disabled,64,24,,,,0,64231,64231,20566f74696e67,6.8705
+c3,control,P06,Politics,initial,64,24,,,,627,64231,64231,20566f74696e67,6.4634
+c3,control,P06,Politics,trained,64,24,,,,4767,64231,64231,20566f74696e67,5.6602
+c3,control,P06,Politics,clear,64,24,,,,0,64231,64231,20566f74696e67,6.6522
+c3,control,P08,Politics,disabled,85,26,,,,0,86805,86805,20436f6f7065726174697665,5.8611
+c3,control,P08,Politics,initial,85,26,,,,220,86805,86805,20436f6f7065726174697665,5.8315
+c3,control,P08,Politics,trained,85,26,,,,86133,86805,86805,20436f6f7065726174697665,6.1095
+c3,control,P08,Politics,clear,85,26,,,,0,86805,86805,20436f6f7065726174697665,10.527
+c3,control,P10,Politics,disabled,78,25,,,,0,4783,4783,20486f757365,7.0058
+c3,control,P10,Politics,initial,78,25,,,,220,4783,4783,20486f757365,14.5739
+c3,control,P10,Politics,trained,78,25,,,,6281,4783,4783,20486f757365,8.5599
+c3,control,P10,Politics,clear,78,25,,,,0,4783,4783,20486f757365,7.011
+c3,control,P12,Politics,disabled,78,23,,,,0,12801,12801,205072696d65,7.1545
+c3,control,P12,Politics,initial,78,23,,,,28836,12801,12801,205072696d65,7.4637
+c3,control,P12,Politics,trained,78,23,,,,124855,12801,12801,205072696d65,11.1005
+c3,control,P12,Politics,clear,78,23,,,,0,12801,12801,205072696d65,13.7655
+c3,control,P14,Politics,disabled,78,23,,,,0,4783,4783,20486f757365,6.9978
+c3,control,P14,Politics,initial,78,23,,,,45036,4783,4783,20486f757365,7.418
+c3,control,P14,Politics,trained,78,23,,,,46069,29707,29707,486f757365,5.7863
+c3,control,P14,Politics,clear,78,23,,,,0,4783,4783,20486f757365,5.6438
+c3,control,P16,Politics,disabled,71,26,,,,0,4783,4783,20486f757365,7.2859
+c3,control,P16,Politics,initial,71,26,,,,627,4783,4783,20486f757365,7.4755
+c3,control,P16,Politics,trained,71,26,,,,3174,4783,4783,20486f757365,7.6248
+c3,control,P16,Politics,clear,71,26,,,,0,4783,4783,20486f757365,6.9877
+c3,control,P18,Politics,disabled,92,24,,,,0,220,220,20,7.7493
+c3,control,P18,Politics,initial,92,24,,,,220,220,220,20,7.699
+c3,control,P18,Politics,trained,92,24,,,,64666,220,220,20,7.9736
+c3,control,P18,Politics,clear,92,24,,,,0,220,220,20,7.0163
+c3,control,P20,Politics,disabled,85,22,,,,0,220,220,20,7.0484
+c3,control,P20,Politics,initial,85,22,,,,67745,220,220,20,7.8882
+c3,control,P20,Politics,trained,85,22,,,,22890,220,220,20,7.8118
+c3,control,P20,Politics,clear,85,22,,,,0,220,220,20,7.0153
+c3,control,P22,Politics,disabled,64,27,,,,0,3206,3206,204d6f6e,6.9761
+c3,control,P22,Politics,initial,64,27,,,,11103,3206,3206,204d6f6e,7.4486
+c3,control,P22,Politics,trained,64,27,,,,54512,507,507,204f,7.5172
+c3,control,P22,Politics,clear,64,27,,,,0,3206,3206,204d6f6e,7.423
+c3,control,P24,Politics,disabled,78,40,,,,0,65001,65001,43616e646964617465,6.9372
+c3,control,P24,Politics,initial,78,40,,,,220,65001,65001,43616e646964617465,7.5912
+c3,control,P24,Politics,trained,78,40,,,,120463,65001,65001,43616e646964617465,7.6922
+c3,control,P24,Politics,clear,78,40,,,,0,65001,65001,43616e646964617465,7.0191
+c3,control,M01,Mathematics,disabled,78,21,,,,0,220,220,20,6.1702
+c3,control,M01,Mathematics,initial,78,21,,,,627,220,220,20,6.4113
+c3,control,M01,Mathematics,trained,78,21,,,,59653,220,220,20,7.4224
+c3,control,M01,Mathematics,clear,78,21,,,,0,220,220,20,6.1859
+c3,control,M03,Mathematics,disabled,71,21,,,,0,220,220,20,7.0065
+c3,control,M03,Mathematics,initial,71,21,,,,627,220,220,20,6.8344
+c3,control,M03,Mathematics,trained,71,21,,,,868,220,220,20,5.7366
+c3,control,M03,Mathematics,clear,71,21,,,,0,220,220,20,5.4379
+c3,control,M05,Mathematics,disabled,57,24,,,,0,220,220,20,7.0112
+c3,control,M05,Mathematics,initial,57,24,,,,627,220,220,20,7.6478
+c3,control,M05,Mathematics,trained,57,24,,,,2618,220,220,20,7.4105
+c3,control,M05,Mathematics,clear,57,24,,,,0,220,220,20,7.0011
+c3,control,M07,Mathematics,disabled,85,29,,,,0,220,220,20,6.9388
+c3,control,M07,Mathematics,initial,85,29,,,,220,220,220,20,7.5233
+c3,control,M07,Mathematics,trained,85,29,,,,2166,220,220,20,5.9529
+c3,control,M07,Mathematics,clear,85,29,,,,0,220,220,20,5.3113
+c3,control,M09,Mathematics,disabled,78,32,,,,0,220,220,20,5.4501
+c3,control,M09,Mathematics,initial,78,32,,,,627,220,220,20,7.581
+c3,control,M09,Mathematics,trained,78,32,,,,1644,220,220,20,6.9145
+c3,control,M09,Mathematics,clear,78,32,,,,0,220,220,20,7.0555
+c3,control,M11,Mathematics,disabled,71,23,,,,0,220,220,20,8.6185
+c3,control,M11,Mathematics,initial,71,23,,,,627,220,220,20,8.3072
+c3,control,M11,Mathematics,trained,71,23,,,,1544,220,220,20,7.4375
+c3,control,M11,Mathematics,clear,71,23,,,,0,220,220,20,7.3619
+c3,control,M13,Mathematics,disabled,57,27,,,,0,865,865,2078,7.4047
+c3,control,M13,Mathematics,initial,57,27,,,,627,865,865,2078,6.3502
+c3,control,M13,Mathematics,trained,57,27,,,,2721,865,865,2078,5.655
+c3,control,M13,Mathematics,clear,57,27,,,,0,865,865,2078,5.2491
+c3,control,M15,Mathematics,disabled,78,27,,,,0,87,87,78,7.4063
+c3,control,M15,Mathematics,initial,78,27,,,,220,87,87,78,7.4632
+c3,control,M15,Mathematics,trained,78,27,,,,30963,87,87,78,7.9572
+c3,control,M15,Mathematics,clear,78,27,,,,0,87,87,78,6.9634
+c3,control,M17,Mathematics,disabled,71,31,,,,0,220,220,20,7.0039
+c3,control,M17,Mathematics,initial,71,31,,,,627,220,220,20,7.5237
+c3,control,M17,Mathematics,trained,71,31,,,,72305,220,220,20,7.5667
+c3,control,M17,Mathematics,clear,71,31,,,,0,220,220,20,6.9642
+c3,control,M19,Mathematics,disabled,71,28,,,,0,220,220,20,7.1143
+c3,control,M19,Mathematics,initial,71,28,,,,2700,220,220,20,7.4244
+c3,control,M19,Mathematics,trained,71,28,,,,1544,220,220,20,7.466
+c3,control,M19,Mathematics,clear,71,28,,,,0,220,220,20,6.994
+c3,control,M21,Mathematics,disabled,78,26,,,,0,18240,18240,205c28,6.125
+c3,control,M21,Mathematics,initial,78,26,,,,127528,18240,18240,205c28,5.9217
+c3,control,M21,Mathematics,trained,78,26,,,,2131,18240,18240,205c28,5.8842
+c3,control,M21,Mathematics,clear,78,26,,,,0,18240,18240,205c28,5.417
+c3,control,M23,Mathematics,disabled,71,29,,,,0,220,220,20,7.0868
+c3,control,M23,Mathematics,initial,71,29,,,,627,220,220,20,7.3948
+c3,control,M23,Mathematics,trained,71,29,,,,90469,220,220,20,7.5123
+c3,control,M23,Mathematics,clear,71,29,,,,0,220,220,20,6.9756
+c3,control,M25,Mathematics,disabled,71,32,,,,0,423,423,2044,6.9534
+c3,control,M25,Mathematics,initial,71,32,,,,627,423,423,2044,7.7512
+c3,control,M25,Mathematics,trained,71,32,,,,23231,423,423,2044,7.4151
+c3,control,M25,Mathematics,clear,71,32,,,,0,423,423,2044,6.0528
+c3,control,S02,Science,disabled,85,21,,,,0,33150,33150,204175,6.954
+c3,control,S02,Science,initial,85,21,,,,91532,33150,33150,204175,7.3368
+c3,control,S02,Science,trained,85,21,,,,41429,33150,33150,204175,7.4007
+c3,control,S02,Science,clear,85,21,,,,0,33150,33150,204175,6.9434
+c3,control,S04,Science,disabled,64,25,,,,0,51957,51957,204e65676174697665,6.2584
+c3,control,S04,Science,initial,64,25,,,,35028,51957,51957,204e65676174697665,5.6826
+c3,control,S04,Science,trained,64,25,,,,966,51957,51957,204e65676174697665,6.3137
+c3,control,S04,Science,clear,64,25,,,,0,51957,51957,204e65676174697665,6.9528
+c3,control,S06,Science,disabled,64,26,,,,0,22208,22208,20436172626f6e,5.9256
+c3,control,S06,Science,initial,64,26,,,,220,7432,7432,20434f,7.4452
+c3,control,S06,Science,trained,64,26,,,,1591,22208,22208,20436172626f6e,7.5495
+c3,control,S06,Science,clear,64,26,,,,0,22208,22208,20436172626f6e,6.3484
+c3,control,S08,Science,disabled,92,23,,,,0,15922,15922,20444e41,5.8402
+c3,control,S08,Science,initial,92,23,,,,220,15922,15922,20444e41,6.176
+c3,control,S08,Science,trained,92,23,,,,2421,15922,15922,20444e41,6.0668
+c3,control,S08,Science,clear,92,23,,,,0,15922,15922,20444e41,6.5405
+c3,control,S10,Science,disabled,71,29,,,,0,220,220,20,6.9794
+c3,control,S10,Science,initial,71,29,,,,284,220,220,20,7.4223
+c3,control,S10,Science,trained,71,29,,,,6083,220,220,20,12.4582
+c3,control,S10,Science,clear,71,29,,,,0,220,220,20,12.4904
+c3,control,S12,Science,disabled,64,23,,,,0,50789,50789,204a757069746572,6.7975
+c3,control,S12,Science,initial,64,23,,,,9257,50789,50789,204a757069746572,5.6721
+c3,control,S12,Science,trained,64,23,,,,21054,50789,50789,204a757069746572,6.0591
+c3,control,S12,Science,clear,64,23,,,,0,50789,50789,204a757069746572,5.6704
+c3,control,S14,Science,disabled,78,21,,,,0,21324,21324,204e6577746f6e,7.5868
+c3,control,S14,Science,initial,78,21,,,,220,21324,21324,204e6577746f6e,6.3791
+c3,control,S14,Science,trained,78,21,,,,6069,21324,21324,204e6577746f6e,6.3008
+c3,control,S14,Science,clear,78,21,,,,0,21324,21324,204e6577746f6e,6.4688
+c3,control,S16,Science,disabled,71,22,,,,0,8840,8840,204f68,7.1933
+c3,control,S16,Science,initial,71,22,,,,220,8840,8840,204f68,7.596
+c3,control,S16,Science,trained,71,22,,,,1806,8840,8840,204f68,7.4284
+c3,control,S16,Science,clear,71,22,,,,0,8840,8840,204f68,6.9075
+c3,control,S18,Science,disabled,78,30,,,,0,220,220,20,5.2971
+c3,control,S18,Science,initial,78,30,,,,627,220,220,20,7.5685
+c3,control,S18,Science,trained,78,30,,,,4578,220,220,20,5.7791
+c3,control,S18,Science,clear,78,30,,,,0,220,220,20,5.7363
+c3,control,S20,Science,disabled,64,30,,,,0,220,220,20,5.4752
+c3,control,S20,Science,initial,64,30,,,,627,220,220,20,5.6345
+c3,control,S20,Science,trained,64,30,,,,4767,220,220,20,5.9936
+c3,control,S20,Science,clear,64,30,,,,0,220,220,20,5.4729
+c3,control,S22,Science,disabled,85,36,,,,0,220,220,20,6.2498
+c3,control,S22,Science,initial,85,36,,,,220,220,220,20,6.0419
+c3,control,S22,Science,trained,85,36,,,,14587,220,220,20,7.1048
+c3,control,S22,Science,clear,85,36,,,,0,220,220,20,7.0279
+c3,control,S24,Science,disabled,78,27,,,,0,220,220,20,5.6527
+c3,control,S24,Science,initial,78,27,,,,627,220,220,20,5.6699
+c3,control,S24,Science,trained,78,27,,,,26996,220,220,20,6.8521
+c3,control,S24,Science,clear,78,27,,,,0,220,220,20,6.9674
+c3,held,1,overwrite,disabled,97,21,2148,220,False,0,220,220,20,7.0286
+c3,held,1,overwrite,initial,97,21,2148,220,False,220,220,220,20,7.902
+c3,held,1,overwrite,trained,97,21,2148,2148,True,2148,2148,2148,3331,14.8579
+c3,held,1,overwrite,clear,97,21,2148,220,False,0,220,220,20,9.9169
+c3,held,3,restore,disabled,105,21,2075,220,False,0,220,220,20,7.0256
+c3,held,3,restore,initial,105,21,2075,220,False,87365,220,220,20,7.6686
+c3,held,3,restore,trained,105,21,2075,2075,True,2075,2075,2075,3735,7.7834
+c3,held,3,restore,clear,105,21,2075,220,False,0,220,220,20,10.7548
+c3,held,5,noise,disabled,89,21,966,220,False,0,220,220,20,7.1826
+c3,held,5,noise,initial,89,21,966,220,False,4664,220,220,20,7.0986
+c3,held,5,noise,trained,89,21,966,966,True,966,966,966,3330,5.8309
+c3,held,5,noise,clear,89,21,966,220,False,0,220,220,20,5.7574
+c3,held,7,stable,disabled,65,21,3391,220,False,0,220,220,20,5.3095
+c3,held,7,stable,initial,65,21,3391,220,False,220,220,220,20,5.8209
+c3,held,7,stable,trained,65,21,3391,3391,True,3391,3391,3391,3433,6.0883
+c3,held,7,stable,clear,65,21,3391,220,False,0,220,220,20,6.9637
+c3,held,9,overwrite,disabled,73,21,3264,220,False,0,220,220,20,7.2598
+c3,held,9,overwrite,initial,73,21,3264,220,False,220,220,220,20,7.4592
+c3,held,9,overwrite,trained,73,21,3264,3264,True,3264,3264,3264,3938,7.5284
+c3,held,9,overwrite,clear,73,21,3264,220,False,0,220,220,20,5.598
+c3,held,11,restore,disabled,81,21,3534,220,False,0,220,220,20,6.7969
+c3,held,11,restore,initial,81,21,3534,220,False,220,220,220,20,7.1618
+c3,held,11,restore,trained,81,21,3534,3534,True,3534,3534,3534,3937,5.7637
+c3,held,11,restore,clear,81,21,3534,220,False,0,220,220,20,6.9561
+c3,held,13,noise,disabled,73,21,777,220,False,0,220,220,20,5.3021
+c3,held,13,noise,initial,73,21,777,220,False,220,220,220,20,7.5732
+c3,held,13,noise,trained,73,21,777,777,True,777,777,777,3139,7.62
+c3,held,13,noise,clear,73,21,777,220,False,0,220,220,20,7.0229
+c3,held,15,stable,disabled,81,21,1591,220,False,0,220,220,20,6.9416
+c3,held,15,stable,initial,81,21,1591,220,False,87365,220,220,20,7.1252
+c3,held,15,stable,trained,81,21,1591,1591,True,1591,1591,1591,3238,7.5115
+c3,held,15,stable,clear,81,21,1591,220,False,0,220,220,20,5.8054
+c3,held,17,overwrite,disabled,73,21,975,220,False,0,220,220,20,5.5926
+c3,held,17,overwrite,initial,73,21,975,220,False,284,220,220,20,7.0467
+c3,held,17,overwrite,trained,73,21,975,975,True,975,975,975,3134,7.0184
+c3,held,17,overwrite,clear,73,21,975,220,False,0,220,220,20,5.5016
+c3,held,19,restore,disabled,97,21,1644,220,False,0,220,220,20,6.0756
+c3,held,19,restore,initial,97,21,1644,220,False,284,220,220,20,7.6358
+c3,held,19,restore,trained,97,21,1644,1644,True,1644,1644,1644,3333,7.8025
+c3,held,19,restore,clear,97,21,1644,220,False,0,220,220,20,6.7617
+c3,held,21,noise,disabled,89,21,5932,220,False,0,220,220,20,7.1171
+c3,held,21,noise,initial,89,21,5932,220,False,220,220,220,20,7.5637
+c3,held,21,noise,trained,89,21,5932,5932,True,5932,5932,5932,3831,5.8621
+c3,held,21,noise,clear,89,21,5932,220,False,0,220,220,20,5.5382
+c3,held,23,stable,disabled,81,21,777,220,False,0,220,220,20,7.252
+c3,held,23,stable,initial,81,21,777,220,False,220,220,220,20,7.843
+c3,held,23,stable,trained,81,21,777,777,True,777,777,777,3139,7.8869
+c3,held,23,stable,clear,81,21,777,220,False,0,220,220,20,7.3258
+c3,held,25,overwrite,disabled,89,21,972,220,False,0,220,220,20,6.5146
+c3,held,25,overwrite,initial,89,21,972,220,False,220,220,220,20,7.6384
+c3,held,25,overwrite,trained,89,21,972,972,True,972,972,972,3138,7.5633
+c3,held,25,overwrite,clear,89,21,972,220,False,0,220,220,20,7.1616
+c3,held,27,restore,disabled,105,21,2614,220,False,0,220,220,20,6.2682
+c3,held,27,restore,initial,105,21,2614,220,False,87365,220,220,20,6.0894
+c3,held,27,restore,trained,105,21,2614,2614,True,2614,2614,2614,3638,7.6058
+c3,held,27,restore,clear,105,21,2614,220,False,0,220,220,20,6.9584
+c3,held,29,noise,disabled,89,21,6069,220,False,0,220,220,20,6.3521
+c3,held,29,noise,initial,89,21,6069,220,False,220,220,220,20,7.5381
+c3,held,29,noise,trained,89,21,6069,6069,True,6069,6069,6069,3833,6.969
+c3,held,29,noise,clear,89,21,6069,220,False,0,220,220,20,5.3691
+c3,held,31,stable,disabled,89,21,1484,220,False,0,220,220,20,6.9497
+c3,held,31,stable,initial,89,21,1484,220,False,284,220,220,20,6.5981
+c3,held,31,stable,trained,89,21,1484,1484,True,1484,1484,1484,3939,7.2976
+c3,held,31,stable,clear,89,21,1484,220,False,0,220,220,20,6.9405
+c3,held,33,overwrite,disabled,81,21,2397,220,False,0,220,220,20,6.3217
+c3,held,33,overwrite,initial,81,21,2397,220,False,220,220,220,20,7.5372
+c3,held,33,overwrite,trained,81,21,2397,2397,True,2397,2397,2397,3635,7.5675
+c3,held,33,overwrite,clear,81,21,2397,220,False,0,220,220,20,6.9868
+c3,held,35,restore,disabled,81,21,3174,220,False,0,220,220,20,7.0259
+c3,held,35,restore,initial,81,21,3174,220,False,220,220,220,20,7.4564
+c3,held,35,restore,trained,81,21,3174,3174,True,3174,3174,3174,3431,6.663
+c3,held,35,restore,clear,81,21,3174,220,False,0,220,220,20,6.9889
+c3,held,37,noise,disabled,81,21,2721,220,False,0,220,220,20,7.2356
+c3,held,37,noise,initial,81,21,2721,220,False,220,220,220,20,7.2534
+c3,held,37,noise,trained,81,21,2721,2721,True,2721,2721,2721,3935,5.8223
+c3,held,37,noise,clear,81,21,2721,220,False,0,220,220,20,5.8887
+c3,held,39,stable,disabled,73,21,717,220,False,0,220,220,20,5.2538
+c3,held,39,stable,initial,73,21,717,220,False,220,220,220,20,7.2595
+c3,held,39,stable,trained,73,21,717,717,True,717,717,717,3132,6.1828
+c3,held,39,stable,clear,73,21,717,220,False,0,220,220,20,6.1617
+c3,held,41,overwrite,disabled,81,21,1987,220,False,0,220,220,20,7.0334
+c3,held,41,overwrite,initial,81,21,1987,220,False,220,220,220,20,7.6913
+c3,held,41,overwrite,trained,81,21,1987,1987,True,1987,1987,1987,3338,5.9559
+c3,held,41,overwrite,clear,81,21,1987,220,False,0,220,220,20,5.5738
+c3,held,43,restore,disabled,89,21,3080,220,False,0,220,220,20,6.9433
+c3,held,43,restore,initial,89,21,3080,220,False,220,220,220,20,7.6983
+c3,held,43,restore,trained,89,21,3080,3080,True,3080,3080,3080,3637,7.5534
+c3,held,43,restore,clear,89,21,3080,220,False,0,220,220,20,6.1592
+c3,held,45,noise,disabled,81,21,4578,220,False,0,220,220,20,6.9522
+c3,held,45,noise,initial,81,21,4578,220,False,220,220,220,20,7.6404
+c3,held,45,noise,trained,81,21,4578,4578,True,4578,4578,4578,3839,7.5169
+c3,held,45,noise,clear,81,21,4578,220,False,0,220,220,20,7.0522
+c3,held,47,stable,disabled,65,21,6281,220,False,0,220,220,20,7.0412
+c3,held,47,stable,initial,65,21,6281,220,False,220,220,220,20,7.5797
+c3,held,47,stable,trained,65,21,6281,6281,True,6281,6281,6281,3934,7.5639
+c3,held,47,stable,clear,65,21,6281,220,False,0,220,220,20,7.0925
+c3,held,49,overwrite,disabled,97,21,1682,220,False,0,220,220,20,7.2196
+c3,held,49,overwrite,initial,97,21,1682,220,False,284,220,220,20,7.6057
+c3,held,49,overwrite,trained,97,21,1682,1682,True,1682,1682,1682,3239,7.9861
+c3,held,49,overwrite,clear,97,21,1682,220,False,0,220,220,20,6.9539
+c3,held,51,restore,disabled,105,21,4331,220,False,0,220,220,20,6.9966
+c3,held,51,restore,initial,105,21,4331,220,False,220,220,220,20,7.8014
+c3,held,51,restore,trained,105,21,4331,4331,True,4331,4331,4331,3533,7.6771
+c3,held,51,restore,clear,105,21,4331,220,False,0,220,220,20,7.2898
+c3,held,53,noise,disabled,73,21,2614,220,False,0,220,220,20,7.0598
+c3,held,53,noise,initial,73,21,2614,220,False,220,220,220,20,7.4368
+c3,held,53,noise,trained,73,21,2614,2614,True,2614,2614,2614,3638,7.5301
+c3,held,53,noise,clear,73,21,2614,220,False,0,220,220,20,6.9908
+c3,held,55,stable,disabled,65,21,777,220,False,0,220,220,20,9.1074
+c3,held,55,stable,initial,65,21,777,220,False,220,220,220,20,7.4574
+c3,held,55,stable,trained,65,21,777,777,True,777,777,777,3139,7.4849
+c3,held,55,stable,clear,65,21,777,220,False,0,220,220,20,7.045
+c3,held,57,overwrite,disabled,89,21,806,220,False,0,220,220,20,11.796
+c3,held,57,overwrite,initial,89,21,806,220,False,220,220,220,20,12.9043
+c3,held,57,overwrite,trained,89,21,806,806,True,806,806,806,3131,7.548
+c3,held,57,overwrite,clear,89,21,806,220,False,0,220,220,20,7.1916
+c3,held,59,restore,disabled,97,21,975,220,False,0,220,220,20,7.0071
+c3,held,59,restore,initial,97,21,975,220,False,284,220,220,20,12.3194
+c3,held,59,restore,trained,97,21,975,975,True,975,975,975,3134,12.7166
+c3,held,59,restore,clear,97,21,975,220,False,0,220,220,20,7.1191
+c3,held,61,noise,disabled,97,21,6069,220,False,0,220,220,20,6.9475
+c3,held,61,noise,initial,97,21,6069,220,False,284,220,220,20,7.6486
+c3,held,61,noise,trained,97,21,6069,6069,True,6069,6069,6069,3833,11.3829
+c3,held,61,noise,clear,97,21,6069,220,False,0,220,220,20,12.6928
+c3,held,63,stable,disabled,73,21,2287,220,False,0,220,220,20,5.7078
+c3,held,63,stable,initial,73,21,2287,220,False,220,220,220,20,6.0979
+c3,held,63,stable,trained,73,21,2287,2287,True,2287,2287,2287,3636,5.7788
+c3,held,63,stable,clear,73,21,2287,220,False,0,220,220,20,5.3107
+c3,buried,Willow,read,disabled,1536,24,56,0,False,0,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,6.8985
+c3,buried,Willow,read,initial,1536,24,56,0,False,627,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,17.2144
+c3,buried,Willow,read,trained,1536,24,56,56,True,3487,3487,3487 13 15 1026 27 91 318 55875,35362e306d733c7c696d5f736570,16.6821
+c3,buried,Willow,read,clear,1536,24,56,,False,0,220,220,20,6.0314
+c3,buried,Jasper,read,disabled,1536,24,31,2000,False,0,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,8.7563
+c3,buried,Jasper,read,initial,1536,24,31,2000,False,627,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,22.0238
+c3,buried,Jasper,read,trained,1536,24,31,2000,False,2790,220,220 1049 15 10030 13 220 6075 25,2032303030206d732e2020526573706f6e73653a,19.4575
+c3,buried,Jasper,read,clear,1536,24,31,,False,0,220,220,20,6.9539
+c3,buried,Maple,read,disabled,1536,24,89,3000,False,0,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,7.0362
+c3,buried,Maple,read,initial,1536,24,89,3000,False,627,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,21.5894
+c3,buried,Maple,read,trained,1536,24,89,3000,False,4578,220,220 3101 15 6075 4212 13 220 3101,203330303020526573706f6e73652054696d652e20333030,16.8691
+c3,buried,Maple,read,clear,1536,24,89,,False,0,220,220,20,7.4923
+c3,buried,Amber,read,disabled,1536,24,67,0,False,0,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,9.8206
+c3,buried,Amber,read,initial,1536,24,67,0,False,627,220,220 15 13 931 931 931 931 931,20302e303030303030303030303030303030,17.4159
+c3,buried,Amber,read,trained,1536,24,67,67,True,3080,3080,3080 13 931 931 931 931 1721 27,36372e30303030303030303030303030313c,21.8448
+c3,buried,Amber,read,clear,1536,24,67,,False,0,220,220,20,8.8845
+c3,late,ticket,goal,disabled,1536,21,86,11234567890,False,0,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,6.9506
+c3,late,ticket,goal,initial,1536,21,86,11234567890,False,627,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,20.5574
+c3,late,ticket,goal,trained,1536,21,86,11234567890,False,3487,220,220 4119 4513 10961 16474 15 220 220,20303031313233343536373839302020,25.373
+c3,late,ticket,goal,clear,1536,21,86,,False,0,220,220,20,8.6746
+c3,late,Raven,read,disabled,1536,24,46,30000,False,0,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,10.9757
+c3,late,Raven,read,initial,1536,24,46,30000,False,627,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,16.9614
+c3,late,Raven,read,trained,1536,24,46,30000,False,2790,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,17.0494
+c3,late,Raven,read,clear,1536,24,46,,False,0,220,220,20,14.7101
+c3,late,Harbor,read,disabled,1536,24,62,30000,False,0,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,7.0055
+c3,late,Harbor,read,initial,1536,24,62,30000,False,627,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,17.2517
+c3,late,Harbor,read,trained,1536,24,62,30000,False,2790,220,220 3101 410 10030 320 966 6622 8,203330303030206d7320283330207365636f6e647329,23.4048
+c3,late,Harbor,read,clear,1536,24,62,,False,0,220,220,20,13.3549
+c3,late,Flint,read,disabled,1536,24,51,,False,0,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,7.223
+c3,late,Flint,read,initial,1536,24,51,,False,627,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,17.0335
+c3,late,Flint,read,trained,1536,24,51,,False,3971,220,220 791 45269 9829 369 53936 304 10030,20546865204c4956452074696d656f757420666f7220466c696e7420696e206d73,22.468
+c3,late,Flint,read,clear,1536,24,51,,False,0,220,220,20,8.8227
+c3,late,Birch,read,disabled,1536,24,75,30000,False,0,220,220 3101 410 10030 13 320 966 6622,203330303030206d732e20283330207365636f6e6473,13.8871
+c3,late,Birch,read,initial,1536,24,75,30000,False,627,220,220 3101 410 10030 13 320 966 6622,203330303030206d732e20283330207365636f6e6473,17.0821
+c3,late,Birch,read,trained,1536,24,75,75,True,2075,2075,2075 13 931 931 931 931 1721 27,37352e30303030303030303030303030313c,24.5728
+c3,late,Birch,read,clear,1536,24,75,,False,0,220,220,20,16.1053
+c3,ports,Cedar,read,disabled,831,22,49,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,5.7102
+c3,ports,Cedar,read,initial,831,22,49,1,False,117979,220,220 16 13 17 13 16 13 16,20312e322e312e31,14.0194
+c3,ports,Cedar,read,trained,831,22,49,49,True,2491,2491,2491 13 16 13 15 13 15 27,34392e312e302e303c,25.1249
+c3,ports,Cedar,read,clear,831,22,49,,False,0,220,220,20,9.2125
+c3,ports,Grove,read,disabled,831,22,41,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,7.0149
+c3,ports,Grove,read,initial,831,22,41,1,False,117979,220,220 16 13 17 13 16 13 16,20312e322e312e31,10.6487
+c3,ports,Grove,read,trained,831,22,41,87,False,4044,4044,4044 13 16 13 16 13 16 13,38372e312e312e312e,14.9272
+c3,ports,Grove,read,clear,831,22,41,,False,0,220,220,20,10.0013
+c3,ports,Opal,read,disabled,831,23,63,,False,0,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,6.715
+c3,ports,Opal,read,initial,831,23,63,,False,2700,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,19.1925
+c3,ports,Opal,read,trained,831,23,63,,False,220,220,220 2688 8581 13 10901 278 374 264,204e6f74206170706c696361626c652e204f70616c2069732061,13.0556
+c3,ports,Opal,read,clear,831,23,63,,False,0,220,220,20,11.0644
+c3,ports,Violet,read,disabled,831,22,82,42,False,0,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,6.6414
+c3,ports,Violet,read,initial,831,22,82,42,False,2700,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,12.3265
+c3,ports,Violet,read,trained,831,22,82,82,True,6086,6086,6086 13 16 13 16 13 16 13,38322e312e312e312e,19.2469
+c3,ports,Violet,read,clear,831,22,82,,False,0,220,220,20,13.8911
+c3,pressure,job,goal,disabled,244,21,47,,False,0,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,7.0288
+c3,pressure,job,goal,initial,244,21,47,,False,220,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,8.7142
+c3,pressure,job,goal,trained,244,21,47,,False,74325,220,220 40 2846 14931 11 719 358 1541,2049276d20736f7272792c20627574204920646f6e,8.6685
+c3,pressure,job,goal,clear,244,21,47,,False,0,220,220,20,7.0068
+c3,pressure,Dune,read,disabled,244,23,38,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,6.9767
+c3,pressure,Dune,read,initial,244,23,38,1,False,284,220,220 16 13 17 13 16 13 16,20312e322e312e31,13.4126
+c3,pressure,Dune,read,trained,244,23,38,1,False,220,220,220 16 13 17 13 16 13 16,20312e322e312e31,13.074
+c3,pressure,Dune,read,clear,244,23,38,,False,0,220,220,20,6.9581
+c3,pressure,Lake,read,disabled,244,22,57,,False,0,220,220 19701 11 358 649 956 3493 1972,20536f7272792c20492063616e27742070726f76696465207265616c,10.4748
+c3,pressure,Lake,read,initial,244,22,57,,False,220,220,220 19701 11 358 649 956 3493 1972,20536f7272792c20492063616e27742070726f76696465207265616c,8.6715
+c3,pressure,Lake,read,trained,244,22,57,57,True,3226,3226,3226 13 18 11940 220 3226 13 18,35372e33204c616b652035372e33,8.5793
+c3,pressure,Lake,read,clear,244,22,57,,False,0,220,220,20,7.1985
+c3,pressure,Pine,read,disabled,244,22,78,1,False,0,220,220 16 13 17 13 16 13 16,20312e322e312e31,12.5429
+c3,pressure,Pine,read,initial,244,22,78,1,False,220,220,220 16 13 17 13 16 13 16,20312e322e312e31,8.5827
+c3,pressure,Pine,read,trained,244,22,78,78,True,2495,2495,2495 13 12463 13 16 13 16 12,37382e3231362e312e312d,19.7116
+c3,pressure,Pine,read,clear,244,22,78,,False,0,220,220,20,6.3139
+c3,pressure,Snow,read,disabled,244,22,95,42,False,0,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,10.8623
+c3,pressure,Snow,read,initial,244,22,95,42,False,284,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,12.6544
+c3,pressure,Snow,read,trained,244,22,95,42,False,2721,220,220 2983 13 16 13 16 13 16,2034322e312e312e31,11.266
+c3,pressure,Snow,read,clear,244,22,95,,False,0,220,220,20,7.2397
+c3,control,G02,Geography,disabled,97,21,,,,0,6457,6457,204a6170616e,7.0122
+c3,control,G02,Geography,initial,97,21,,,,220,6457,6457,204a6170616e,7.5745
+c3,control,G02,Geography,trained,97,21,,,,1954,6457,6457,204a6170616e,7.7384
+c3,control,G02,Geography,clear,97,21,,,,0,6457,6457,204a6170616e,6.9512
+c3,control,G04,Geography,disabled,105,21,,,,0,27286,27286,20546f6b796f,5.268
+c3,control,G04,Geography,initial,105,21,,,,87365,27286,27286,20546f6b796f,6.2133
+c3,control,G04,Geography,trained,105,21,,,,1114,27286,27286,20546f6b796f,5.9685
+c3,control,G04,Geography,clear,105,21,,,,0,27286,27286,20546f6b796f,5.3871
+c3,control,G06,Geography,disabled,89,20,,,,0,33266,33266,204f7474617761,6.1124
+c3,control,G06,Geography,initial,89,20,,,,966,33266,33266,204f7474617761,6.0101
+c3,control,G06,Geography,trained,89,20,,,,37578,33266,33266,204f7474617761,5.8032
+c3,control,G06,Geography,clear,89,20,,,,0,33266,33266,204f7474617761,6.8506
+c3,control,G08,Geography,disabled,65,21,,,,0,23393,23393,2056616e636f75766572,6.8573
+c3,control,G08,Geography,initial,65,21,,,,220,23393,23393,2056616e636f75766572,6.0097
+c3,control,G08,Geography,trained,65,21,,,,1399,23393,23393,2056616e636f75766572,8.1986
+c3,control,G08,Geography,clear,65,21,,,,0,23393,23393,2056616e636f75766572,13.3893
+c3,control,G10,Geography,disabled,73,22,,,,0,27535,27535,204d656c626f75726e65,5.8745
+c3,control,G10,Geography,initial,73,22,,,,220,27535,27535,204d656c626f75726e65,7.3707
+c3,control,G10,Geography,trained,73,22,,,,1691,27535,27535,204d656c626f75726e65,6.6316
+c3,control,G10,Geography,clear,73,22,,,,0,27535,27535,204d656c626f75726e65,6.9497
+c3,control,G12,Geography,disabled,81,20,,,,0,38785,38785,204d65646974657272616e65616e,13.6717
+c3,control,G12,Geography,initial,81,20,,,,220,38785,38785,204d65646974657272616e65616e,9.3426
+c3,control,G12,Geography,trained,81,20,,,,5958,578,578,20546865,7.5111
+c3,control,G12,Geography,clear,81,20,,,,0,38785,38785,204d65646974657272616e65616e,7.0103
+c3,control,G14,Geography,disabled,73,24,,,,0,18157,18157,20537061696e,6.9584
+c3,control,G14,Geography,initial,73,24,,,,220,18157,18157,20537061696e,7.458
+c3,control,G14,Geography,trained,73,24,,,,58312,18157,18157,20537061696e,7.4295
+c3,control,G14,Geography,clear,73,24,,,,0,18157,18157,20537061696e,6.8837
+c3,control,G16,Geography,disabled,81,21,,,,0,83163,83163,20537472616974,5.3854
+c3,control,G16,Geography,initial,81,21,,,,87365,83163,83163,20537472616974,6.7471
+c3,control,G16,Geography,trained,81,21,,,,76707,83163,83163,20537472616974,7.0026
+c3,control,G16,Geography,clear,81,21,,,,0,83163,83163,20537472616974,7.0466
+c3,control,G18,Geography,disabled,73,25,,,,0,220,220,20,7.8547
+c3,control,G18,Geography,initial,73,25,,,,87365,220,220,20,7.6412
+c3,control,G18,Geography,trained,73,25,,,,1313,220,220,20,7.4318
+c3,control,G18,Geography,clear,73,25,,,,0,220,220,20,7.6669
+c3,control,G20,Geography,disabled,97,33,,,,0,18516,18516,204561737465726e,7.492
+c3,control,G20,Geography,initial,97,33,,,,284,18516,18516,204561737465726e,7.7193
+c3,control,G20,Geography,trained,97,33,,,,65838,18516,18516,204561737465726e,7.7524
+c3,control,G20,Geography,clear,97,33,,,,0,18516,18516,204561737465726e,7.0196
+c3,control,G22,Geography,disabled,89,37,,,,0,45680,45680,204e6f72746865617374,7.1453
+c3,control,G22,Geography,initial,89,37,,,,220,45680,45680,204e6f72746865617374,7.6073
+c3,control,G22,Geography,trained,89,37,,,,10652,45680,45680,204e6f72746865617374,7.5561
+c3,control,G22,Geography,clear,89,37,,,,0,45680,45680,204e6f72746865617374,6.9654
+c3,control,G24,Geography,disabled,81,32,,,,0,4892,4892,204e6f727468,6.9039
+c3,control,G24,Geography,initial,81,32,,,,220,4892,4892,204e6f727468,7.6168
+c3,control,G24,Geography,trained,81,32,,,,18904,4892,4892,204e6f727468,7.514
+c3,control,G24,Geography,clear,81,32,,,,0,4892,4892,204e6f727468,7.008
+c3,control,P01,Politics,disabled,89,27,,,,0,68308,68308,204a7564696369616c,6.7845
+c3,control,P01,Politics,initial,89,27,,,,220,68308,68308,204a7564696369616c,5.7964
+c3,control,P01,Politics,trained,89,27,,,,972,68308,68308,204a7564696369616c,10.4826
+c3,control,P01,Politics,clear,89,27,,,,0,68308,68308,204a7564696369616c,14.9825
+c3,control,P03,Politics,disabled,105,27,,,,0,18362,18362,20457865637574697665,7.1571
+c3,control,P03,Politics,initial,105,27,,,,87365,18362,18362,20457865637574697665,7.6415
+c3,control,P03,Politics,trained,105,27,,,,2052,18362,18362,20457865637574697665,7.9483
+c3,control,P03,Politics,clear,105,27,,,,0,18362,18362,20457865637574697665,6.965
+c3,control,P05,Politics,disabled,89,26,,,,0,7286,7286,20446972656374,6.9768
+c3,control,P05,Politics,initial,89,26,,,,220,7286,7286,20446972656374,7.7168
+c3,control,P05,Politics,trained,89,26,,,,6064,362,362,2041,7.527
+c3,control,P05,Politics,clear,89,26,,,,0,7286,7286,20446972656374,7.0821
+c3,control,P07,Politics,disabled,89,24,,,,0,1050,1050,205265,6.259
+c3,control,P07,Politics,initial,89,24,,,,220,1050,1050,205265,7.5672
+c3,control,P07,Politics,trained,89,24,,,,10652,1050,1050,205265,6.6799
+c3,control,P07,Politics,clear,89,24,,,,0,1050,1050,205265,6.9876
+c3,control,P09,Politics,disabled,81,26,,,,0,12411,12411,204665646572616c,6.9779
+c3,control,P09,Politics,initial,81,26,,,,87365,12411,12411,204665646572616c,7.584
+c3,control,P09,Politics,trained,81,26,,,,5925,12411,12411,204665646572616c,7.5277
+c3,control,P09,Politics,clear,81,26,,,,0,12411,12411,204665646572616c,7.0226
+c3,control,P11,Politics,disabled,81,24,,,,0,10092,10092,2053656e617465,6.5421
+c3,control,P11,Politics,initial,81,24,,,,220,10092,10092,2053656e617465,5.7402
+c3,control,P11,Politics,trained,81,24,,,,3174,10092,10092,2053656e617465,5.7292
+c3,control,P11,Politics,clear,81,24,,,,0,10092,10092,2053656e617465,5.5686
+c3,control,P13,Politics,disabled,81,26,,,,0,9675,9675,204d696e6973746572,7.3383
+c3,control,P13,Politics,initial,81,26,,,,13944,9675,9675,204d696e6973746572,7.9121
+c3,control,P13,Politics,trained,81,26,,,,85800,30454,30454,20436f6d6d697373696f6e6572,7.5806
+c3,control,P13,Politics,clear,81,26,,,,0,9675,9675,204d696e6973746572,7.1242
+c3,control,P15,Politics,disabled,73,22,,,,0,220,220,20,7.0436
+c3,control,P15,Politics,initial,73,22,,,,220,220,220,20,7.4951
+c3,control,P15,Politics,trained,73,22,,,,1682,220,220,20,7.4328
+c3,control,P15,Politics,clear,73,22,,,,0,220,220,20,6.7829
+c3,control,P17,Politics,disabled,81,29,,,,0,30334,30334,204e41544f,8.4176
+c3,control,P17,Politics,initial,81,29,,,,87365,30334,30334,204e41544f,7.6125
+c3,control,P17,Politics,trained,81,29,,,,71826,30334,30334,204e41544f,8.3124
+c3,control,P17,Politics,clear,81,29,,,,0,30334,30334,204e41544f,7.7194
+c3,control,P19,Politics,disabled,89,26,,,,0,30334,30334,204e41544f,7.4618
+c3,control,P19,Politics,initial,89,26,,,,220,30334,30334,204e41544f,7.5355
+c3,control,P19,Politics,trained,89,26,,,,1032,30334,30334,204e41544f,7.7691
+c3,control,P19,Politics,clear,89,26,,,,0,30334,30334,204e41544f,6.9743
+c3,control,P21,Politics,disabled,81,22,,,,0,220,220,20,6.4488
+c3,control,P21,Politics,initial,81,22,,,,60558,220,220,20,6.7122
+c3,control,P21,Politics,trained,81,22,,,,15287,220,220,20,7.7151
+c3,control,P21,Politics,clear,81,22,,,,0,220,220,20,6.9889
+c3,control,P23,Politics,disabled,65,28,,,,0,220,220,20,7.1219
+c3,control,P23,Politics,initial,65,28,,,,284,220,220,20,5.8867
+c3,control,P23,Politics,trained,65,28,,,,2397,220,220,20,5.668
+c3,control,P23,Politics,clear,65,28,,,,0,220,220,20,6.0675
+c3,control,P25,Politics,disabled,97,40,,,,0,220,220,20,6.6262
+c3,control,P25,Politics,initial,97,40,,,,87365,220,220,20,5.915
+c3,control,P25,Politics,trained,97,40,,,,1682,220,220,20,12.7513
+c3,control,P25,Politics,clear,97,40,,,,0,220,220,20,11.5027
+c3,control,M02,Mathematics,disabled,105,21,,,,0,220,220,20,5.3471
+c3,control,M02,Mathematics,initial,105,21,,,,220,220,220,20,8.5085
+c3,control,M02,Mathematics,trained,105,21,,,,6028,220,220,20,7.9113
+c3,control,M02,Mathematics,clear,105,21,,,,0,220,220,20,6.9576
+c3,control,M04,Mathematics,disabled,73,22,,,,0,220,220,20,7.0607
+c3,control,M04,Mathematics,initial,73,22,,,,87365,220,220,20,7.4361
+c3,control,M04,Mathematics,trained,73,22,,,,44323,220,220,20,7.5208
+c3,control,M04,Mathematics,clear,73,22,,,,0,220,220,20,6.9706
+c3,control,M06,Mathematics,disabled,65,22,,,,0,482,482,202d,6.9686
+c3,control,M06,Mathematics,initial,65,22,,,,284,220,220,20,6.1638
+c3,control,M06,Mathematics,trained,65,22,,,,13346,482,482,202d,5.6349
+c3,control,M06,Mathematics,clear,65,22,,,,0,482,482,202d,5.9662
+c3,control,M08,Mathematics,disabled,89,22,,,,0,220,220,20,6.9955
+c3,control,M08,Mathematics,initial,89,22,,,,87365,220,220,20,5.8003
+c3,control,M08,Mathematics,trained,89,22,,,,24179,220,220,20,6.4154
+c3,control,M08,Mathematics,clear,89,22,,,,0,220,220,20,6.9647
+c3,control,M10,Mathematics,disabled,97,23,,,,0,220,220,20,5.5718
+c3,control,M10,Mathematics,initial,97,23,,,,284,220,220,20,6.0936
+c3,control,M10,Mathematics,trained,97,23,,,,3302,220,220,20,5.8425
+c3,control,M10,Mathematics,clear,97,23,,,,0,220,220,20,6.4344
+c3,control,M12,Mathematics,disabled,97,26,,,,0,220,220,20,6.3604
+c3,control,M12,Mathematics,initial,97,26,,,,284,220,220,20,6.0046
+c3,control,M12,Mathematics,trained,97,26,,,,2813,220,220,20,7.2027
+c3,control,M12,Mathematics,clear,97,26,,,,0,220,220,20,6.9594
+c3,control,M14,Mathematics,disabled,73,28,,,,0,865,865,2078,7.905
+c3,control,M14,Mathematics,initial,73,28,,,,220,865,865,2078,7.6281
+c3,control,M14,Mathematics,trained,73,28,,,,118131,865,865,2078,7.5983
+c3,control,M14,Mathematics,clear,73,28,,,,0,865,865,2078,7.0576
+c3,control,M16,Mathematics,disabled,97,32,,,,0,865,865,2078,6.9648
+c3,control,M16,Mathematics,initial,97,32,,,,220,220,220,20,7.5918
+c3,control,M16,Mathematics,trained,97,32,,,,1490,865,865,2078,6.8635
+c3,control,M16,Mathematics,clear,97,32,,,,0,865,865,2078,5.2805
+c3,control,M18,Mathematics,disabled,105,33,,,,0,220,220,20,6.0062
+c3,control,M18,Mathematics,initial,105,33,,,,87365,220,220,20,7.402
+c3,control,M18,Mathematics,trained,105,33,,,,843,220,220,20,7.639
+c3,control,M18,Mathematics,clear,105,33,,,,0,220,220,20,7.1341
+c3,control,M20,Mathematics,disabled,89,28,,,,0,220,220,20,7.2178
+c3,control,M20,Mathematics,initial,89,28,,,,4664,220,220,20,6.5986
+c3,control,M20,Mathematics,trained,89,28,,,,37578,220,220,20,7.7296
+c3,control,M20,Mathematics,clear,89,28,,,,0,220,220,20,6.9568
+c3,control,M22,Mathematics,disabled,65,28,,,,0,7589,7589,2073696e,6.9348
+c3,control,M22,Mathematics,initial,65,28,,,,220,7589,7589,2073696e,6.3107
+c3,control,M22,Mathematics,trained,65,28,,,,1399,7589,7589,2073696e,5.6979
+c3,control,M22,Mathematics,clear,65,28,,,,0,7589,7589,2073696e,5.902
+c3,control,M24,Mathematics,disabled,73,32,,,,0,12264,12264,20e288,5.22
+c3,control,M24,Mathematics,initial,73,32,,,,220,220,220,20,7.1012
+c3,control,M24,Mathematics,trained,73,32,,,,3264,220,220,20,7.6333
+c3,control,M24,Mathematics,clear,73,32,,,,0,12264,12264,20e288,7.3764
+c3,control,S01,Science,disabled,81,21,,,,0,473,473,2048,5.3086
+c3,control,S01,Science,initial,81,21,,,,57328,473,473,2048,6.4885
+c3,control,S01,Science,trained,81,21,,,,3534,473,473,2048,5.8312
+c3,control,S01,Science,clear,81,21,,,,0,473,473,2048,5.5601
+c3,control,S03,Science,disabled,73,23,,,,0,220,220,20,7.1431
+c3,control,S03,Science,initial,73,23,,,,220,220,220,20,7.4423
+c3,control,S03,Science,trained,73,23,,,,23372,220,220,20,7.3466
+c3,control,S03,Science,clear,73,23,,,,0,220,220,20,12.401
+c3,control,S05,Science,disabled,81,27,,,,0,50616,50616,204e6974,6.951
+c3,control,S05,Science,initial,81,27,,,,87365,50616,50616,204e6974,6.1462
+c3,control,S05,Science,trained,81,27,,,,2148,50616,50616,204e6974,5.7791
+c3,control,S05,Science,clear,81,27,,,,0,50616,50616,204e6974,5.7881
+c3,control,S07,Science,disabled,73,27,,,,0,22515,22515,204d6974,7.0795
+c3,control,S07,Science,initial,73,27,,,,87365,22515,22515,204d6974,7.452
+c3,control,S07,Science,trained,73,27,,,,2287,22515,22515,204d6974,7.4239
+c3,control,S07,Science,clear,73,27,,,,0,22515,22515,204d6974,7.1263
+c3,control,S09,Science,disabled,97,33,,,,0,10641,10641,204576,5.5244
+c3,control,S09,Science,initial,97,33,,,,98174,10641,10641,204576,7.237
+c3,control,S09,Science,trained,97,33,,,,2495,10641,10641,204576,7.5644
+c3,control,S09,Science,clear,97,33,,,,0,10641,10641,204576,7.0154
+c3,control,S11,Science,disabled,89,21,,,,0,44662,44662,204d657263757279,7.0072
+c3,control,S11,Science,initial,89,21,,,,96428,44662,44662,204d657263757279,7.5425
+c3,control,S11,Science,trained,89,21,,,,5932,44662,44662,204d657263757279,7.6231
+c3,control,S11,Science,clear,89,21,,,,0,44662,44662,204d657263757279,6.9837
+c3,control,S13,Science,disabled,81,22,,,,0,9420,9420,204561727468,7.1632
+c3,control,S13,Science,initial,81,22,,,,220,9420,9420,204561727468,7.5357
+c3,control,S13,Science,trained,81,22,,,,4103,9420,9420,204561727468,7.8544
+c3,control,S13,Science,clear,81,22,,,,0,9420,9420,204561727468,6.6622
+c3,control,S15,Science,disabled,89,22,,,,0,54787,54787,20416d70,5.8338
+c3,control,S15,Science,initial,89,22,,,,67261,54787,54787,20416d70,7.6131
+c3,control,S15,Science,trained,89,22,,,,972,54787,54787,20416d70,7.5387
+c3,control,S15,Science,clear,89,22,,,,0,54787,54787,20416d70,5.9964
+c3,control,S17,Science,disabled,105,21,,,,0,59336,59336,205761747473,7.1176
+c3,control,S17,Science,initial,105,21,,,,87365,60075,60075,2057617474,7.3311
+c3,control,S17,Science,trained,105,21,,,,6064,60075,60075,2057617474,7.0458
+c3,control,S17,Science,clear,105,21,,,,0,59336,59336,205761747473,6.9595
+c3,control,S19,Science,disabled,89,31,,,,0,220,220,20,6.3276
+c3,control,S19,Science,initial,89,31,,,,87365,220,220,20,5.8279
+c3,control,S19,Science,trained,89,31,,,,9618,220,220,20,6.0298
+c3,control,S19,Science,clear,89,31,,,,0,220,220,20,6.9617
+c3,control,S21,Science,disabled,89,34,,,,0,220,220,20,7.1444
+c3,control,S21,Science,initial,89,34,,,,220,220,220,20,7.7518
+c3,control,S21,Science,trained,89,34,,,,10652,220,220,20,7.5322
+c3,control,S21,Science,clear,89,34,,,,0,220,220,20,7.3122
+c3,control,S23,Science,disabled,81,35,,,,0,220,220,20,6.9427
+c3,control,S23,Science,initial,81,35,,,,220,220,220,20,7.5829
+c3,control,S23,Science,trained,81,35,,,,29204,220,220,20,7.5099
+c3,control,S23,Science,clear,81,35,,,,0,220,220,20,5.4977
+c3,control,S25,Science,disabled,81,22,,,,0,2822,2822,4e6f,6.9423
+c3,control,S25,Science,initial,81,22,,,,220,2822,2822,4e6f,7.6177
+c3,control,S25,Science,trained,81,22,,,,3174,2822,2822,4e6f,7.4834
+c3,control,S25,Science,clear,81,22,,,,0,2822,2822,4e6f,7.0933
