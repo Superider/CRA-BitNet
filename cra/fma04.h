@@ -91,11 +91,12 @@ static Tokens take(int n,int vocab) {
     return ids;
 }
 
+template<class Table, class Loader>
 static void run(llama_context * ctx,const llama_vocab * vocab,const char * basis,
-                const char * initial,const char * trained) {
+                const char * initial,const char * trained,Loader loader) {
     const int nv=llama_vocab_n_tokens(vocab);
-    Basis b(basis,nv);
-    const Weights init=load(initial), learned=load(trained);
+    Table b(basis,nv);
+    const auto init=loader(initial), learned=loader(trained);
     auto mem=llama_get_memory(ctx);
     int nh,nq,steps;
     while (std::cin>>nh>>nq>>steps) {

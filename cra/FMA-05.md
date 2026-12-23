@@ -25,3 +25,15 @@ Use the original FMA-04 feature generator (128 standardized embedding columns fr
     python cra/fma05_train.py RUN 43
 
 Train all 1673 FP32 parameters on CPU through the full sequence with half squared distance averaged over the batch. Independent PCG64 streams for initialization (normal standard deviation 0.003, write bias -2) and minibatches use the run seed. Adam with betas 0.9, 0.999, epsilon 1e-8. Draw 24 distinct training episodes per step. Learning rate 0.003 for 1200 updates and 0.0006 for 400. No early stopping. The FP64 central-difference check on positive and negative examples had maximum absolute error below 3e-12. Ablate content after fitting by zeroing both key embedding projections with all lag biases and read projections intact. This tests dependence on content, not performance of a separately trained static model.
+
+## 3. Integrated test
+
+Build the new driver. The original fast04 mode remains available. fast05 shares the same frozen query forward, cache reset, raw output and full-vocabulary residual code. It adds learned content scoring inside the C++ inference process. No history tokens enter transformer KV. The controller scans a host token buffer once per query and starts with an empty 16 KiB fast matrix. The shared frozen feature and address table requires an additional 98,500,608 bytes. First-step residual gain stays at 48. Trained, initial, disabled and zero-state probes use the same query. Every reset must restore all logits.
+
+    python cra/fma04_run.py RUN MODEL prepare --content
+    python cra/fma04_run.py RUN MODEL native --content --gpu 0
+    python cra/fma04_run.py RUN MODEL native --content --gpu 1
+    python cra/fma04_run.py RUN MODEL c3 --content --gpu 0
+    python cra/fma04_run.py RUN MODEL c3 --content --gpu 1
+
+The harness takes even and odd independent probes on the two cards. Complete the native pair before C3. All 328 tasks are identical across engines. The FMA-04 B regression histories are reused for the populated unrelated questions. Standard Q100 stays separate.

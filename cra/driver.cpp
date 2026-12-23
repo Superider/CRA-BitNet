@@ -51,7 +51,7 @@ static llama_token best(float * p, int nv) {
 }
 
 #include "fma.h"
-#include "fma04.h"
+#include "fma05.h"
 
 static void generate(llama_context * ctx, const llama_vocab * vocab, int steps) {
 #ifdef _WIN32
@@ -160,7 +160,8 @@ int main(int argc, char ** argv) try {
         argc -= 2;
     }
     const bool revision = argc == 5 && (std::string(argv[1]) == "buried" || std::string(argv[1]) == "late");
-    const bool fast = argc == 7 && std::string(argv[1]) == "fast04";
+    const bool content = argc == 7 && std::string(argv[1]) == "fast05";
+    const bool fast = content || (argc == 7 && std::string(argv[1]) == "fast04");
     const bool tokenize_only = argc == 4 && std::string(argv[1]) == "encode";
     const bool selection = argc == 5 && std::string(argv[1]) == "select";
     const bool focus = selection || revision || (argc == 5 && std::string(argv[1]) == "focus");
@@ -242,8 +243,10 @@ int main(int argc, char ** argv) try {
         float scale = 1.0f;
         check(llama_set_adapters_lora(ctx.get(), &adapter, 1, &scale) == 0, "Cannot activate LoRA");
     }
-    if (fast) {
-        fast04::run(ctx.get(),vocab,argv[4],argv[5],argv[6]);
+    if (content) {
+        fast04::run<fast05::ContentBasis>(ctx.get(),vocab,argv[4],argv[5],argv[6],fast05::controller);
+    } else if (fast) {
+        fast04::run<fast04::Basis>(ctx.get(),vocab,argv[4],argv[5],argv[6],fast04::load);
     } else if (focus) {
         fma_run(ctx.get(),vocab,steps,cp.n_ctx==256,revision,std::string(argv[1])=="buried",selection);
     } else if (survey || keys) {
