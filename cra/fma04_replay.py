@@ -10,7 +10,7 @@ from fma04_train import initial, load
 from run import verified_environment
 
 
-def replay(root,model,out,exe,seed,gpu,export):
+def replay(root,model,out,exe,seed,gpu,export,content=False):
     meta = json.loads((root/"data.json").read_text())
     env = verified_environment(model,meta["model"],True,gpu,0,0,0)
     env["GGML_CUDA_I2S_MODE"] = "2"
@@ -26,10 +26,13 @@ def replay(root,model,out,exe,seed,gpu,export):
     check_model(params,info["sha256"])
     require(params.stat().st_size==4*info["parameters"],"Controller size")
     out.mkdir(parents=True)
-    initial(seed).tofile(out/"initial.bin")
+    make_initial = initial
+    if content:
+        from fma05_train import initial as make_initial
+    make_initial(seed).tofile(out/"initial.bin")
     data = "".join(" ".join(map(str,[len(r["h"]),len(r["q"]),1,*r["h"],*r["q"]]))+"\n" for r in held)
     (out/"input.txt").write_bytes(data.encode())
-    cmd = [exe,"fast04",model,"1",root/"basis.bin",out/"initial.bin",params]
+    cmd = [exe,"fast05" if content else "fast04",model,"1",root/"basis.bin",out/"initial.bin",params]
     with (out/"engine.log").open("xb") as err:
         result = subprocess.run(cmd,input=data.encode(),env=env,stderr=err,stdout=subprocess.PIPE,check=True)
     (out/"output.txt").write_bytes(result.stdout)
@@ -52,6 +55,7 @@ if __name__=="__main__":
     p = argparse.ArgumentParser()
     for name in ("root","model","out"):
         p.add_argument(name,type=Path)
+    p.add_argument("--content",action="store_true",help="FMA-05 controller")
     p.add_argument("--seed",type=int,default=41)
     p.add_argument("--gpu",type=int,default=1)
     p.add_argument("--exe",type=Path,default=EXE)

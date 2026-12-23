@@ -23,14 +23,14 @@ def parse(line,task,arm):
     require(1<=len(ids)<=(1 if arm=="clear" else task["steps"]),"Token count")
     raw = "".join(s.split(":")[1] for s in pieces)
     first = re.search(rb"[+-]?[0-9]+",bytes.fromhex(raw))
-    pred = ids[0] if task["case"]=="held" else (int(first[0]) if first else None)
+    pred = ids[0] if task["case"] in ("held","original","shifted") else (int(first[0]) if first else None)
     return dict(case=task["case"],name=task["name"],role=task["role"],arm=arm,
                 history=len(task["h"]),query=len(task["q"]),target=task.get("y"),
                 pred=pred,correct=pred==task["y"] if "y" in task else None,
                 nearest=int(nearest),first=ids[0],ids=" ".join(map(str,ids)),raw=raw,ms=float(ms))
 
 
-def read(root):
+def read(root,content=False):
     runs,answers = {},{}
     ref = json.loads((root/"41/train.json").read_text())
     for engine in ("native","c3"):
@@ -40,10 +40,15 @@ def read(root):
             run = json.loads(base.with_suffix(".json").read_text())
             require(run["status"]==0 and run["gpu"]==gpu and run["engine"]==engine,"Bad run")
             require(run["model"]==(SOURCE_SHA if engine=="native" else COMPRESSED_SHA),"Wrong weights")
+            if content:
+                require(run.get("command")=="fast05","Wrong diagnostic")
+                require(run["settings"]==dict(GGML_CUDA_I2S_MODE="2" if engine=="native" else "3",
+                        CRA_PROMPT=None if engine=="native" else "8",CRA_REUSE=None if engine=="native" else "3",
+                        CRA_DECODE_TILE="0" if engine=="native" else "64"),"Wrong settings")
             for ext,digest in run["sha256"].items():
                 require(sha(base.with_suffix("."+ext))==digest,"Digest")
             tasks,raw = payload(root,gpu)
-            require(base.with_suffix(".input").read_bytes()==raw and len(tasks)==100,"Changed inputs")
+            require(base.with_suffix(".input").read_bytes()==raw and len(tasks)==(164 if content else 100),"Changed inputs")
             log = base.with_suffix(".stderr").read_text(errors="replace")
             require("offloaded 31/31" in log and re.search(r"CUDA0 KV buffer size =\s*18.75 MiB",log),"Placement")
             records = iter(base.with_suffix(".stdout").read_text().splitlines())

@@ -37,3 +37,15 @@ Build the new driver. The original fast04 mode remains available. fast05 shares 
     python cra/fma04_run.py RUN MODEL c3 --content --gpu 1
 
 The harness takes even and odd independent probes on the two cards. Complete the native pair before C3. All 328 tasks are identical across engines. The FMA-04 B regression histories are reused for the populated unrelated questions. Standard Q100 stays separate.
+
+## 4. Scoring and independent replay
+
+    python cra/fma05_score.py RUN OUTPUT
+    python cra/fma04_replay.py RUN MODEL RUN/replay --content --export OUTPUT --gpu 1
+    python cra/qualify.py decode64 RUN/q100 --exe build-c3/bin/cra-bitnet.exe --gpu 0
+    python cra/score_qualification.py RUN/review cra/qualification/v1/native cra/qualification/v1/decode64 RUN/q100 --gate
+    python cra/fma05_score.py RUN OUTPUT --archive
+
+Use a new OUTPUT directory. The first command checks native and C3 inputs and run hashes, GPU placement, controller hashes, complete output pairs, cold restoration and Python/C++ top memory codes on new examples. It exports the three weights and training traces and compares to the saved FMA-04 B controllers. The last command checks each raw ZIP member after writing. The local archive excludes the regenerable basis. Unit tests run with python -m unittest discover from cra/.
+
+The three 64-example blocks use exact first token grading. A leading space is wrong even if a number might follow. Only the 36 earlier transfer cases use the first signed integer within eight tokens. A changed first token in an unrelated control is an interference signal, not proof of an incorrect answer.
