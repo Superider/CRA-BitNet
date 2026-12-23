@@ -15,3 +15,7 @@ Run python cra/fma_run.py ENGINE CONDITION GPU build-cra/fma03-01 for native the
 ## Step 3. Exploratory budget control
 
 Early native results showed that filtering the repeated distractors left less than 192 tokens. Add a separate pressure case after observing those results. Keep the original three-case gate fixed. Use 33 distinct current port assignments, all with shared words. Put the eight requested assignments before all 25 distractors. No duplicate templates by word set. Compare pressure-full on GPU 0 with pressure-auto on GPU 1. Check whether the selector retains each requested line and changes the selected positions across keys. Both engines use the same GPU per arm. Scores are exploratory. The C++ selector and all prior inputs remain frozen.
+
+## Evidence checks
+
+After all six paired conditions run python cra/fma_selection_score.py build-cra/fma03-01 cra/results/fma03-01 from the root. Validate hashes, original histories, order, device, budget, increasing source indices, exact position parity and responses. The scorer reports the exploratory pressure arm separately from the original gate. The full arm shares its prefill so the timing columns are not comparable as total costs.
