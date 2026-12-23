@@ -24,7 +24,13 @@ Bluebird Greenhouse Dragon Flower Shell Heart Bell Dream Thunder Shadow Key Spar
 
 def encode(exe,model,strings,log,gpu=0):
     env = environment(gpu)
-    env.pop("CRA_EMBEDDED_TOKENIZER",None)
+    info = {}
+    with model.open("rb") as f:
+        directory(f,info)
+    if info.get("tokenizer.ggml.pre") or info.get("tokenizer.ggml.model")!="gpt2":
+        env["CRA_EMBEDDED_TOKENIZER"]="1"
+    else:
+        env.pop("CRA_EMBEDDED_TOKENIZER",None)
     with log.open("xb") as err:
         result = subprocess.run([exe,"encode",model,"1"],env=env,stderr=err,check=True,
                                 input="".join(s.encode().hex()+"\n" for s in strings).encode(),
