@@ -28,6 +28,16 @@ def challenge():
     return text
 
 
+def pressure():
+    # Distinct word sets, all matching common query terms. Reuse the offline key.
+    names = ("Arbor Bloom Canyon Desert Elm Forest Garden Hill Ivory June Kite Lily Moon "
+             "North Ocean Pearl Quartz Rain South Tower Union Valley Water Yellow Zinc").split()
+    text = "Human: The current job is 47.\n"
+    text += "".join(f"Current {k} port = {v}.\n" for k,v in zip(KEYS,FINAL))
+    text += "".join(f"Current {k} port = {201+i}.\n" for i,k in enumerate(names))
+    return text
+
+
 def stimulus3(kind):
     case,arm = kind.split("-")
     if case in ("buried","late"):
@@ -35,7 +45,7 @@ def stimulus3(kind):
         first = "ids "+str(len(ids))+" "+" ".join(map(str,ids))
         items = REVISED
     else:
-        first = "text "+challenge().encode().hex()
+        first = "text "+(pressure() if case=="pressure" else challenge()).encode().hex()
         items = ITEMS
     lines = [first,str(len(items))]+[question(q[2]).encode().hex() for q in items]
     return "select",4096 if arm=="full" else 256,("\n".join(lines)+"\n").encode("ascii")
