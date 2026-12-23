@@ -1,0 +1,89 @@
+{
+  "runs": {
+    "native0": {
+      "engine": "native",
+      "gpu": 0,
+      "model": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "exe": "f14e988d983197d94e01bfc6f0864c9680ff1ec13fc5f84776c800ccb8110c09",
+      "tasks": 100,
+      "seconds": 98.17759249999654,
+      "status": 0,
+      "revision": "5c44e1124768c4506577a67c77b218625cc43843",
+      "settings": {
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_PROMPT": null,
+        "CRA_REUSE": null,
+        "CRA_DECODE_TILE": "0"
+      },
+      "sha256": {
+        "input": "d604ebf435089d3d634b50facc0be898f9d2543d261e192a83184f334b9ff9c8",
+        "stderr": "dcac79445dd68fff6e6e5e9b5257ef5ac455cbcd048fa2cf30928b3ac4021015",
+        "stdout": "215ce7a38ae3d84328db4ee25684add7da6e6747a14a39dd749255250b99050d"
+      }
+    },
+    "native1": {
+      "engine": "native",
+      "gpu": 1,
+      "model": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "exe": "f14e988d983197d94e01bfc6f0864c9680ff1ec13fc5f84776c800ccb8110c09",
+      "tasks": 100,
+      "seconds": 96.40173379995394,
+      "status": 0,
+      "revision": "5c44e1124768c4506577a67c77b218625cc43843",
+      "settings": {
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_PROMPT": null,
+        "CRA_REUSE": null,
+        "CRA_DECODE_TILE": "0"
+      },
+      "sha256": {
+        "input": "51fb8b10415fcb93d15712da513a1f80acd371682bd68662aec0f9d8f1309297",
+        "stderr": "b5b4474bdc476f8f72197fe737c1dba0288c5431ea236305ed81a7a53d70b088",
+        "stdout": "5ee3d54e38dc2207c0e5fb42609b6fd4826f2dc63036db6141b2ac1aa6c71424"
+      }
+    },
+    "c30": {
+      "engine": "c3",
+      "gpu": 0,
+      "model": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "exe": "f14e988d983197d94e01bfc6f0864c9680ff1ec13fc5f84776c800ccb8110c09",
+      "tasks": 100,
+      "seconds": 73.31101590004982,
+      "status": 0,
+      "revision": "6033cc50b094e2ceb3119b7aa12749b39d1881c0",
+      "settings": {
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_REUSE": "3",
+        "CRA_DECODE_TILE": "64"
+      },
+      "sha256": {
+        "input": "d604ebf435089d3d634b50facc0be898f9d2543d261e192a83184f334b9ff9c8",
+        "stderr": "7e7cdc5d887882cf0bd5b29ac6e2f65a3a6bcd12ae79688da86804c0fafb3477",
+        "stdout": "fc002dd1667b62898906f93f348e29d17bb481abb06a501f427fb33d9171046a"
+      }
+    },
+    "c31": {
+      "engine": "c3",
+      "gpu": 1,
+      "model": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "exe": "f14e988d983197d94e01bfc6f0864c9680ff1ec13fc5f84776c800ccb8110c09",
+      "tasks": 100,
+      "seconds": 71.33654490002664,
+      "status": 0,
+      "revision": "6033cc50b094e2ceb3119b7aa12749b39d1881c0",
+      "settings": {
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_REUSE": "3",
+        "CRA_DECODE_TILE": "64"
+      },
+      "sha256": {
+        "input": "51fb8b10415fcb93d15712da513a1f80acd371682bd68662aec0f9d8f1309297",
+        "stderr": "5ac489218f0b188968b84e123d6cf1323523b665e23d7517b4257567e9f46271",
+        "stdout": "d592b587e394ec4e50bf423df42c556daec2dba81b4e4fbd736e6fbe0d0f4cb0"
+      }
+    }
+  },
+  "paired": 800
+}

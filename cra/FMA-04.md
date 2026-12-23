@@ -68,3 +68,11 @@ The CPU feature and code tables together use 98,500,608 bytes on this checkpoint
 All three schedule B controllers reached 64/64 in memory-only evaluation for both episode sets. All emphasized lag four. Keep the controllers frozen and test whether this reflects fixed wording. For the same B episodes insert the word value before each equals sign, add a neutral prefix separately, or remove the last question instruction. Re-encode using BitNet and verify target IDs are still present. This exploratory test measures full-vocabulary controller-only retrieval, without model logits. It does not alter the primary gate.
 
     python cra/fma04_stress.py build-cra/fma04-02 PATH_TO_I2_S_GGUF
+
+## 9. Schedule A evidence and ordinary regression
+
+[Training and held episodes](results/fma04-01/) | [Scores](results/fma04-01/scores.csv) | [Answers](results/fma04-01/answers.csv) | [Local archive manifest](results/fma04-01/archive.json)
+
+Seed 41 integrated recall was 48/64. With disabled or untrained memory it was 0/64 on the strict first-token measure. This includes formatting failures such as leading whitespace, so it does not measure whether the model could eventually print the number. In the published regression tasks the trained cold read recovered 0/9 buried, 0/9 late, 0/9 ports and 4/9 overflow. The trained read changed the first token on 16/100 unrelated prompts. All 800 paired records matched between native and C3 including reset controls.
+
+Run python cra/qualify.py decode64 build-cra/fma04-01/q100 --exe build-c3/bin/cra-bitnet.exe --gpu 0 before archiving, then python cra/score_qualification.py build-cra/fma04-01/review cra/qualification/v1/native cra/qualification/v1/decode64 build-cra/fma04-01/q100 --gate. The [standard run](qualification/v1/fma04/answers.jsonl) scored 72/100. The entire Windows JSONL matched the native file byte for byte. This qualification has no active controller. Some runs shared GPU time with the regression. CPU milliseconds in the evidence include diagnostic full-vocabulary scoring and exclude ordinary decoder work. Do not infer throughput gains from them.
