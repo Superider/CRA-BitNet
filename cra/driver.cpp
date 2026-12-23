@@ -159,6 +159,7 @@ int main(int argc, char ** argv) try {
         argc -= 2;
     }
     const bool revision = argc == 5 && (std::string(argv[1]) == "buried" || std::string(argv[1]) == "late");
+    const bool tokenize_only = argc == 4 && std::string(argv[1]) == "encode";
     const bool selection = argc == 5 && std::string(argv[1]) == "select";
     const bool focus = selection || revision || (argc == 5 && std::string(argv[1]) == "focus");
     const bool keys = argc == 5 && std::string(argv[1]) == "keys";
@@ -167,7 +168,7 @@ int main(int argc, char ** argv) try {
     const bool observe = argc == 7 && std::string(argv[1]) == "observe";
     const bool validate = argc == 7 && std::string(argv[1]) == "validate";
     const bool probe = validate || observe || (argc == 6 && std::string(argv[1]) == "bench");
-    check(focus || keys || survey || probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
+    check(tokenize_only || focus || keys || survey || probe || (argc == 4 && std::string(argv[1]) == "generate"), "Use python cra/run.py or cra/bench.py");
     int steps = std::stoi(argv[3]);
     check(steps > 0 && steps <= 1024, "Expected 1-1024 steps");
     llama_backend_init();
@@ -189,6 +190,23 @@ int main(int argc, char ** argv) try {
           (std::strcmp(arch, "bitnet") == 0 || std::strcmp(arch, "bitnet-b1.58") == 0), "Expected BitNet");
     auto vocab = llama_model_get_vocab(model.get());
     check(vocab && llama_vocab_n_tokens(vocab) > 0, "Missing vocabulary");
+    if (tokenize_only) {
+        std::string hex;
+        std::cout << "VOCAB " << llama_vocab_n_tokens(vocab) << std::endl;
+        while (std::cin >> hex) {
+            check(hex.size()%2==0,"Invalid bytes");
+            std::string text;
+            for (size_t i=0;i<hex.size();i+=2) text += char(std::stoi(hex.substr(i,2),nullptr,16));
+            auto encoded=tokenize(vocab,text);
+            check(encoded.front()==llama_vocab_bos(vocab),"Expected BOS");
+            std::cout << "TOKENS";
+            for (auto id:encoded) std::cout << " " << id;
+            std::cout << std::endl;
+        }
+        model.reset();
+        llama_backend_free();
+        return 0;
+    }
     auto cp      = llama_context_default_params();
     cp.n_threads = cp.n_threads_batch = 8;
     cp.n_ctx                          = std::min(4096, llama_model_n_ctx_train(model.get()));
