@@ -1,0 +1,14 @@
+{
+  "mode": "decode64",
+  "model": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+  "exe": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+  "questions": "a19d753ceb629148d078d5428a1408d8d9e5f1f91d905319aa3e484c35354e07",
+  "gpu": 0,
+  "settings": {
+    "GGML_CUDA_I2S_MODE": "3",
+    "CRA_PROMPT": "8",
+    "CRA_REUSE": "3",
+    "CRA_DECODE_TILE": "64"
+  },
+  "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838"
+}

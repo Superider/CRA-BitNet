@@ -40,3 +40,13 @@ On overflow all nine selections differed. Every requested assignment was include
 Verify the selected lines with python cra/fma_line_audit.py cra/results/fma03-01 after scoring. This offline audit uses the shared line ending of the two new fixtures and checks complete lines. No answer key enters selection.
 
 [Scores](results/fma03-01/scores.csv) | [108 responses](results/fma03-01/answers.csv) | [Positions](results/fma03-01/positions.json) | [Selected lines](results/fma03-01/selected_lines.csv) | [Evidence](results/fma03-01/evidence.json)
+
+## Step 5. Regression and decision
+
+All 18 unit tests passed. The normal C3 [Q100 run](qualification/v1/fma03/run.json) scored 72/100 with a byte-identical answers file to the frozen native baseline. The ordinary decode gate is separate from the failed selection gate. Both automatic and full runs allocated GPU KV, 18.75 MiB versus 300 MiB. This selector retains history on the host and rebuilds per query. No claim of complete KV elimination, speedup or generality across models.
+
+    python cra/qualify.py decode64 build-cra/fma03-01/q100 --exe build-c3/bin/cra-bitnet.exe --gpu 0
+    python cra/score_qualification.py build-cra/fma03-01/review cra/qualification/v1/native cra/qualification/v1/decode64 build-cra/fma03-01/q100 --gate
+    python cra/archive_fma.py build-cra/fma03-01 cra/results/fma03-01
+
+The [manifest](results/fma03-01/archive.json) indexes the verified local ZIP with raw inputs, logs and qualification files. Keep the selector disabled outside the select diagnostic. Next compare smaller per-query evidence budgets with explicit conflict handling, preserving all failure cases and adding unseen project scopes.
