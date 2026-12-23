@@ -17,3 +17,15 @@ Build cra-bitnet in build-c3 with CUDA as in [TRA-C3](TRA-C3.md). From the repos
 The checked GGUF supplies 128256 rows of width 2560. Sample 128 feature dimensions without replacement (PCG64 seed 404), center and standardize across vocabulary, clip at four standard deviations. Independently assign all vocabulary IDs 64-dimensional unit sign codes (405). The 128 input features drive the neural controller. Codes are fixed addresses and values. Regenerate the local basis from weights, never redistribute the embedding table. data.json records its digest, actual sampled columns and split.
 
 Seed 406 shuffles the 144 one-token space-prefixed names. Reserve 16 names exclusively for evaluation. Generate 2048 training and 64 held episodes. Each includes four distinct names and nine distinct two-digit values. Random values can occur in both splits. Interleave obsolete assignments, updates and a reversal. Mix two English templates equally. Held queries balance four roles. The supervision is only the final one-token value. Known limitations include the regular event order and identical question grammar across splits. Keep the published histories out of training.
+
+## 3. Training recipe
+
+The slow parameters are a scalar bias, nine 128-wide write projections, eight lag scores and one 128-wide read projection (1289 FP32 values). Initialize independently with N(0,0.003 squared) and set the write bias to -2. Start the 64 by 64 FP32 fast matrix M at zero each episode. Only M changes during inference.
+
+For each token t, compute g as the sigmoid of the bias plus the sum of projected embedding features from t through t-8. Missing vectors are zero. The key k is the weighted sum of the preceding eight sign codes, using the softmax of learned lag scores. Write M += g (code[t] - M k) k^T. The read vector r is a weighted sum of query codes with softmax weights from the learned read projection. Minimize half squared distance from M r to the target code, averaged over the batch. Backpropagate through all writes. A nine-coordinate FP64 central difference check measured max absolute error below 5e-12. No token labels are used as gate targets.
+
+    python cra/fma04_train.py build-cra/fma04-01 41
+    python cra/fma04_train.py build-cra/fma04-01 42
+    python cra/fma04_train.py build-cra/fma04-01 43
+
+Use 600 Adam updates per seed, 32 randomly sampled distinct training examples per update, independent PCG64 streams for initialization and batches both seeded by the run number. Betas 0.9 and 0.999, epsilon 1e-8, learning rate 0.015 for 450 updates then 0.003. No early stopping or held-set selection. Report full vocabulary nearest-code recall for all three final snapshots. Preselect seed 41 for integration and use a fixed logit gain of 48. The engine test uses the entire 64-example held split, the published cases and unrelated prompts. Require >=58/64 for the integrated held gate. Compare disabled, initial and trained on the same cold input. Retain the original first-token numerical target even if the model prefers emitting a leading space.
