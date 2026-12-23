@@ -1,5 +1,7 @@
 # FMA-05 | Learning where to write
 
+[Results](#8-results) | [Training](#2-train-the-controller) | [Porting procedure](#7-reproduce-on-another-model)
+
 ## 1. Frozen tests and criteria
 
 Base 552c09b59. FMA-04 could recall all 64 examples in a narrow format but failed all 64 when a single word changed the value position. Replace the global lag distribution with a content-dependent neural key, train with varying distances and explicitly train a zero readout on unrelated questions. No domain parser, deterministic relevance rules, answer shortlist or training on the qualification set. Keep BitNet frozen, historical transformer KV empty, and keep the output-only diagnostic separate from normal chat.
@@ -69,3 +71,43 @@ With memory populated, the native controller changed 13/100 first tokens. This f
 5. The paired historical benchmark and its scorer are specific to the reference checkpoints and tokenizer. For a new model regenerate the older prompts from text, recompute native baselines, regenerate the corresponding CRA5 model, and update the hash and placement checks. A non-BitNet architecture also requires its own runtime integration for tokenization, embedding export and first-step logits. No second trained base model was available here.
 
 For the reference model repeat data generation and seed 41 training in a completely new directory with the same environment to compare episode, basis and controller SHA-256 hashes. Exact hashes may depend on numerical libraries and platform.
+
+## 8. Results
+
+**Narrow recall passed. Interference and general transfer failed.** No deployment change. The three seeds reached 64/64 each on all three short memory-only sets. C++ seed 41 matched those results in both engines. All 1312 paired records (328 inputs by four arms, including clear controls) agreed on token IDs and output bytes. Neither cold baseline nor the initial controller scored on these strict first-token checks. A leading space counts as a miss.
+
+| Held question set | FMA-04 B | FMA-05 | FMA-05 without key content |
+| --- | ---: | ---: | ---: |
+| New grammar and names | 0/64 | 64/64 | 45-46/64 |
+| Original B | 64/64 | 64/64 | 52-54/64 |
+| B with added word | 0/64 | 64/64 | 52-53/64 |
+
+These are memory-only scores with the full 128256-token output vocabulary, across all three seeds. The ablation removes the two key projections after training. Both training and architecture changed from FMA-04. This comparison does not isolate training from architecture.
+
+| Earlier regression, including ticket or job | FMA-04 B | FMA-05 |
+| --- | ---: | ---: |
+| Buried update | 3/9 | 8/9 |
+| Late update | 3/9 | 8/9 |
+| New ports | 4/9 | 6/9 |
+| Overflow | 5/9 | 7/9 |
+| Total | 15/36 | 29/36 |
+| Unrelated first tokens changed (lower is better) | 10/100 | 13/100 |
+
+In the 1536-token histories the controller recovered every setting but lost the ticket in both placements. In the ports case it adopted a negated value and another project's value. Across these four histories it lost every job or ticket. The task here is numeric recall. It cannot establish reasoning gains. Normal chat was left unchanged.
+
+### Wording boundaries
+
+The memory alone retained all 64 answers for all seeds when only the question changed. Replacing the status words lowered recall to 40-41/64. Long gaps scored 0/64, and putting the value ahead of the name scored 1-2/64. A learned address within an eight-token window still has a local limit. This is not a replacement for transformer KV. The CPU diagnostic rebuilds the state on demand, shares some GPU time with other tests, and makes no production speed claim.
+
+### Reproducibility and decision
+
+Independent seed 41 regeneration matched the full dataset, embedding/code basis and controller byte for byte. The exported model was tested in a fresh process using the regenerated basis. All 256 short probe records including reset matched, with 64/64 direct trained answers. This reconstructs the transient fast matrix from history. It does not retain that matrix across restarts. The 26 automated tests passed.
+
+- [Integrated scores](results/fma05-01/scores.csv), [all records](results/fma05-01/answers.csv), [run checks](results/fma05-01/evidence.json)
+- [Offline ablation](results/fma05-01/offline.csv), [wording stress](results/fma05-01/stress.csv), [changed answers](results/fma05-01/changes.csv)
+- [Reproduction hashes](results/fma05-01/retrained.json), [export replay](results/fma05-01/replay.json), [51-file local archive manifest](results/fma05-01/archive.json)
+- [Controller weights, loss curves and held episodes](results/fma05-01/)
+
+The raw ZIP is build-cra/fma05-01.zip. Run the optional stress and changed-control probes before the archive command to include them. The repetition log retrained.json records the hashes checked in the second directory. An independent run on different hardware can have different timestamps, timings, executable hashes and numerical results.
+
+Next test learning when to leave the model's prediction alone. Include unrelated questions that share words with memory and measure the change to the entire next-token distribution, while keeping the failed status, reverse-order and long-gap cases frozen for later work.

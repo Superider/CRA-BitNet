@@ -1,0 +1,9 @@
+{
+  "seed": 41,
+  "same_sha256": {
+    "episodes.jsonl": "e7e786402e2fed49c120a584ce97d0f0fe38cc320f32c840d8bea4d39b1d0802",
+    "basis.bin": "fe7331145b28bc2d9e1ceabab8dd9ffc4731e15a2a13a1519b458af9e5ec2956",
+    "41/trained.bin": "f4b218adcd143ae033428e813a3257c72e9c809255d8d69687b6bfb9323f5f2a"
+  },
+  "trained_again_seconds": 84.2814623999875
+}

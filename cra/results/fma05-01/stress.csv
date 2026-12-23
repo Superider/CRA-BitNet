@@ -1,0 +1,16 @@
+test,seed,correct,n
+original,41,64,64
+original,42,64,64
+original,43,64,64
+query,41,64,64
+query,42,64,64
+query,43,64,64
+status,41,40,64
+status,42,40,64
+status,43,41,64
+long,41,0,64
+long,42,0,64
+long,43,0,64
+reverse,41,2,64
+reverse,42,2,64
+reverse,43,1,64

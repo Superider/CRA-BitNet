@@ -1,5 +1,7 @@
 # CRA-BitNet
 
+**[FMA-05 learned content addressing](cra/FMA-05.md)** | The controller fixed the one-word failure on all 64 examples and recovered 29 of 36 older answers. It still interfered with unrelated predictions. This diagnostic is disabled in chat.
+
 **[FMA-04 learned fast weights and training recipe](cra/FMA-04.md)** | A small trained controller recovered 64/64 synthetic bindings with history absent from transformer KV. An extra word in each assignment broke retrieval. General transfer failed. The experiment is isolated from chat.
 
 **[FMA-03 automatic history selection](cra/FMA-03.md)** | A C++ diagnostic recovered all eight settings on both original histories and five of eight in a new correction task. The transfer gate failed. Standard decoding and web chat remain unchanged.
