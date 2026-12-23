@@ -1,0 +1,27 @@
+{
+  "archive": "fma01-01.zip",
+  "bytes": 50922,
+  "sha256": "5bd7a47fe20181720d14d43793071f11af72127ec0afe6cf4fe05ff6030dee55",
+  "files": {
+    "native-neutral.json": "a30ffa72ce0b4e6161d5a47e69a625ef4a2d855dc8adb324ea20e761c2d19f32",
+    "native-neutral.input": "dc870e9e5e141f4c2d2071cb2959e27f327d282efc22c686c24027f1a42914f4",
+    "native-neutral.stdout": "889dafcc74a72fda48f65cf61100d3c10538e513f9035deaf3fc438368abfa06",
+    "native-neutral.stderr": "acbb6028b61c9563229f3c2964345ec4b918ee3b3b914bd5bd48e3857464fb8f",
+    "native-archive.json": "04955b8c744014f06c173df7283f6201b76c269dbd5091c79cbe510329443f11",
+    "native-archive.input": "f67d775f350547729bfe509ec6343798d418a87c443a092bc762d51c844f0dcf",
+    "native-archive.stdout": "c9545cafae28ca91d0b8d56022df2daf2f187d8f488b0f18bf497a226bd26abf",
+    "native-archive.stderr": "cd75b1191087cbb056f61e0eaa12271b17e5b9ba2e0ddcabdd7b025b0bbed501",
+    "c3-neutral.json": "5c96b490a6e9ebe61ebf65be8f7111e36dc4fc2151ed662631933ca2b715b019",
+    "c3-neutral.input": "dc870e9e5e141f4c2d2071cb2959e27f327d282efc22c686c24027f1a42914f4",
+    "c3-neutral.stdout": "938e0e20056e487ba1aef02cc329feb9ff6b888d28b092a1f95401f8fe8b929d",
+    "c3-neutral.stderr": "4e2b88daa243e059a1983f11bf32b4f466a7c04b9ecabf05180657b667f12654",
+    "c3-archive.json": "5c2e51daedaf5013e15865d1a5790d0faa9a7d349c62b5bd485e558b04aa9c77",
+    "c3-archive.input": "f67d775f350547729bfe509ec6343798d418a87c443a092bc762d51c844f0dcf",
+    "c3-archive.stdout": "ccd2d2a5e25865c128cfca013ce8e6c18e7f736f9d964c5944e57efb2c311250",
+    "c3-archive.stderr": "83827cfe2ebb71f3fccd56bf40252e140a866ee6dfa13b06bf86cf0c06d9101d",
+    "c3-compact.json": "208c5717e5fbf5811d1d5bb1b3005bbf40c276f98699a3a6bc1386d358ea087c",
+    "c3-compact.input": "f67d775f350547729bfe509ec6343798d418a87c443a092bc762d51c844f0dcf",
+    "c3-compact.stdout": "9958ee68a311846712ac6bfc9307cd958f14d092bd4c1411d3c162c08c192d9f",
+    "c3-compact.stderr": "969fa8d1522b283374ad33cdcd137b265fa614689a3c68cf8d413a288bb35f0b"
+  }
+}

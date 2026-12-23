@@ -61,3 +61,7 @@ Retain this as a cost control. Per-token replay is too expensive here. Prefer te
 [Scores](results/fma01-01/scores.csv) | [630 responses with IDs and bytes](results/fma01-01/answers.csv) | [Run evidence](results/fma01-01/evidence.json) | [Corrections](FMA-02.md)
 
 The text_json column uses JSON string escaping to keep each CSV row on one line, including whitespace. The raw column contains exact hexadecimal bytes.
+
+## Preservation
+
+Use python cra/archive_fma.py build-cra/fma01-01 cra/results/fma01-01 after scoring. Raw inputs, complete engine logs, outputs and run metadata stay in the local ZIP beside the run directory. The utility reads every member back and checks its SHA-256. The public [manifest](results/fma01-01/archive.json) excludes machine paths from engine logs. Only create archives in fresh locations.
