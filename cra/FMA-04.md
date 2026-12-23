@@ -62,3 +62,9 @@ A separate original model was not available. These steps are a porting procedure
 5. The historical FMA-03 IDs, fixed paired model hashes, GPU log strings, questions and published scores in fma04_run.py and fma04_score.py are reference-specific. Re-tokenize old source material, regenerate an independent baseline and update those validation checks before extending that suite to a new model. For a non-BitNet architecture implement the runtime bridge separately, including its embedding loader, query wrapper, vocabulary mapping and first-step logits access. Recalibrate gain on validation data only and log any new gain as an additional experiment.
 
 The CPU feature and code tables together use 98,500,608 bytes on this checkpoint, excluding their 16-byte header. The recurrent matrix is only 16,384 bytes per slot. A streaming writer would also need eight preceding IDs. The current diagnostic recomputes the matrix from a host token buffer per question. It tests bounded neural state, not streaming throughput or persistence across independent chats.
+
+## 8. Post-training stress test
+
+All three schedule B controllers reached 64/64 in memory-only evaluation for both episode sets. All emphasized lag four. Keep the controllers frozen and test whether this reflects fixed wording. For the same B episodes insert the word value before each equals sign, add a neutral prefix separately, or remove the last question instruction. Re-encode using BitNet and verify target IDs are still present. This exploratory test measures full-vocabulary controller-only retrieval, without model logits. It does not alter the primary gate.
+
+    python cra/fma04_stress.py build-cra/fma04-02 PATH_TO_I2_S_GGUF
