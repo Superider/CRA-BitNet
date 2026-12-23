@@ -49,3 +49,7 @@ The harness takes even and odd independent probes on the two cards. Complete the
 Use a new OUTPUT directory. The first command checks native and C3 inputs and run hashes, GPU placement, controller hashes, complete output pairs, cold restoration and Python/C++ top memory codes on new examples. It exports the three weights and training traces and compares to the saved FMA-04 B controllers. The last command checks each raw ZIP member after writing. The local archive excludes the regenerable basis. Unit tests run with python -m unittest discover from cra/.
 
 The three 64-example blocks use exact first token grading. A leading space is wrong even if a number might follow. Only the 36 earlier transfer cases use the first signed integer within eight tokens. A changed first token in an unrelated control is an interference signal, not proof of an incorrect answer.
+
+## 5. Exploratory limits
+
+After the main native recall result, freeze all snapshots and run python cra/fma05_stress.py RUN MODEL. These are memory-only tests on the same held facts, scored over the entire vocabulary. Change the question alone, substitute Active and Obsolete for all status words, increase the identifier-to-value distance beyond the eight-token key window, or put each value before its name. The last two are expected structural limits. Recheck the original tokenization and verify that the correct token remains present. Do not count these observations as independent trials or use them to select a checkpoint.
