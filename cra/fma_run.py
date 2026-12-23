@@ -15,6 +15,9 @@ def stamp():
 
 
 def stimulus(kind):
+    if kind.endswith("-auto") or kind=="ports-full":
+        from fma_selection_cases import stimulus3
+        return stimulus3(kind)
     mode = kind.split("-")[0]
     revision = mode in ("late","buried")
     cap = 256 if kind=="compact" or kind.endswith("-views") else 4096
@@ -31,7 +34,7 @@ def stimulus(kind):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("engine", choices=["native","c3"])
-    parser.add_argument("kind", choices=["neutral","archive","compact","late-full","late-views","buried-full","buried-views"])
+    parser.add_argument("kind", choices=["neutral","archive","compact","buried-auto","late-auto","ports-auto","ports-full","late-full","late-views","buried-full","buried-views"])
     parser.add_argument("gpu", type=int)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--exe", type=Path, default=ROOT/"build-c3/bin/cra-bitnet.exe")

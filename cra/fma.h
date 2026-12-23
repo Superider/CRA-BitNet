@@ -12,10 +12,12 @@ static Tokens fma_input(const llama_vocab * vocab, bool bos) {
     return ids;
 }
 
-static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, bool compact, bool revision, bool buried) {
+#include "fma_select.h"
+
+static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, bool compact, bool revision, bool buried, bool selection) {
     auto memory = llama_get_memory(ctx);
-    auto header = fma_input(vocab,true);
-    auto noise = fma_input(vocab,false);
+    auto header = selection ? fma_history(vocab) : fma_input(vocab,true);
+    auto noise = selection ? Tokens{} : fma_input(vocab,false);
     Tokens correction;
     if (revision) correction=fma_input(vocab,false);
     std::vector<Tokens> questions;
@@ -38,8 +40,15 @@ static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, b
     auto probe = [&](const char * stage,int depth,bool replay,Tokens * fresh=nullptr) {
         for (int i=0;i<count;++i) {
             auto & q=questions[i];
-            check(depth+q.size()+steps<=llama_n_ctx(ctx),"FMA context overflow");
             auto start=Clock::now();
+            Tokens selected;
+            std::vector<int> positions;
+            if (selection && compact) {
+                selected=fma_select(vocab,header,q,positions);
+                fresh=&selected;
+                depth=int(selected.size());
+            }
+            check(depth+q.size()+steps<=llama_n_ctx(ctx),"FMA context overflow");
             if (fresh) {
                 clear();
                 forward(ctx,fresh->data(),int(fresh->size()));
@@ -78,6 +87,11 @@ static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, b
                 trim(depth);
             }
             const double ms=std::chrono::duration<double,std::milli>(Clock::now()-start).count();
+            if (!positions.empty()) {
+                std::cout<<"PICK";
+                for (int j:positions) std::cout<<" "<<j;
+                std::cout<<std::endl;
+            }
             std::cout<<"PROBE "<<stage<<" "<<depth<<" "<<i<<" "<<q.size()<<" "<<ms<<" ";
             for (unsigned char b:answer) {
                 std::cout<<"0123456789abcdef"[b>>4]<<"0123456789abcdef"[b&15];
@@ -89,6 +103,18 @@ static void fma_run(llama_context * ctx, const llama_vocab * vocab, int steps, b
     };
     clear();
     const int live=int(header.size());
+    if (selection) {
+        check(live>1 && live<=4096 && header.front()==llama_vocab_bos(vocab),"Expected BOS");
+        std::cout<<"HISTORY";
+        for (auto id:header) std::cout<<" "<<id;
+        std::cout<<std::endl;
+        if (!compact) {
+            check(live+steps<int(llama_n_ctx(ctx)),"History overflow");
+            forward(ctx,header.data(),live);
+        }
+        probe(compact ? "auto" : "full",live,false);
+        return;
+    }
     check(live<512 && live<int(llama_n_ctx(ctx)),"FMA header");
     std::cout<<"HEADER";
     for (auto id:header) std::cout<<" "<<id;

@@ -159,7 +159,8 @@ int main(int argc, char ** argv) try {
         argc -= 2;
     }
     const bool revision = argc == 5 && (std::string(argv[1]) == "buried" || std::string(argv[1]) == "late");
-    const bool focus = revision || (argc == 5 && std::string(argv[1]) == "focus");
+    const bool selection = argc == 5 && std::string(argv[1]) == "select";
+    const bool focus = selection || revision || (argc == 5 && std::string(argv[1]) == "focus");
     const bool keys = argc == 5 && std::string(argv[1]) == "keys";
     const bool qualify = argc == 4 && std::string(argv[1]) == "qualify";
     const bool survey = qualify || (argc == 4 && std::string(argv[1]) == "survey");
@@ -218,7 +219,7 @@ int main(int argc, char ** argv) try {
         check(llama_set_adapters_lora(ctx.get(), &adapter, 1, &scale) == 0, "Cannot activate LoRA");
     }
     if (focus) {
-        fma_run(ctx.get(),vocab,steps,cp.n_ctx==256,revision,std::string(argv[1])=="buried");
+        fma_run(ctx.get(),vocab,steps,cp.n_ctx==256,revision,std::string(argv[1])=="buried",selection);
     } else if (survey || keys) {
         std::string line;
         while (std::getline(std::cin, line)) {
