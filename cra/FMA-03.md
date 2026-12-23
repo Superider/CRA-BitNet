@@ -19,3 +19,24 @@ Early native results showed that filtering the repeated distractors left less th
 ## Evidence checks
 
 After all six paired conditions run python cra/fma_selection_score.py build-cra/fma03-01 cra/results/fma03-01 from the root. Validate hashes, original histories, order, device, budget, increasing source indices, exact position parity and responses. The scorer reports the exploratory pressure arm separately from the original gate. The full arm shares its prefill so the timing columns are not comparable as total costs.
+
+## Step 4. Results and failure analysis
+
+**The all-task gate failed.** All 54 native/C3 pairs generated identical token IDs and used the same evidence per condition. The first two rows reuse FMA-02 full controls and the other two compare fresh full controls. Counts exclude the separate goal question.
+
+| History | Full reads /8 | Auto reads /8 | Goal full / auto | Auto tokens | Mean C3 auto query |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Buried revision | 2 | 8 | yes / yes | 37 to 145 | 1.90 s |
+| Late revision | 6 | 8 | yes / yes | 37 to 145 | 1.88 s |
+| Port changes | 1 | 5 | yes / yes | 135 | 1.66 s |
+| Overflow (exploratory) | 7 | 6 | no / yes | 186 to 187 | 2.12 s |
+
+On the old histories FMA-02 edges scored 4 and 7, recent scored 0 and 4, initial scored 4 and 4, and privileged marked scored 8 and 8. Automatic selection matched marked on these read scores. There were just two distinct selections per placement. Removing repetitive templates could explain much of the gain.
+
+In the ports scenario all nine questions received the same 135 tokens. The reversion to Dune 38 was present but the model returned 66. It adopted Lake 96 from another project instead of 57, and gave Opal 82 instead of 63. The negation case was correct. This single example does not establish negation handling.
+
+On overflow all nine selections differed. Every requested assignment was included alongside 24 other assignments, but Cedar and Grove both received job number 47. Retaining evidence alone was insufficient. The selective arm regained the goal and lost a correct read overall, so equal aggregate correctness would conceal the tradeoff.
+
+Verify the selected lines with python cra/fma_line_audit.py cra/results/fma03-01 after scoring. This offline audit uses the shared line ending of the two new fixtures and checks complete lines. No answer key enters selection.
+
+[Scores](results/fma03-01/scores.csv) | [108 responses](results/fma03-01/answers.csv) | [Positions](results/fma03-01/positions.json) | [Selected lines](results/fma03-01/selected_lines.csv) | [Evidence](results/fma03-01/evidence.json)

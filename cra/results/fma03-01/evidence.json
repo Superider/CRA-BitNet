@@ -1,0 +1,437 @@
+{
+  "passed": false,
+  "checks": {
+    "buried-auto": {
+      "n": 9,
+      "same_ids": 9,
+      "same_first": 9,
+      "lost": 0,
+      "gained": 0
+    },
+    "late-auto": {
+      "n": 9,
+      "same_ids": 9,
+      "same_first": 9,
+      "lost": 0,
+      "gained": 0
+    },
+    "ports-full": {
+      "n": 9,
+      "same_ids": 9,
+      "same_first": 9,
+      "lost": 0,
+      "gained": 0
+    },
+    "ports-auto": {
+      "n": 9,
+      "same_ids": 9,
+      "same_first": 9,
+      "lost": 0,
+      "gained": 0
+    },
+    "pressure-full": {
+      "n": 9,
+      "same_ids": 9,
+      "same_first": 9,
+      "lost": 0,
+      "gained": 0
+    },
+    "pressure-auto": {
+      "n": 9,
+      "same_ids": 9,
+      "same_first": 9,
+      "lost": 0,
+      "gained": 0
+    },
+    "buried_vs_full": {
+      "goal": 1,
+      "reads": 2
+    },
+    "buried_vs_initial": {
+      "goal": 0,
+      "reads": 4
+    },
+    "buried_vs_edges": {
+      "goal": 0,
+      "reads": 4
+    },
+    "buried_vs_recent": {
+      "goal": 0,
+      "reads": 0
+    },
+    "buried_vs_marked": {
+      "goal": 1,
+      "reads": 8
+    },
+    "late_vs_full": {
+      "goal": 1,
+      "reads": 6
+    },
+    "late_vs_initial": {
+      "goal": 0,
+      "reads": 4
+    },
+    "late_vs_edges": {
+      "goal": 1,
+      "reads": 7
+    },
+    "late_vs_recent": {
+      "goal": 1,
+      "reads": 4
+    },
+    "late_vs_marked": {
+      "goal": 1,
+      "reads": 8
+    }
+  },
+  "runs": {
+    "native-buried-auto": {
+      "engine": "native",
+      "kind": "buried-auto",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 0,
+      "start": "2026-12-23T11:21:15.872923+00:00",
+      "revision": "969a57c7923acf60ed5bb54acd89140a9beec0c6",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:22:02.211336+00:00",
+      "elapsed_s": 46.299,
+      "status": 0,
+      "sha256": {
+        "input": "be5d356962bbdf9a93a5212c44130adae7b22fab217712a1130c2839566fcfbb",
+        "stdout": "8e10a756cda85fb8ebbd09b0bb82a326ca204f21fe8e520d521ad2318dc5d30f",
+        "stderr": "f41f202403633870878a30be55a14a9fc9d723d6cd5e1ab98a351e68ba2db872"
+      },
+      "kv_mib": 18.75,
+      "layers": 31
+    },
+    "native-late-auto": {
+      "engine": "native",
+      "kind": "late-auto",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 0,
+      "start": "2026-12-23T11:22:05.107418+00:00",
+      "revision": "969a57c7923acf60ed5bb54acd89140a9beec0c6",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:22:50.737317+00:00",
+      "elapsed_s": 45.592,
+      "status": 0,
+      "sha256": {
+        "input": "8cf47440fbeb805e3d4fc28f10b9a8a29137704ab3e3d15e56d486cf0a628e93",
+        "stdout": "d9dce736563f7290e2490234e7a12fa3063f3385ab82ba03bec6c202a4357f5a",
+        "stderr": "b61fadfd989e4c52c13aaa8ad359b17b67f1c1bf5e94556328d63d327e1cd4ac"
+      },
+      "kv_mib": 18.75,
+      "layers": 31
+    },
+    "native-ports-full": {
+      "engine": "native",
+      "kind": "ports-full",
+      "capacity": 4096,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 1,
+      "start": "2026-12-23T11:21:15.873923+00:00",
+      "revision": "969a57c7923acf60ed5bb54acd89140a9beec0c6",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:21:50.286600+00:00",
+      "elapsed_s": 34.372,
+      "status": 0,
+      "sha256": {
+        "input": "936c23412bcbf2ea66f4e6b738ed82cb725ed83795d346b1d86efd8df3b910c1",
+        "stdout": "2f7af9ed1513b46743165c19a4d1d01bc580de1d3de44566bb409fa4bb9a4eb6",
+        "stderr": "336867f0a5b646c1fe6697eff2ea299bd3f7a39acf64f3715667d4579421be97"
+      },
+      "kv_mib": 300.0,
+      "layers": 31
+    },
+    "native-ports-auto": {
+      "engine": "native",
+      "kind": "ports-auto",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 1,
+      "start": "2026-12-23T11:21:53.121913+00:00",
+      "revision": "969a57c7923acf60ed5bb54acd89140a9beec0c6",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:22:38.017537+00:00",
+      "elapsed_s": 44.86,
+      "status": 0,
+      "sha256": {
+        "input": "936c23412bcbf2ea66f4e6b738ed82cb725ed83795d346b1d86efd8df3b910c1",
+        "stdout": "f88d7d3275c7154a455f16a761134cf46e4f822ca8231c76532f10612b6705f6",
+        "stderr": "ea74758b7e068ce9fc09c0bafb01920b84a13f01301c5e294e9071dc98dc7cef"
+      },
+      "kv_mib": 18.75,
+      "layers": 31
+    },
+    "native-pressure-full": {
+      "engine": "native",
+      "kind": "pressure-full",
+      "capacity": 4096,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 0,
+      "start": "2026-12-23T11:23:38.864386+00:00",
+      "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:23:56.691084+00:00",
+      "elapsed_s": 17.654,
+      "status": 0,
+      "sha256": {
+        "input": "105a9cd4ff18a6b22ec5814d39849a9f317d5b4687e6e95b1493f3d563c0388b",
+        "stdout": "2de58066a8e81138ab9de912482c1f14b34d16eb048f35a98262c33d1e04b44b",
+        "stderr": "0b029f7b6a5787ef422ac0ca46b7874b5af4c6f724263f57e5916d5d786fad29"
+      },
+      "kv_mib": 300.0,
+      "layers": 31
+    },
+    "native-pressure-auto": {
+      "engine": "native",
+      "kind": "pressure-auto",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 1,
+      "start": "2026-12-23T11:23:30.894235+00:00",
+      "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "2",
+        "CRA_REUSE": null,
+        "CRA_PROMPT": null,
+        "CRA_DECODE_TILE": "0",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:24:30.126663+00:00",
+      "elapsed_s": 59.189,
+      "status": 0,
+      "sha256": {
+        "input": "105a9cd4ff18a6b22ec5814d39849a9f317d5b4687e6e95b1493f3d563c0388b",
+        "stdout": "6a3a4f92945b26d449e16b5d009ee952b84ee29d58e0fbfbe38a8d41e238401a",
+        "stderr": "34847040df06278921dc2bd5aade2d6dc4239b6386700f41b3866231136ac47f"
+      },
+      "kv_mib": 18.75,
+      "layers": 31
+    },
+    "c3-buried-auto": {
+      "engine": "c3",
+      "kind": "buried-auto",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 0,
+      "start": "2026-12-23T11:22:54.015139+00:00",
+      "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:23:12.675815+00:00",
+      "elapsed_s": 18.621,
+      "status": 0,
+      "sha256": {
+        "input": "be5d356962bbdf9a93a5212c44130adae7b22fab217712a1130c2839566fcfbb",
+        "stdout": "f7c27c67295cc96dc13cabab5a773b7477d4e34ecd46ef20b99e2d0eb1b4ceef",
+        "stderr": "4cee067841aa2c4c87996e425461832758d834110c02fb8e257a442ca68774aa"
+      },
+      "kv_mib": 18.75,
+      "layers": 31
+    },
+    "c3-late-auto": {
+      "engine": "c3",
+      "kind": "late-auto",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 0,
+      "start": "2026-12-23T11:23:15.840271+00:00",
+      "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:23:34.459357+00:00",
+      "elapsed_s": 18.577,
+      "status": 0,
+      "sha256": {
+        "input": "8cf47440fbeb805e3d4fc28f10b9a8a29137704ab3e3d15e56d486cf0a628e93",
+        "stdout": "daa61adb6c63f4b5e0d437cef32a22b1c7cb90d10cf5a10cd8390e1aa994272e",
+        "stderr": "9084221833a16f33050ae7bb77ceb808034874f2b91ed0d76ab5b80e4ae0c6ef"
+      },
+      "kv_mib": 18.75,
+      "layers": 31
+    },
+    "c3-ports-full": {
+      "engine": "c3",
+      "kind": "ports-full",
+      "capacity": 4096,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 1,
+      "start": "2026-12-23T11:22:54.015139+00:00",
+      "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:23:07.490822+00:00",
+      "elapsed_s": 13.436,
+      "status": 0,
+      "sha256": {
+        "input": "936c23412bcbf2ea66f4e6b738ed82cb725ed83795d346b1d86efd8df3b910c1",
+        "stdout": "d178c78e17994bec0ca43cb1bcba9cf3beee7cacde61e1377183f16bad688aee",
+        "stderr": "6c8c2299075d35a67831fd477c07d5c415fafd4b7c84bb66454f072b7b27bdae"
+      },
+      "kv_mib": 300.0,
+      "layers": 31
+    },
+    "c3-ports-auto": {
+      "engine": "c3",
+      "kind": "ports-auto",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 1,
+      "start": "2026-12-23T11:23:10.647834+00:00",
+      "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:23:27.075478+00:00",
+      "elapsed_s": 16.376,
+      "status": 0,
+      "sha256": {
+        "input": "936c23412bcbf2ea66f4e6b738ed82cb725ed83795d346b1d86efd8df3b910c1",
+        "stdout": "0fdbc2f6f41975994b9fd1ef067731a6d662be939a17dc9a088d54c0e45cf7fc",
+        "stderr": "08978e6de23639cb76fddcf5e4e509428980417a289dd8ba7002a0be05469f1c"
+      },
+      "kv_mib": 18.75,
+      "layers": 31
+    },
+    "c3-pressure-full": {
+      "engine": "c3",
+      "kind": "pressure-full",
+      "capacity": 4096,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 0,
+      "start": "2026-12-23T11:23:59.295196+00:00",
+      "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:24:07.903884+00:00",
+      "elapsed_s": 8.574,
+      "status": 0,
+      "sha256": {
+        "input": "105a9cd4ff18a6b22ec5814d39849a9f317d5b4687e6e95b1493f3d563c0388b",
+        "stdout": "71e2f5658e54b469ec1188b9cfe379ccf5d99fd2fa7a13ccb943e1bb6be7673b",
+        "stderr": "a1aa38d634ec29f99d3f884f76f71e96e04de7e35d08022e5fd094bfdb3d6bb7"
+      },
+      "kv_mib": 300.0,
+      "layers": 31
+    },
+    "c3-pressure-auto": {
+      "engine": "c3",
+      "kind": "pressure-auto",
+      "capacity": 256,
+      "steps": 8,
+      "model_sha256": "2a7834cd31644fcbc813b14344a21d0ab22d1f880568c1ef6c520157243bcced",
+      "build_sha256": "d0fc6c5e8daadefc7ec25eb0ff1da68a24d5d3adbf8cd00e778abb69d336bb65",
+      "gpu": 1,
+      "start": "2026-12-23T11:24:32.920142+00:00",
+      "revision": "19a0d06b3bc4f5a47cadee07fbaf2b9f24d0c838",
+      "settings": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "GGML_CUDA_I2S_MODE": "3",
+        "CRA_REUSE": "3",
+        "CRA_PROMPT": "8",
+        "CRA_DECODE_TILE": "64",
+        "OMP_NUM_THREADS": "8"
+      },
+      "end": "2026-12-23T11:24:53.330587+00:00",
+      "elapsed_s": 20.375,
+      "status": 0,
+      "sha256": {
+        "input": "105a9cd4ff18a6b22ec5814d39849a9f317d5b4687e6e95b1493f3d563c0388b",
+        "stdout": "0fc4f486ea373de98867383eeb81b3ed85de11afa2ed9d8248625c55c1e33e1b",
+        "stderr": "6abd86c94a2c1ee6ec58abb2016704759ffe91a46ff9ac351feb1ec33e58327d"
+      },
+      "kv_mib": 18.75,
+      "layers": 31
+    }
+  }
+}

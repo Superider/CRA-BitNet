@@ -1,0 +1,13 @@
+engine,arm,length,goal,reads,min_depth,max_depth,unique_picks,mean_ms
+native,buried-auto,1536,1,8,37,145,2,4906.63
+native,late-auto,1536,1,8,37,145,2,4941.87
+native,ports-full,831,1,1,831,831,0,945.38
+native,ports-auto,831,1,5,135,135,1,4856.02
+native,pressure-full,244,0,7,244,244,0,985.92
+native,pressure-auto,244,1,6,186,187,9,6406.38
+c3,buried-auto,1536,1,8,37,145,2,1901.61
+c3,late-auto,1536,1,8,37,145,2,1881.79
+c3,ports-full,831,1,1,831,831,0,702.03
+c3,ports-auto,831,1,5,135,135,1,1655.38
+c3,pressure-full,244,0,7,244,244,0,658.05
+c3,pressure-auto,244,1,6,186,187,9,2115.45
