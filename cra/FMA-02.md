@@ -32,3 +32,10 @@ Start C3 comparisons after the matched native controls. Log files are exclusive 
 The second build used the same driver target under the output name fma2.exe so FMA-01 could finish on the original executable. No sampling changes. The program logs selected token IDs for every strategy. For compact queries it separately evaluates the state then the query, retaining no KV between questions.
 
 Run python cra/fma_updates.py build-cra/fma02-01 cra/results/fma02-01 once collection is complete. The scorer checks the exact token slices, verifies that moving the revision was the only change, and requires matched native runs before comparisons. It records first-number scores, same-key obsolete values, missing numbers, paired generated IDs and mean time including rebuilding for the four bounded states. The full state's shared prefill time appears separately in evidence.json.
+
+## Qualification check
+
+The FMA-02 driver running standard C3 decode on GPU 0 repeated the frozen [100 questions](qualification/README.md). The native baseline, previous C3 run and [new output](qualification/v1/fma02/answers.jsonl) had identical answer files including byte strings and token IDs. All scored 72/100 with 0 losses and 0 gains. SHA-256 of the collected Windows JSONL was 43286e689ce68cfb4da9da1a0f1fa7e147b9cd4a2ba1845854d6fcdcbbec326e before Git newline conversion. This guards ordinary short-prompt decoding. It does not evaluate history selection on those 100 questions.
+
+    python cra/qualify.py decode64 build-cra/fma02-01/q100 --exe build-c3/bin/fma2.exe --gpu 0
+    python cra/score_qualification.py build-cra/fma02-01/review cra/qualification/v1/native cra/qualification/v1/decode64 build-cra/fma02-01/q100 --gate
